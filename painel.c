@@ -23,7 +23,7 @@ void op_pacientes(){//selecao das opcoes do painel
 	painel_pacientes();
 	int opcao;
 	scanf("%d",&opcao);
-	while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=5 && opcao !=6 && opcao !=7 && opcao != 0){
+	while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=0){
 		printf("Escolha um opcao valida: ");
 		scanf("%d", &opcao);
 	}
@@ -182,7 +182,12 @@ void painel_administradores(){//painel administradores
 	printf("\n");
 }
 void op_administradores(){
-	
+	int opcao;
+	while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=5 && opcao !=6 && opcao !=7 && opcao != 0){
+		printf("Escolha um opcao valida: ");
+		scanf("%d", &opcao);
+	}
+
 }
 int main(){
 	int tipo,opcao; 
