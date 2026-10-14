@@ -20,152 +20,105 @@ void painel_pacientes(){//painel pacientes
 }
 void op_pacientes(){//selecao das opcoes do painel
 	limpar_tela();
-	painel_pacientes();
-	int opcao;
-	scanf("%d",&opcao);
-	while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=0){
-		printf("Escolha um opcao valida: ");
-		scanf("%d", &opcao);
-	}
-	switch (opcao){// terei problema de recursao but funciona
-		case 1:
-			limpar_tela();
-			printf("============ Pacientes ============\n");
-			printf("[1] sair\n");
-			printf("[2] voltar\n");
-			printf("Opcao: ");
-			scanf("%d", &opcao); 
-			while (opcao != 1 && opcao != 2){
-				printf("Escolha uma opcao valida:");
-				scanf("%d", &opcao); 
-			}
-			switch (opcao){
-				case 1: 
-					break;
-				case 2:
-					op_pacientes();
-					break;
-			}
-			break;
-		case 2:
-			limpar_tela();
-			printf("============ Pacientes ============\n");
-			printf("[1] sair\n");
-			printf("[2] voltar\n");
-			printf("Opcao: ");
-			scanf("%d", &opcao); 
-			while (opcao != 1 && opcao != 2){
-				printf("Escolha uma opcao valida:");
-				scanf("%d", &opcao); 
-			}
-			switch (opcao){
-				case 1: 
-					break;
-				case 2:
-					op_pacientes();
-					break;
-			}
-			break;
-		case 3:
-			limpar_tela();
-			printf("============ Pacientes ============\n");
-			printf("[1] sair\n");
-			printf("[2] voltar\n");
-			printf("Opcao: ");
-			scanf("%d", &opcao); 
-			while (opcao != 1 && opcao != 2){
-				printf("Escolha uma opcao valida:");
-				scanf("%d", &opcao); 
-			}
-			switch (opcao){
-				case 1: 
-					break;
-				case 2:
-					op_pacientes();
-					break;
-			}
-			break;
-		case 4:
-			limpar_tela();
-			printf("============ Pacientes ============\n");
-			printf("[1] sair\n");
-			printf("[2] voltar\n");
-			printf("Opcao: ");
-			scanf("%d", &opcao); 
-			while (opcao != 1 && opcao != 2){
-				printf("Escolha uma opcao valida:");
-				scanf("%d", &opcao); 
-			}
-			switch (opcao){
-				case 1: 
-					break;
-				case 2:
-					op_pacientes();
-					break;
-			}
-			break;
-		case 5:
-			limpar_tela();
-			printf("============ Pacientes ============\n");
-			printf("[1] sair\n");
-			printf("[2] voltar\n");
-			printf("Opcao: ");
-			scanf("%d", &opcao); 
-			while (opcao != 1 && opcao != 2){
-				printf("Escolha uma opcao valida:");
-				scanf("%d", &opcao); 
-			}
-			switch (opcao){
-				case 1: 
-					break;
-				case 2:
-					op_pacientes();
-					break;
-			}
-			break;
-		case 6:
-			limpar_tela();
-			printf("============ Pacientes ============\n");
-			printf("[1] sair\n");
-			printf("[2] voltar\n");
-			printf("Opcao: ");
-			scanf("%d", &opcao); 
-			while (opcao != 1 && opcao != 2){
-				printf("Escolha uma opcao valida:");
-				scanf("%d", &opcao); 
-			}
-			switch (opcao){
-				case 1: 
-					break;
-				case 2:
-					op_pacientes();
-					break;
-			}
-			break;
-		case 7:
-			limpar_tela();
-			printf("============ Pacientes ============\n");
-			printf("[1] sair\n");
-			printf("[2] voltar\n");
-			printf("Opcao: ");
-			scanf("%d", &opcao); 
-			while (opcao != 1 && opcao != 2){
-				printf("Escolha uma opcao valida:");
-				scanf("%d", &opcao); 
-			}
-			switch (opcao){
-				case 1: 
-					break;
-				case 2:
-					op_pacientes();
-					break;
-			}
-			break;
-		case 0:
-			break;
-		default: 
-			op_pacientes();
-			break;
+	int opcao,saida;
+	saida = -1; 
+	while (saida != 0){// tentando resolver a recursao
+		limpar_tela();	
+		painel_pacientes();
+		scanf("%d",&opcao);
+		while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=0){
+			printf("Escolha um opcao valida: ");
+			scanf("%d", &opcao);
+		}
+		switch (opcao){// terei problema de recursao but funciona
+			case 1:
+				limpar_tela();
+				printf("============ Pacientes ============\n");
+				printf("[0] sair\n");
+				printf("[2] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida); 
+				while (saida != 0 && saida != 2){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida); 
+				}
+				break; 
+			case 2:
+				limpar_tela();
+				printf("============ Pacientes ============\n");
+				printf("[0] sair\n");
+				printf("[2] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida); 
+				while (saida != 0 && saida != 2){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida); 
+				}
+				break; 
+			case 3:
+				limpar_tela();
+				printf("============ Pacientes ============\n");
+				printf("[0] sair\n");
+				printf("[2] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida); 
+				while (saida != 0 && saida != 2){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida); 
+				}
+				break; 
+			case 4:
+				limpar_tela();
+				printf("============ Pacientes ============\n");
+				printf("[0] sair\n");
+				printf("[2] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida); 
+				while (saida != 0 && saida != 2){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida); 
+				}
+				break; 
+			case 5:
+				limpar_tela();
+				printf("============ Pacientes ============\n");
+				printf("[0] sair\n");
+				printf("[2] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida); 
+				while (saida != 0 && saida != 2){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida); 
+				}
+				break; 
+			case 6:
+				limpar_tela();
+				printf("============ Pacientes ============\n");
+				printf("[0] sair\n");
+				printf("[2] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida); 
+				while (saida != 0 && saida != 2){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida); 
+				}
+				break; 
+			case 7:
+				limpar_tela();
+				printf("============ Pacientes ============\n");
+				printf("[0] sair\n");
+				printf("[2] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida); 
+				while (saida != 0 && saida != 2){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida); 
+				}
+				break; 
+			case 0:
+				saida = 0; 
+				break;
+		}
 	}	
 }
 void painel_administradores(){//painel administradores
