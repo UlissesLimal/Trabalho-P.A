@@ -22,7 +22,7 @@ void op_pacientes(){//selecao das opcoes do painel
 	limpar_tela();
 	int opcao,saida;
 	saida = -1; 
-	while (saida != 0){// tentando resolver a recursao
+	while (saida != 0){//resolvido problema de recursao
 		limpar_tela();	
 		painel_pacientes();
 		scanf("%d",&opcao);
@@ -30,7 +30,7 @@ void op_pacientes(){//selecao das opcoes do painel
 			printf("Escolha um opcao valida: ");
 			scanf("%d", &opcao);
 		}
-		switch (opcao){// terei problema de recursao but funciona
+		switch (opcao){
 			case 1:
 				limpar_tela();
 				printf("============ Pacientes ============\n");
