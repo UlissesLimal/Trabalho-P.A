@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "painel_pacientes_funcoes.c"
 void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca stdlib.h padrao do c.
 	#ifdef _WIN32
 		system("cls");
@@ -30,7 +31,7 @@ void op_pacientes(){//selecao das opcoes do painel pacientes
 			printf("Escolha um opcao valida: ");
 			scanf("%d", &opcao);
 		}
-		switch (opcao){// resolvido problema de recursao, agora o programa nao entra em loop infinito
+		switch (opcao){// resolvido problema de recursao
 
 			case 1:
 				limpar_tela();
@@ -81,7 +82,13 @@ void op_pacientes(){//selecao das opcoes do painel pacientes
 				}
 				break; 
 			case 5:
-				limpar_tela();
+				liint main(){
+	paciente* info_paciente = malloc(e * sizeof(paciente));
+	
+
+}
+
+mpar_tela();
 				printf("============ Pacientes ============\n");
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
@@ -126,7 +133,7 @@ void op_administradores(){// selecao das opcaoes painel administradores
 		switch (opcao){
 			case 1:
 				limpar_tela();
-				printf("============ Administradores ============\n");
+				printf("============ Administradores ============\n");//cadastro
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
@@ -138,7 +145,7 @@ void op_administradores(){// selecao das opcaoes painel administradores
 				break; 
 			case 2:
 				limpar_tela();
-				printf("============ Administradores ============\n");
+				printf("============ Administradores ============\n");//buscar
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
@@ -215,7 +222,9 @@ void op_administradores(){// selecao das opcaoes painel administradores
 	}
 	
 }
-int main(){
+void info_
+int main(void){
+	Paciente *lista = NULL;
 	int tipo,opcao; 
 	printf("Tipo [1] → administrador / o-o / [2] → paciente: ");
 	scanf("%d",&tipo);
