@@ -134,6 +134,7 @@ void op_administradores(){// selecao das opcaoes painel administradores
 			case 1:
 				limpar_tela();
 				printf("============ Administradores ============\n");//cadastro
+				void
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
