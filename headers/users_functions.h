@@ -1,0 +1,8 @@
+//
+// Created by uliss on 11/10/26.
+//
+
+#ifndef TRABALHO_PA_USERS_FUNCTIONS_H
+#define TRABALHO_PA_USERS_FUNCTIONS_H
+
+#endif //TRABALHO_PA_USERS_FUNCTIONS_H
