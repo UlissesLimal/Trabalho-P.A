@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "headers/users_login_functions.h"
-//"main"
 
 void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca stdlib.h padrao do c.
 	#ifdef _WIN32
@@ -11,29 +10,6 @@ void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca s
 	#endif
 }
 
-void painel_login() {
-	int opcao;
-	printf("============ Login ============\n");
-	printf("[1] Administrador\n");
-	printf("[2] Paciente\n");
-	printf("[3] Logout\n");
-	printf("Opcao: ");
-	scanf("%d", &opcao);
-	while (opcao != 1 && opcao != 2 && opcao != 3) {
-		printf("Escolha uma opcao valida: ");
-		scanf("%d", &opcao);
-	}
-	switch (opcao) {
-		case 1:
-			login_functions_administrator();
-			break;
-		case 2:
-			login_functions_users();
-			break;
-		case 3:
-			break;
-	}
-}
 void painel_pacientes(){//painel pacientes 
 	printf("============ Pacientes ============\n");
 	printf("\n");
@@ -45,7 +21,7 @@ void painel_pacientes(){//painel pacientes
 	printf("Opcao: ");
 	printf("\n");	
 }
-void op_pacientes(void){//selecao das opcoes do painel pacientes
+void op_pacientes(int *verify){//selecao das opcoes do painel pacientes
 	limpar_tela();
 	int opcao,saida;
 	saida = -1; 
@@ -120,7 +96,8 @@ void op_pacientes(void){//selecao das opcoes do painel pacientes
 				}
 				break; 
 			case 0:
-				saida = 0; 
+				saida = 0;
+				*verify = 1;
 				break;
 		}
 	}	
@@ -138,7 +115,7 @@ void painel_administradores(){//painel administradores
 	printf("Opcao: ");
 	printf("\n");
 }
-void op_administradores(){// selecao das opcaoes painel administradores
+void op_administradores(int *verify){// selecao das opcaoes painel administradores
 	limpar_tela();
 	int opcao,saida;
 	saida = -1;
@@ -225,14 +202,50 @@ void op_administradores(){// selecao das opcaoes painel administradores
 				break; 
 
 			case 0:
-				saida = 0; 
+				saida = 0;
+				*verify = 1;
+
 				break;
 		}
 	}
 	
 }
+void painel_login() {
+	int logout;
+	int opcao;
+	printf("============ Login ============\n");
+	printf("[1] Administrador\n");
+	printf("[2] Paciente\n");
+	printf("[3] Logout\n");
+	printf("Opcao: ");
+	scanf("%d", &opcao);
+	while (opcao != 1 && opcao != 2 && opcao != 3) {
+		printf("Escolha uma opcao valida: ");
+		scanf("%d", &opcao);
+	}
+	switch (opcao) {
+		case 1:
+			limpar_tela();
+			login_functions_administrator();
+			op_administradores(&logout);
+			while (logout == 1) {
+				limpar_tela();
+				login_functions_administrator();
+				limpar_tela();
+				op_administradores(&logout);
+			}
+			break;
+		case 2:
+			limpar_tela();
+			login_functions_users();
+			limpar_tela();
+			op_pacientes(&logout);
+			break;
+		case 3:
+			break;
+	}
+}
 int main(){
 	painel_login();
-
 	return 0;
 }

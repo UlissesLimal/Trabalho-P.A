@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.20)
+project(Trabalho_PA C)
+
+set(CMAKE_C_STANDARD 11)
+
+# Indica ao compilador onde procurar pelos arquivos .h (dentro da pasta headers)
+include_directories(headers)
+
+# Adiciona todos os arquivos fonte e cabeçalhos do projeto
+add_executable(Trabalho_PA
+        painel.c
+        users_functions.c
+        users_login_functions.c
+        headers/Funcao_filas.h
+        headers/users_functions.h
+        headers/users_login_functions.h
+)
