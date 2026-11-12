@@ -4,7 +4,8 @@
 #include "headers/users_login_functions.h"
 #include <stdio.h>
 #include <stdlib.h>
-static inline bool autenticator_user_admin(const char *path, int id, int password) {
+#include <stdbool.h>
+bool autenticator_user_admin(const char *path, int id, int password) {
     FILE *file = fopen(path, "r");
 
     if (file == NULL) { //se o arquivo nao abrir
@@ -22,7 +23,7 @@ static inline bool autenticator_user_admin(const char *path, int id, int passwor
     fclose(file);
     return (id_archive == id && password_archive == password);
 }
-static inline bool autenticator_user_patient(const char *path_p, int id, int password) {
+bool autenticator_user_patient(const char *path_p, int id, int password) {
     //autenticacao de login do paciente
     FILE *file = fopen(path_p, "r");
 
