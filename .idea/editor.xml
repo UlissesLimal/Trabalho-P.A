@@ -2,9 +2,11 @@
 <project version="4">
   <component name="BackendCodeEditorSettings">
     <option name="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=D4A032D4_002D4922_002D5AB0_002D9EC6_002D3F149A0DCCB2_002Fd_003Aheaders_002Ff_003AFuncao_005Ffilas_002Eh/@EntryIndexedValue" value="ExplicitlyExcluded" type="string" />
+    <option name="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=D4A032D4_002D4922_002D5AB0_002D9EC6_002D3F149A0DCCB2_002Fd_003Aheaders_002Ff_003Apainel_002Eh/@EntryIndexedValue" value="ExplicitlyExcluded" type="string" />
     <option name="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=D4A032D4_002D4922_002D5AB0_002D9EC6_002D3F149A0DCCB2_002Fd_003Aheaders_002Ff_003Ausers_005Ffunctions_002Eh/@EntryIndexedValue" value="ExplicitlyExcluded" type="string" />
     <option name="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=D4A032D4_002D4922_002D5AB0_002D9EC6_002D3F149A0DCCB2_002Fd_003Aheaders_002Ff_003Ausers_005Flogin_005Ffunctions_002Eh/@EntryIndexedValue" value="ExplicitlyExcluded" type="string" />
     <option name="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=D4A032D4_002D4922_002D5AB0_002D9EC6_002D3F149A0DCCB2_002Ff_003ATrabalho_0020PA_002Ec/@EntryIndexedValue" value="ExplicitlyExcluded" type="string" />
+    <option name="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=D4A032D4_002D4922_002D5AB0_002D9EC6_002D3F149A0DCCB2_002Ff_003Amain_002Ec/@EntryIndexedValue" value="ExplicitlyExcluded" type="string" />
     <option name="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=D4A032D4_002D4922_002D5AB0_002D9EC6_002D3F149A0DCCB2_002Ff_003Apainel_002Ec/@EntryIndexedValue" value="ExplicitlyExcluded" type="string" />
     <option name="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=D4A032D4_002D4922_002D5AB0_002D9EC6_002D3F149A0DCCB2_002Ff_003Ausers_005Ffunctions_002Ec/@EntryIndexedValue" value="ExplicitlyExcluded" type="string" />
     <option name="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=D4A032D4_002D4922_002D5AB0_002D9EC6_002D3F149A0DCCB2_002Ff_003Ausers_005Flogin_005Ffunctions_002Ec/@EntryIndexedValue" value="ExplicitlyExcluded" type="string" />

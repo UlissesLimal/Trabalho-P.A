@@ -54,7 +54,7 @@ void login_functions_administrator() { // autenticacao de login do administrador
     printf("SENHA(apenas numero): ");
     scanf("%d", &password_user_administrator);
     if (autenticator_user_admin("users_login_administrator.txt", id_user_administrator, password_user_administrator)) {
-        printf("Login realizado com sucesso");
+        printf("Login realizado com sucesso\n");
     }else {
         printf("ID ou Senha incorreto!!!\n");
         count = 1 + count;
@@ -66,7 +66,7 @@ void login_functions_administrator() { // autenticacao de login do administrador
             scanf("%d", &password_user_administrator);
             if (autenticator_user_admin("users_login_administrator.txt", id_user_administrator, password_user_administrator)) {
                 //retorna se o login e verdadeiro portanto entra na pagina ou e falso
-                printf("Login realizado com sucesso");
+                printf("Login realizado com sucesso\n");
                 count = 0;
             } else {
                 continue;
@@ -85,9 +85,9 @@ void login_functions_users() {
     printf("SENHA(apenas numero): ");
     scanf("%d", &password_user_patient);
     if (autenticator_user_patient("users_login.txt", id_user_patient, password_user_patient)) {
-        printf("Login realizado com sucesso");
+        printf("Login realizado com sucesso\n");
     } else {
-        printf("ID ou senha incorreto!!!");
+        printf("ID ou senha incorreto!!\n");
         count = 1 + count;
         while (count != 0) {
             printf("Digite um ID e Senha valido: ");
@@ -96,7 +96,7 @@ void login_functions_users() {
             printf("SENHA(apenas numeros): ");
             scanf("%d", &password_user_patient);
             if (autenticator_user_patient("users_login.txt", id_user_patient, password_user_patient)) {
-                printf("Login realizado com sucessor");
+                printf("Login realizado com sucessor\n");
                 count = 0;
             }else {
                 continue;
