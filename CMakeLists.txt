@@ -8,10 +8,12 @@ include_directories(headers)
 
 # Adiciona todos os arquivos fonte e cabeçalhos do projeto
 add_executable(Trabalho_PA
+        main.c
         painel.c
         users_functions.c
         users_login_functions.c
         headers/Funcao_filas.h
         headers/users_functions.h
         headers/users_login_functions.h
+        headers/painel.h
 )
