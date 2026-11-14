@@ -3,6 +3,7 @@
 #include "headers/users_login_functions.h"
 #include "headers/painel.h"
 #include "headers/users_functions.h"
+
 void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca stdlib.h padrao do c.
 	#ifdef _WIN32
 		system("cls");
@@ -145,7 +146,6 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				limpar_tela();
 				printf("============ Administradores ============\n");
 				select_patient();
-
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
@@ -182,6 +182,8 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 			case 5:
 				limpar_tela();
 				printf("============ Administradores ============\n");
+				struct user_data_donor *lista = receive_donor_data();
+				delete_donor(&lista);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");

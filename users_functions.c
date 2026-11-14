@@ -58,7 +58,68 @@ struct user_data_donor* receive_donor_data() {
     free(donor_data);
     fclose(file);
     return lista;
+}
+struct user_data_donor *add_donor(struct user_data_donor *lista){ // funca q adciona um novo doador
+    struct user_data_donor *novo = malloc(sizeof(struct user_data_donor));
+    printf("\n--- Novo Cadastro de Doador ---\n");
+    printf("ID: ");
+    scanf("%d", &novo -> ID);
+    struct user_data_donor *atual = lista;
+    while (atual != NULL) {
+        if (atual-> ID == novo -> ID) {
+            printf("Esse ID já existe!\n");
+            free(novo);
+            return lista;
+        }
+        atual = atual -> prox;
+    }
+   printf("Nome: ");
+   scanf("%49s", novo->name);
+   printf("Idade: ");
+   scanf("%d", &novo->age);
+   printf("Peso: ");
+   scanf("%d", &novo->weight);
+   printf("Tipo Sanguineo: ");
+   scanf("%9s", novo->blood_type);
+   printf("Prioridade: ");
+   scanf("%d", &novo->priority);
+   printf("Orgão Necessario: ");
+   scanf("%19s", novo->necessary_organ);
+   novo->prox = lista;
+   printf("Doador cadastrado com sucesso!\n");
+   return novo;
 };
+void delete_donor(struct user_data_donor **lista) { // funcao que exclui os dados do doador
+    FILE *file = fopen("donor_data.txt","a")
+    if (file == NULL) {
+        fprinf(stderr, "Erro ao abrir o arquivo. \n");
+        return NULL;
+    }
+    if (lista == NULL || *lista == NULL) {
+        printf("\nA lista de doadores esta vazia.\n");
+        return;
+    }
+    int busca_id;
+    printf("\nDigite o ID do doador para excluir: ");
+    scanf("%d", &busca_id);
+    struct user_data_donor *atual = *lista;
+    struct user_data_donor *anterior = NULL;
+    while (atual != NULL && atual->ID != busca_id) {
+        anterior = atual;
+        atual = atual->prox;
+    }
+    if (atual == NULL) {
+        printf("Doador nao encontrado.\n");
+        return;
+    }
+    if (anterior == NULL) {
+        *lista = atual->prox; // Atualiza diretamente o ponteiro original da main
+    } else {
+        anterior->prox = atual->prox;
+    }
+    free(atual);
+    printf("Doador excluido com sucesso!\n");
+}
 void select_patient() { // Recebe o ID do paciente para busca
     int ID_patient;
     printf("Digite o ID do paciente: ");
