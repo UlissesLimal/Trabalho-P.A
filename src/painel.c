@@ -187,7 +187,6 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 					}else {
 						printf("Pacinete nao encontrado. \n");
 					}
-
 				}
 				break;
 			case 5:
@@ -237,6 +236,7 @@ void painel_login() {
 		printf("Escolha uma opcao valida: ");
 		scanf("%d", &opcao);
 	}
+	struct user_data_donor *lista = NULL;
 	switch (opcao) {
 		case 1:
 			limpar_tela();
@@ -245,7 +245,7 @@ void painel_login() {
 			while (logout == 1) {
 				limpar_tela();
 				login_functions_administrator();
-				struct user_data_donor* receive_donor_data();
+				receive_donor_data(&lista);
 				limpar_tela();
 				op_administradores(&logout);
 			}
@@ -253,7 +253,7 @@ void painel_login() {
 		case 2:
 			limpar_tela();
 			login_functions_users();
-			struct user_data_donor* receive_donor_data();
+			receive_donor_data(&lista);
 			limpar_tela();
 			op_pacientes(&logout);
 			break;
