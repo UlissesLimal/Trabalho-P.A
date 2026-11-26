@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#include "headers/users_functions.h"
+#include "../headers/users_functions.h"
 struct user_data_donor{ //Lista de dados do doador
     int ID;
     char name[50];
@@ -25,6 +25,14 @@ struct patient {// recebe os dados do paciente buscado
     char blood_type_patient[10];
     int priority_patient;
     char necessary_organ_patient[20];
+};
+struct doacao {
+    int ID;
+    int patient_ID;
+    int donor_ID;
+    char orgao_doado[10];
+    char date[10];
+    char hora[5];
 };
 struct user_data_donor* receive_donor_data() {
     struct user_data_donor *donor_data = malloc(sizeof(struct user_data_donor));
@@ -90,15 +98,15 @@ struct user_data_donor *add_donor(struct user_data_donor *lista){ // funca q adc
    return novo;
 };
 void delete_donor(struct user_data_donor **lista) { // funcao que exclui os dados do doador
-    FILE *file = fopen("donor_data.txt","a")
+    FILE *file = fopen("donor_data.txt","a");
     if (file == NULL) {
-        fprinf(stderr, "Erro ao abrir o arquivo. \n");
-        return NULL;
-    }
+        fprintf(stderr, "Erro ao abrir o arquivo. \n");
+        return;
+    };
     if (lista == NULL || *lista == NULL) {
         printf("\nA lista de doadores esta vazia.\n");
         return;
-    }
+    };
     int busca_id;
     printf("\nDigite o ID do doador para excluir: ");
     scanf("%d", &busca_id);
@@ -146,7 +154,7 @@ void show_search_patient(int ID) { //Se o paciente existir ele armazena os dados
     }
 }
 bool search_patient(int ID, struct patient *patient) { // Procura o ID do paciente no arquivo e verifica se ele existe
-    FILE *file= fopen("patient_data.txt", "r");
+    FILE *file= fopen("data/patient_data.txt", "r");
 
     if (file == NULL) {
         fprintf(stderr, "Erro ao abrir o arquivo.\n");

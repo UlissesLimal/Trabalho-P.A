@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "headers/users_login_functions.h"
-#include "headers/painel.h"
-#include "headers/users_functions.h"
+#include "../headers/users_login_functions.h"
+#include "../headers/painel.h"
+#include "../headers/users_functions.h"
 
 void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca stdlib.h padrao do c.
 	#ifdef _WIN32

@@ -1,7 +1,7 @@
 //
 // Created by uliss on 11/12/26.
 //
-#include "headers/users_login_functions.h"
+#include "../headers/users_login_functions.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -53,7 +53,7 @@ void login_functions_administrator() { // autenticacao de login do administrador
     scanf("%d", &id_user_administrator);
     printf("SENHA(apenas numero): ");
     scanf("%d", &password_user_administrator);
-    if (autenticator_user_admin("users_login_administrator.txt", id_user_administrator, password_user_administrator)) {
+    if (autenticator_user_admin("data/users_login_administrator.txt", id_user_administrator, password_user_administrator)) {
         printf("Login realizado com sucesso\n");
     }else {
         printf("ID ou Senha incorreto!!!\n");
@@ -64,7 +64,7 @@ void login_functions_administrator() { // autenticacao de login do administrador
             scanf("%d", &id_user_administrator);
             printf("SENHA(apenas numero): ");
             scanf("%d", &password_user_administrator);
-            if (autenticator_user_admin("users_login_administrator.txt", id_user_administrator, password_user_administrator)) {
+            if (autenticator_user_admin("data/users_login_administrator.txt", id_user_administrator, password_user_administrator)) {
                 //retorna se o login e verdadeiro portanto entra na pagina ou e falso
                 printf("Login realizado com sucesso\n");
                 count = 0;
@@ -84,7 +84,7 @@ void login_functions_users() {
     scanf("%d", &id_user_patient);
     printf("SENHA(apenas numero): ");
     scanf("%d", &password_user_patient);
-    if (autenticator_user_patient("users_login.txt", id_user_patient, password_user_patient)) {
+    if (autenticator_user_patient("data/users_login.txt", id_user_patient, password_user_patient)) {
         printf("Login realizado com sucesso\n");
     } else {
         printf("ID ou senha incorreto!!\n");
@@ -95,7 +95,7 @@ void login_functions_users() {
             scanf("%d", &id_user_patient);
             printf("SENHA(apenas numeros): ");
             scanf("%d", &password_user_patient);
-            if (autenticator_user_patient("users_login.txt", id_user_patient, password_user_patient)) {
+            if (autenticator_user_patient("data/users_login.txt", id_user_patient, password_user_patient)) {
                 printf("Login realizado com sucessor\n");
                 count = 0;
             }else {
