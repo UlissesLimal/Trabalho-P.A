@@ -3,8 +3,8 @@
 //
 #include <stdio.h>
 #include <stdlib.h>
-#include "headers/Funcao_filas.h"
-#include "headers/users_functions.h"
+#include "../headers/Funcao_filas.h"
+#include "../headers/users_functions.h"
 struct paciente {// recebe os dados do paciente do arquivo
     int ID_patient_search;
     char name_patient[50];
@@ -24,7 +24,7 @@ typedef enum {
         PULMAO = 3,
         CORNEA = 4,
         TOTAL_ORGAOS
-};TipoOrgao;
+}TipoOrgao;
 
 // DECLARAÇÃO DAS FILAS DE TRANSPLANTE DE CADA ORGÃO
 void inicializar_filas(Paciente *filas[]) {  //Função para inicializar todas
