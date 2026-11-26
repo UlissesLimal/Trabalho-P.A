@@ -4,36 +4,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <string.h>
 #include "../headers/users_functions.h"
-struct user_data_donor{ //Lista de dados do doador
-    int ID;
-    char name[50];
-    int age;
-    int weight;
-    int height;
-    char blood_type[10];
-    int priority;
-    char necessary_organ[20];
-    struct user_data_donor *prox;
-};
-struct patient {// recebe os dados do paciente buscado
-    int ID_patient_search;
-    char name_patient[50];
-    int age_patient;
-    int weight_patient;
-    int height_patient;
-    char blood_type_patient[10];
-    int priority_patient;
-    char necessary_organ_patient[20];
-};
-struct doacao {
-    int ID;
-    int patient_ID;
-    int donor_ID;
-    char orgao_doado[10];
-    char date[10];
-    char hora[5];
-};
 struct user_data_donor* receive_donor_data() {
     struct user_data_donor *donor_data = malloc(sizeof(struct user_data_donor));
     FILE *file = fopen("donor_data.txt","r");
@@ -128,7 +100,7 @@ void delete_donor(struct user_data_donor **lista) { // funcao que exclui os dado
     free(atual);
     printf("Doador excluido com sucesso!\n");
 }
-void select_patient() { // Recebe o ID do paciente para busca
+int select_patient() { // Recebe o ID do paciente para busca
     int ID_patient;
     printf("Digite o ID do paciente: ");
     scanf("%d", &ID_patient);
@@ -139,6 +111,7 @@ void select_patient() { // Recebe o ID do paciente para busca
     }else {
         printf("ID de paciente nao encontrado!!!\n");
     }
+    return ID_patient;
 }
 
 void show_search_patient(int ID) { //Se o paciente existir ele armazena os dados no struct paciente e salva
@@ -158,7 +131,7 @@ bool search_patient(int ID, struct patient *patient) { // Procura o ID do pacien
 
     if (file == NULL) {
         fprintf(stderr, "Erro ao abrir o arquivo.\n");
-        return NULL;
+        return false;
     }
 
     int ID_user_patient;
@@ -181,4 +154,99 @@ bool search_patient(int ID, struct patient *patient) { // Procura o ID do pacien
     fclose(file);
 
     return(ID_user_patient == ID);
+}
+void editar_cadastro_patient(struct patient *p) { // modifica cadastro paciente
+    int escolha_modificacao;
+    printf("Qual dado deseja modificar?\n");
+    printf("[1] Nome\n");
+    printf("[2] Idade\n");
+    printf("[3] Peso\n");
+    printf("[4] Altura\n");
+    printf("[5] Tipo sanguineo\n");
+    printf("[6] Orgao necessario\n");
+    printf("[7] Prioridade\n");
+    printf("opcao: ");
+    scanf("%d", &escolha_modificacao);
+    while (escolha_modificacao !=1 && escolha_modificacao !=2 && escolha_modificacao !=3 && escolha_modificacao !=4 && escolha_modificacao !=5 && escolha_modificacao !=6 && escolha_modificacao !=7 && escolha_modificacao != 0){
+        printf("Escolha um opcao valida: ");
+        scanf("%d", &escolha_modificacao);
+    }
+    switch (escolha_modificacao) {
+        case 1:
+            while (getchar() != '\n'); // limpa o /n deixado pelo scanf
+            printf("Nome(Alteracao): ");
+            if (fgets(p->name_patient, sizeof(p->name_patient), stdin)) {
+                p->name_patient[strcspn(p->name_patient, "\n")] = '\0';
+            }
+            break;
+        case 2:
+            printf("Idade(Alteracao): ");
+            scanf("%d", &p->age_patient);
+            break;
+        case 3:
+            printf("Peso(Alteracao): ");
+            scanf("%d", &p->weight_patient);
+            break;
+        case 4:
+            printf("Altura(Alteracao): ");
+            scanf("%d", &p->height_patient);
+            break;
+        case 5:
+            printf("Tipo Sanguineo(Alteracao): ");
+            scanf("%s", p->necessary_organ_patient);
+            break;
+        case 6:
+            printf("Orgao necessario (alteracao): ");
+            scanf("%19s", p->necessary_organ_patient);
+            break;
+        case 7:
+            printf("Prioridade(Alteracao): ");
+            scanf("%d", &p->priority_patient);
+            break;
+    }
+    salvar_alteracao_dados(p);
+    printf("Alteracao de cadastro concluida com sucesso");
+}
+void salvar_alteracao_dados(struct patient *atualizado){
+    struct patient paciente;
+    FILE *original = fopen("data/patient_data.txt","r");
+    FILE *temporario = fopen("data/patient_data.tmp", "w");
+    if (original == NULL || temporario == NULL) {
+        printf("Erro ao abrir os arquivos.\n");
+        if (original != NULL) fclose(original);
+        if (temporario != NULL) fclose(temporario);
+        return;
+    }
+    int encontrou = 0;
+    while (fscanf(original, "ID: %d",  &paciente.ID_patient_search) == 1) {
+        fscanf(original, "%49s", paciente.name_patient);
+        fscanf(original, "%d", &paciente.age_patient);
+        fscanf(original, "%d", &paciente.weight_patient);
+        fscanf(original, "%d", &paciente.height_patient);
+        fscanf(original, "%9s", paciente.blood_type_patient);
+        fscanf(original, "%d", &paciente.priority_patient);
+        fscanf(original, "%19s", paciente.necessary_organ_patient);
+        if (paciente.ID_patient_search == atualizado->ID_patient_search) {
+            paciente = *atualizado;
+            encontrou = 1;
+        }
+        fprintf(temporario, "ID: %d\n", paciente.ID_patient_search);
+        fprintf(temporario, "%s\n", paciente.name_patient);
+        fprintf(temporario, "%d\n", paciente.age_patient);
+        fprintf(temporario, "%d\n", paciente.weight_patient);
+        fprintf(temporario, "%d\n", paciente.height_patient);
+        fprintf(temporario, "%s\n", paciente.blood_type_patient);
+        fprintf(temporario, "%d\n", paciente.priority_patient);
+        fprintf(temporario, "%s\n", paciente.necessary_organ_patient);
+    }
+    fclose(original);
+    fclose(temporario);
+    if (!encontrou) {
+        remove("data/patient_data.tmp");
+        printf("Paciente nao encontrado.\n");
+        return;
+    }
+    remove("data/patient_data.txt");
+    rename("data/patient_data.tmp", "data/patient_data.txt");
+    printf("Cadastro atualizado com sucesso.\n");
 }

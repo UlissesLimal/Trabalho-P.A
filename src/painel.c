@@ -142,7 +142,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 					scanf("%d", &saida); 
 				}
 				break; 
-			case 2:
+			case 2: // Buscar paciente cadastrado
 				limpar_tela();
 				printf("============ Administradores ============\n");
 				select_patient();
@@ -167,23 +167,32 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 					scanf("%d", &saida); 
 				}
 				break; 
-			case 4:
+			case 4: // Editar dados do paciente
 				limpar_tela();
 				printf("============ Administradores ============\n");
-				printf("[0] sair\n");
-				printf("[1] voltar\n");
-				printf("Opcao: ");
-				scanf("%d", &saida); 
-				while (saida != 0 && saida != 1){
+				int id_selecionado = select_patient();
+				int escolha;
+				printf("Deseja alterar algum dado do paciente cadastrado? \n");
+				printf("[1] Sim\n");
+				printf("[2] Nao(voltar)\n");
+				scanf("%d", &escolha);
+				while (escolha != 1 && escolha != 2){
 					printf("Escolha uma opcao valida:");
-					scanf("%d", &saida); 
+					scanf("%d", &escolha);
 				}
-				break; 
+				if (escolha == 1) {
+					struct patient p;
+					if (search_patient(id_selecionado, &p)) {
+						editar_cadastro_patient(&p);
+					}else {
+						printf("Pacinete nao encontrado. \n");
+					}
+
+				}
+				break;
 			case 5:
 				limpar_tela();
 				printf("============ Administradores ============\n");
-				struct user_data_donor *lista = receive_donor_data();
-				delete_donor(&lista);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
