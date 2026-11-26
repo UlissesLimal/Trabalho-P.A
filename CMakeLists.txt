@@ -16,5 +16,7 @@ add_executable(Trabalho_PA
         headers/users_functions.h
         headers/users_login_functions.h
         headers/painel.h
+        src/donations.c
+        headers/donations.h
         #src/Funcao_filas.c
 )
