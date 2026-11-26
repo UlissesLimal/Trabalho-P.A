@@ -84,6 +84,7 @@ void show_search_patient(int ID) { //Se o paciente existir ele armazena os dados
         printf("Orgao: %s\n", patient.necessary_organ_patient);
     }
 }
+
 bool search_patient(int ID, struct patient *patient) { // Procura o ID do paciente no arquivo e verifica se ele existe
     FILE *file= fopen("patient_data.txt", "r");
 
