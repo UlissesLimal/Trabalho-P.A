@@ -109,10 +109,10 @@ void painel_administradores(){//painel administradores
 	printf("\n");
 	printf("[1] Cadastrar paciente\n");
 	printf("[2] Buscar paciente\n");
-	printf("[3] Alterar prioridade\n");
+	printf("[3] Adicionar doador\n");
 	printf("[4] Editar dados do paciente\n");
 	printf("[5] Remover paciente\n");            
-	printf("[6] Visualizar filas\n");
+	printf("[6] Remover doador\n");
 	printf("[0] Logout\n");
 	printf("Opcao: ");
 	printf("\n");
@@ -192,6 +192,8 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 			case 5:
 				limpar_tela();
 				printf("============ Administradores ============\n");
+				struct patient *p;
+				delete_patient(&p);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
@@ -204,6 +206,8 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 			case 6:
 				limpar_tela();
 				printf("============ Administradores ============\n");
+				struct user_data_donor *pointer;
+				delete_donor(&pointer);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
