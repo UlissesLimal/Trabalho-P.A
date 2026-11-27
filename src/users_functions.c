@@ -6,31 +6,8 @@
 #include <stdbool.h>
 #include <string.h>
 #include "../headers/users_functions.h"
-void save_donor_data(struct user_data_donor *lista) {
-    FILE *temp = fopen("temp_donor.txt", "w");
-    if (temp == NULL) {
-        printf("Erro ao criar arquivo temporario de doadores.\n");
-        return;
-    }
-    struct user_data_donor *atual = lista;
-    while (atual != NULL) {
-        fprintf(temp, "%d\n", atual -> ID);
-        fprintf(temp, "%s\n", atual -> name);
-        fprintf(temp, "%d\n", atual -> age);
-        fprintf(temp, "%d\n", atual -> weight);
-        fprintf(temp, "%d\n", atual -> height);
-        fprintf(temp, "%s\n", atual -> blood_type);
-        fprintf(temp, "%d\n", atual -> priority);
-        fprintf(temp, "%s\n", atual -> necessary_organ);
-        atual = atual -> prox;
-    }
-    fclose(temp);
-    remove("donor_data.txt");
-    rename("temp_donor.txt", "donor_data.txt");
-    printf("Dados de doadores salvos com sucesso!\n");
-}
 void receive_donor_data(struct user_data_donor **lista) {
-    FILE *file = fopen("donor_data.txt", "r");
+    FILE *file = fopen("data/donor_data.txt", "r");
     *lista = NULL;
     struct user_data_donor *ultimo = NULL;
     if (file == NULL) {
@@ -125,12 +102,35 @@ void delete_donor(struct user_data_donor **lista) {
     printf("Doador excluido com sucesso!\n");
     save_donor_data(*lista);
 }
+void save_donor_data(struct user_data_donor *lista) {
+    FILE *temp = fopen("data/temp_donor.txt", "w");
+    if (temp == NULL) {
+        printf("Erro ao criar arquivo temporario de doadores.\n");
+        return;
+    }
+    struct user_data_donor *atual = lista;
+    while (atual != NULL) {
+        fprintf(temp, "%d\n", atual -> ID);
+        fprintf(temp, "%s\n", atual -> name);
+        fprintf(temp, "%d\n", atual -> age);
+        fprintf(temp, "%d\n", atual -> weight);
+        fprintf(temp, "%d\n", atual -> height);
+        fprintf(temp, "%s\n", atual -> blood_type);
+        fprintf(temp, "%d\n", atual -> priority);
+        fprintf(temp, "%s\n", atual -> necessary_organ);
+        atual = atual -> prox;
+    }
+    fclose(temp);
+    remove("data/donor_data.txt");
+    rename("data/temp_donor.txt", "data/donor_data.txt");
+    printf("Dados de doadores salvos com sucesso!\n");
+}
 int select_donor() {
     int ID_donor;
     printf("Digite o ID do doador: ");
     scanf("%d", &ID_donor);
     struct user_data_donor donor;
-    if (search_donor(ID_donor, &donor)) {
+    if (select_donor(ID_donor, &donor)) {
         printf("Doador encontrado!!\n");
         show_search_donor(ID_donor);
     }else {
@@ -138,7 +138,7 @@ int select_donor() {
     }
     return ID_donor;
 }
-void_show_search_donor(int ID) {
+void show_search_donor(int ID) {
     struct user_data_donor donor;
     if (search_donor(ID, &donor)) {
         printf("Nome: %s\n", donor.name);
@@ -175,6 +175,60 @@ bool search_donor(int ID, struct user_data_donor *donor) {
     fclose(file);
     return(ID_user_donor == ID);
 }
+void editar_cadastro_donor(struct user_data_donor *d) {
+    int escolha_modificacao;
+    printf("Qual dado deseja modificar?\n");
+    printf("[1] Nome\n");
+    printf("[2] Idade\n");
+    printf("[3] Peso\n");
+    printf("[4] Altura\n");
+    printf("[5] Tipo sanguineo\n");
+    printf("[6] Orgao necessario\n");
+    printf("[7] Prioridade\n");
+    printf("opcao: ");
+    scanf("%d", &escolha_modificacao);
+    while (escolha_modificacao != 1 && escolha_modificacao != 2 && escolha_modificacao != 3 &&
+    escolha_modificacao != 4 && escolha_modificacao != 5 && escolha_modificacao != 6 && escolha_modificacao !=7) {
+        printf("Opcao invalida! Digite novamente: ");
+        scanf("%d", &escolha_modificacao);
+    }
+    switch (escolha_modificacao) {
+        case 1: {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF){}
+            printf("Nome(Alteracao): ");
+            if (fgets(d->name, sizeof(d->name), stdin)) {
+                d->name[strcspn(d->name, "\n")] = '\0';
+            }
+            break;
+        }
+        case 2:
+            printf("Idade(Alteracao): ");
+            scanf("%d", &d->age);
+            break;
+        case 3:
+            printf("Peso(Alteracao): ");
+            scanf("%d", &d->weight);
+            break;
+        case 4:
+            printf("Altura(Alteracao): ");
+            scanf("%d", &d->height);
+            break;
+        case 5:
+            printf("Tipo Sanguineo(Alteracao): ");
+            scanf("%9s", d->blood_type);
+            break;
+        case 6:
+            printf("Orgao Necessario(Alteracao): ");
+            scanf("%19s", &d->priority);
+            break;
+        case 7:
+            printf("Prioridade(Alteracao): ");
+            scanf("%d", &d->priority);
+    }
+    salvar_alteracao_dados_donor(d);
+    printf("Alteracao de cadastro concluida com sucesso\n");
+}
 void salvar_alteracao_dados_donor(struct user_data_donor *atualizado) {
     struct user_data_donor doador;
     FILE *original = fopen("data/donor_data.txt", "r");
@@ -189,26 +243,44 @@ void salvar_alteracao_dados_donor(struct user_data_donor *atualizado) {
     while (fscanf(original, "ID: %d", &doador.ID) == 1) {
         fscanf(original, "%49s", doador.name);
         fscanf(original, "%d", &doador.age);
-        fscanf
+        fscanf(original, "%d", &doador.weight);
+        fscanf(original, "%d", &doador.height);
+        fscanf(original, "%9s", doador.blood_type);
+        fscanf(original, "%d", &doador.priority);
+        fscanf(original, "%19s", doador.necessary_organ);
+        if (doador.ID == atualizado->ID) {
+            fprintf(temporario, "ID: %d\n", atualizado->ID);
+            fprintf(temporario, "%s\n", atualizado->name);
+            fprintf(temporario, "%d\n", atualizado->age);
+            fprintf(temporario, "%d\n", atualizado->weight);
+            fprintf(temporario, "%d\n", atualizado->height);
+            fprintf(temporario, "%s\n", atualizado->blood_type);
+            fprintf(temporario, "%d\n", atualizado->priority);
+            fprintf(temporario, "%s\n", atualizado->necessary_organ);
+            encontrou = 1;
+        }else{
+            fprintf(temporario, "ID: %d\n", doador.ID);
+            fprintf(temporario, "%s\n", doador.name);
+            fprintf(temporario, "%d\n", doador.age);
+            fprintf(temporario, "%d\n", doador.weight);
+            fprintf(temporario, "%d\n", doador.height);
+            fprintf(temporario, "%s\n", doador.blood_type);
+            fprintf(temporario, "%d\n", doador.priority);
+            fprintf(temporario, "%s\n", doador.necessary_organ);
+        }
+    }
+    fclose(original);
+    fclose(temporario);
+    if (encontrou) {
+        remove("data/donor_data.txt");
+        rename("data/donor_data.tmp", "data/donor_data.txt");
+    }else {
+        remove("data/donor_data.tmp");
     }
 }
-void editar_cadastro_donor(struct user_data_donor *d) {
-    int escolha_modificacao;
-    printf("Qual dado deseja modificar?\n");
-    printf("[1] Nome\n");
-    printf("[2] Idade\n");
-    printf("[3] Peso\n");
-    printf("[4] Altura\n");
-    printf("[5] Tipo sanguineo\n");
-    printf("[6] Orgao necessario\n");
-    printf("[7] Prioridade\n");
-    printf("opcao: ");
-    scanf("%d", &escolha_modificacao);
-    while (escolha_modificacao != 1 &&)
-}
 void save_patient_data(struct patient *lista) {
-    FILE *temp = fopen("temp_patient.txt", "w");
-    if (temp == NULL) {
+    FILE *temp = fopen("data/temp_patient.txt", "w");
+    if (temp == NULL){
         printf("Erro ao criar arquivo temporario de pacientes.\n");
         return;
     }
@@ -225,12 +297,12 @@ void save_patient_data(struct patient *lista) {
         atual = atual->prox;
     }
     fclose(temp);
-    remove("patient_data.txt");
-    rename("temp_patient.txt", "patient_data.txt");
+    remove("data/patient_data.txt");
+    rename("data/temp_patient.txt", "data/patient_data.txt");
     printf("Dados de pacientes salvos com sucesso!\n");
 }
 void receive_patient_data(struct patient **lista) {
-    FILE*file = fopen("patient_data.txt", "r");
+    FILE*file = fopen("data/patient_data.txt", "r");
     *lista = NULL;
     struct patient *ultimo = NULL;
     if (file == NULL) {

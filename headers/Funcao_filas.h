@@ -4,6 +4,10 @@
 
 #ifndef TRABALHO_PA_FUNCAO_FILAS_H
 #define TRABALHO_PA_FUNCAO_FILAS_H
-struct paciente;
-void ordenar(struct paciente **inicio_fila, struct paciente *novo_paciente); // ordena os pacientes por ordem de prioridade
+#include "users_functions.h"
+void inicializar_filas(struct patient *filas[]);
+void carregar_filas(patient *filas[]);
+void inserir_ordenado(struct patient *filas[], TipoOrgao orgao, struct patient *novo_paciente);
+void salvar_filas(struct patient *filas[]);
+
 #endif //TRABALHO_PA_FUNCAO_FILAS_H
