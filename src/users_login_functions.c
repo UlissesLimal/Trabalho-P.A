@@ -74,7 +74,7 @@ void login_functions_administrator() { // autenticacao de login do administrador
         }
     }
 }
-void login_functions_users() {
+int login_functions_users() {
     int id_user_patient;
     int password_user_patient;
     int count = 0;
@@ -86,6 +86,7 @@ void login_functions_users() {
     scanf("%d", &password_user_patient);
     if (autenticator_user_patient("data/users_login.txt", id_user_patient, password_user_patient)) {
         printf("Login realizado com sucesso\n");
+        return id_user_patient;
     } else {
         printf("ID ou senha incorreto!!\n");
         count = 1 + count;
@@ -97,6 +98,7 @@ void login_functions_users() {
             scanf("%d", &password_user_patient);
             if (autenticator_user_patient("data/users_login.txt", id_user_patient, password_user_patient)) {
                 printf("Login realizado com sucessor\n");
+                return id_user_patient;
                 count = 0;
             }else {
                 continue;

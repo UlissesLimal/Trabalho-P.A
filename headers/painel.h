@@ -8,7 +8,7 @@
 #include <stdlib.h>
 void limpar_tela();
 void painel_pacientes();
-void op_pacientes(int *verify);
+void op_pacientes(int *verify, int id_paciente_logado);
 void painel_administradores();
 void op_administradores(int *verify);
 void painel_login();

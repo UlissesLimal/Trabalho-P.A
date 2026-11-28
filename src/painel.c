@@ -12,7 +12,7 @@ void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca s
 	#endif
 }
 
-void painel_pacientes(){//painel pacientes 
+void painel_pacientes(){//painel pacientes
 	printf("============ Pacientes ============\n");
 	printf("\n");
 	printf("[1] Minha posicao\n");
@@ -23,12 +23,12 @@ void painel_pacientes(){//painel pacientes
 	printf("Opcao: ");
 	printf("\n");	
 }
-void op_pacientes(int *verify){//selecao das opcoes do painel pacientes
+void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do painel pacientes
 	limpar_tela();
 	int opcao,saida;
 	saida = -1; 
 	while (saida != 0){//resolvido problema de recursao
-		limpar_tela();	
+		limpar_tela();
 		painel_pacientes();
 		scanf("%d",&opcao);
 		while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=0){
@@ -49,9 +49,12 @@ void op_pacientes(int *verify){//selecao das opcoes do painel pacientes
 					scanf("%d", &saida);
 				}
 				break; 
-			case 2:
+			case 2:// mostrar os dados dos pacientes
 				limpar_tela();
 				printf("============ Pacientes ============\n");
+				limpar_tela();
+				printf("Seus dados sao:\n");
+				meus_dados_paciente(id_paciente_logado);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
@@ -228,6 +231,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 	
 }
 void painel_login() {
+	int id_pacient;
 	int logout;
 	int opcao;
 	printf("============ Login ============\n");
@@ -254,9 +258,9 @@ void painel_login() {
 			break;
 		case 2:
 			limpar_tela();
-			login_functions_users();
+			id_pacient = login_functions_users();
 			limpar_tela();
-			op_pacientes(&logout);
+			op_pacientes(&logout, id_pacient);
 			break;
 		case 3:
 			break;

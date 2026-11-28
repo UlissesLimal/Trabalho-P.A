@@ -499,3 +499,8 @@ void salvar_alteracao_patient(struct patient *atualizado){// salva as alteracoes
     rename("data/patient_data.tmp", "data/patient_data.txt");
     printf("Cadastro atualizado com sucesso.\n");
 }
+void meus_dados_paciente(int meu_id) {
+    struct patient patient;
+    search_patient(meu_id, &patient);
+    show_search_patient(meu_id);
+}

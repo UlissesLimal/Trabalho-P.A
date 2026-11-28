@@ -43,4 +43,5 @@ int select_patient();// recebe o id do paciente buscado pelo usuario
 bool search_patient(int ID, struct patient *patient);// busca o usuario no arquivo e retorna verdadeiro ou falso se ele pertencer ou nao
 void salvar_alteracao_patient(struct patient *atualizado); // recebe as alteracoes que foram realizadas no struct e salva em um arquivo
 void editar_cadastro_patient();// Permite o usuario editar os dados do paciente no struct que sera armazenado posteriormente na salvar_cadostro_patient
+void meus_dados_paciente(int meu_id);// recebe o id inserido no login do usuario e realiza coleta de dados para reconhecer qual usuario logador e mostrar os dados
 #endif //TRABALHO_PA_USERS_FUNCTIONS_H
