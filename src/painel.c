@@ -240,7 +240,6 @@ void painel_login() {
 		printf("Escolha uma opcao valida: ");
 		scanf("%d", &opcao);
 	}
-	struct user_data_donor *lista = NULL;
 	switch (opcao) {
 		case 1:
 			limpar_tela();
@@ -249,7 +248,6 @@ void painel_login() {
 			while (logout == 1) {
 				limpar_tela();
 				login_functions_administrator();
-				receive_donor_data(&lista);
 				limpar_tela();
 				op_administradores(&logout);
 			}
@@ -257,7 +255,6 @@ void painel_login() {
 		case 2:
 			limpar_tela();
 			login_functions_users();
-			receive_donor_data(&lista);
 			limpar_tela();
 			op_pacientes(&logout);
 			break;
