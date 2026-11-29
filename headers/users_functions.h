@@ -6,6 +6,14 @@
 #define TRABALHO_PA_USERS_FUNCTIONS_H
 #include <stdio.h>
 #include <stdbool.h>
+typedef enum {
+    CORACAO = 0,
+    RIM = 1,
+    FIGADO = 2,
+    PULMAO = 3,
+    CORNEA = 4,
+    TOTAL_ORGAOS
+}TipoOrgao;
 struct user_data_donor{ //Lista de dados do doador
     int ID;
     char name[50];
@@ -15,6 +23,7 @@ struct user_data_donor{ //Lista de dados do doador
     char blood_type[10];
     int priority;
     char necessary_organ[20];
+    char donor_availability[20];
 };
 struct patient {// armazena os dados do paciente a qual foi realizada a busca
     int ID_patient_search;
@@ -25,6 +34,9 @@ struct patient {// armazena os dados do paciente a qual foi realizada a busca
     char blood_type_patient[10];
     int priority_patient;
     char necessary_organ_patient[20];
+    char patient_availability[20];
+    struct patient *prox;
+    TipoOrgao orgao_enum;
 };
 
 //--------DOADORES-----------

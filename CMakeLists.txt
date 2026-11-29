@@ -12,11 +12,11 @@ add_executable(Trabalho_PA
         src/painel.c
         src/users_functions.c
         src/users_login_functions.c
-        #headers/Funcao_filas.h
+        headers/Funcao_filas.h
         headers/users_functions.h
         headers/users_login_functions.h
         headers/painel.h
         #src/donations.c
         #headers/donations.h
-        #src/Funcao_filas.c
+        src/Funcao_filas.c
 )

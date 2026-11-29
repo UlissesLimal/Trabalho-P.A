@@ -5,17 +5,9 @@
 #include <stdlib.h>
 #include "../headers/Funcao_filas.h"
 #include "../headers/users_functions.h"
-// Enumerando cada orgão para facilitar na hora de percorrer o vetor filas
-typedef enum {
-        CORACAO = 0,
-        RIM = 1,
-        FIGADO = 2,
-        PULMAO = 3,
-        CORNEA = 4,
-        TOTAL_ORGAOS
-}TipoOrgao;
+#include <string.h>// Enumerando cada orgão para facilitar na hora de percorrer o vetor filas
 
-}
+
 // DECLARAÇÃO DAS FILAS DE TRANSPLANTE DE CADA ORGÃO
 // //Função para inicializar todas as filas do vetor como vazias (NULL)
    void inicializar_filas(struct patient *filas[]) {
@@ -26,7 +18,7 @@ typedef enum {
 //Paciente *filas_de_transplante[TOTAL_ORGAOS]; -> Colocar na main
 // função salvamento
 
-void carregar_filas(struct patient*filas[]) {
+void carregar_filas(struct patient *filas[]) {
     FILE *arquivo = fopen("salvar_filas_txt", "r");
     if (arquivo == NULL) {
         printf("Nenhum arquivo anterior encontrado.\n");
@@ -147,3 +139,46 @@ void inserir_ordenado(struct patient *filas[], TipoOrgao orgao, struct patient *
     novo_paciente-> prox = atual->prox; // O novo ponteiro apopnta para quem o antigo atual apontava
     atual->prox= novo_paciente; // O ponteiro atual aponta para o novo paciente
 }
+
+
+// IMPLEMENTAR EM UM NOVO CODIGO.C fila_donations.c
+// Insere uma nova doacao no final da fila correspondente ao 'orgao' (ordem de chegada / FIFO)
+// filas_doacoes: vetor de filas, uma posicao por orgao (0 a TOTAL_ORGAOS - 1)
+// orgao: indice/enum do orgao da doacao
+// nova_doacao: ponteiro para o no da doacao que sera inserido
+// contador_chegada: ponteiro para o contador geral que define a ordem de chegada (1, 2, 3...)
+//void inserir_doacao_chegada(struct donation *filas_doacoes[], TipoOrgao orgao, struct donation *nova_doacao, int *contador_chegada) {
+       // Garante que o no existe e que 'orgao' esta dentro dos limites validos do vetor de filas
+      // if (nova_doacao == NULL || orgao < 0 || orgao >= TOTAL_ORGAOS) {
+      //     return;
+     //  }
+
+       // Registra o orgao tipado dentro do proprio no da doacao
+      // nova_doacao->orgao_enum = orgao;
+
+       // Incrementa o contador geral e grava o numero de chegada nessa doacao
+      // nova_doacao->arrival_order = ++(*contador_chegada);
+
+       // Como o no entrara no fim da fila, ele ainda nao aponta para nenhum proximo elemento
+//    nova_doacao->prox = NULL;
+
+       // Ponteiro duplo para a cabeca da fila do orgao escolhido (permite alterar o primeiro no se estiver vazia)
+      // struct donation **inicio_fila = &filas_doacoes[orgao];
+
+       // Se a fila desse orgao estiver vazia, a nova doacao vira a primeira da fila
+      // if (*inicio_fila == NULL) {
+      //     *inicio_fila = nova_doacao;
+      //     return;
+      // }
+
+       // Ponteiro auxiliar para percorrer a fila do orgao a partir do inicio
+       //struct donation *atual = *inicio_fila;
+
+       // Avanca ate encontrar o ultimo no da fila (aquele cujo 'prox' e NULL)
+      // while (atual->prox != NULL) {
+       //    atual = atual->prox;
+      // }
+
+       // Encadeia a nova doacao apos o ultimo no, preservando a ordem de chegada
+      // atual->prox = nova_doacao;
+ //  }

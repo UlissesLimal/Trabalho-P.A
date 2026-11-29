@@ -6,8 +6,9 @@
 #define TRABALHO_PA_FUNCAO_FILAS_H
 #include "users_functions.h"
 void inicializar_filas(struct patient *filas[]);
-void carregar_filas(patient *filas[]);
+void carregar_filas(struct patient *filas[]);
 void inserir_ordenado(struct patient *filas[], TipoOrgao orgao, struct patient *novo_paciente);
 void salvar_filas(struct patient *filas[]);
 
 #endif //TRABALHO_PA_FUNCAO_FILAS_H
+a
