@@ -3,7 +3,7 @@
 #include "../headers/users_login_functions.h"
 #include "../headers/painel.h"
 #include "../headers/users_functions.h"
-
+//#include "donations.h"
 void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca stdlib.h padrao do c.
 	#ifdef _WIN32
 		system("cls");
@@ -111,16 +111,20 @@ void painel_administradores(){//painel administradores
 	printf("============ Administradores ============");
 	printf("\n");
 	printf("[1] Cadastrar paciente\n");
-	printf("[2] Buscar paciente\n");
-	printf("[3] Adicionar doador\n");
-	printf("[4] Editar dados do paciente\n");
-	printf("[5] Remover paciente\n");            
-	printf("[6] Remover doador\n");
+	printf("[2] Buscar paciente\n");// funcionando
+	printf("[3] Adicionar doador\n");// funcionando
+	printf("[4] Adicionar paciente\n"); // funcionando
+	printf("[5] Remover paciente\n");// funcionando +-
+	printf("[6] Remover doador\n");// funcionando +-
+	printf("[7] Editar dados paciente\n");
+	printf("[8] Editar dados doador\n");// funcionando
+	printf("[9] Painel Doações\n");
 	printf("[0] Logout\n");
 	printf("Opcao: ");
 	printf("\n");
 }
 void op_administradores(int *verify){// selecao das opcaoes painel administradores
+	struct user_data_donor d;
 	limpar_tela();
 	int opcao,saida;
 	saida = -1;
@@ -128,7 +132,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 		limpar_tela();	
 		painel_administradores();
 		scanf("%d",&opcao);
-		while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=5 && opcao !=6 && opcao !=7 && opcao != 0){
+		while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=5 && opcao !=6 && opcao !=7 && opcao != 8 && opcao != 0){
 		printf("Escolha um opcao valida: ");
 		scanf("%d", &opcao);
 		}
@@ -161,6 +165,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 			case 3:
 				limpar_tela();
 				printf("============ Administradores ============\n");
+				add_donor();
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
@@ -173,23 +178,14 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 			case 4: // Editar dados do paciente
 				limpar_tela();
 				printf("============ Administradores ============\n");
-				int id_selecionado = select_patient();
-				int escolha;
-				printf("Deseja alterar algum dado do paciente cadastrado? \n");
-				printf("[1] Sim\n");
-				printf("[2] Nao(voltar)\n");
-				scanf("%d", &escolha);
-				while (escolha != 1 && escolha != 2){
+				add_patient();
+				printf("[0] sair\n");
+				printf("[1] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida);
+				while (saida != 0 && saida != 1){
 					printf("Escolha uma opcao valida:");
-					scanf("%d", &escolha);
-				}
-				if (escolha == 1) {
-					struct patient p;
-					if (search_patient(id_selecionado, &p)) {
-						editar_cadastro_patient(&p);
-					}else {
-						printf("Pacinete nao encontrado. \n");
-					}
+					scanf("%d", &saida);
 				}
 				break;
 			case 5:
@@ -219,8 +215,90 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 					printf("Escolha uma opcao valida:");
 					scanf("%d", &saida); 
 				}
-				break; 
+				break;
+			case 7: // Editar dados do paciente
+				limpar_tela();
+				printf("============ Administradores ============\n");
+				int id_selecionado = select_patient();
+				int escolha;
+				printf("Deseja alterar algum dado do paciente cadastrado? \n");
+				printf("[1] Sim\n");
+				printf("[2] Nao(voltar)\n");
+				printf("Opcao: ");
+				scanf("%d", &escolha);
+				while (escolha != 1 && escolha != 2){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &escolha);
+				}
+				if (escolha == 1) {
+					struct patient p;
+					if (search_patient(id_selecionado, &p)) {
+						editar_cadastro_patient(&p);
+					}else {
+						printf("Pacinete nao encontrado. \n");
+					}
+				}
+				printf("[0] sair\n");
+				printf("[1] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida);
+				while (saida != 0 && saida != 1){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida);
+				}
+				break;
+			case 8:
+				limpar_tela();
+				printf("============ Administradores ============\n");
+				id_selecionado = select_donor();
+				int escolha_doador;
+				printf("Deseja alterar algum dado do paciente cadastrado? \n");
+				printf("[1] Sim\n");
+				printf("[2] Nao(voltar)\n");
+				printf("Opcao: ");
+				scanf("%d", &escolha_doador);
+				while (escolha_doador != 1 && escolha_doador != 2){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &escolha_doador);
+				}
+				if (escolha_doador == 1) {
+					if (search_donor(id_selecionado, &d)) {
+						editar_cadastro_donor();
+					}else {
+						printf("Pacinete nao encontrado. \n");
+					}
+				}
+				printf("[0] sair\n");
+				printf("[1] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida);
+				while (saida != 0 && saida != 1){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida);
+				}
+				break;
+				break;
+			case 9: // entrada no painel de doaceos
+				limpar_tela();
+				int opcao_doacao;
+				printf("============ Administradores ============\n");
+				printf("************ Painel Doações  ************\n");
 
+				printf("[0] sair\n");
+				printf("[1] voltar\n");
+				printf("[2] Efetuar doação\n");
+				printf("Opcao: ");
+				scanf("%d", &saida);
+				while (saida != 0 && saida != 1 ){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida);
+				}
+				switch (opcao_doacao) {
+					case 2:
+						// make_Donation();
+						break;
+				}
+				break;
 			case 0:
 				saida = 0;
 				*verify = 1;
