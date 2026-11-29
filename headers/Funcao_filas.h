@@ -11,3 +11,4 @@ void inserir_ordenado(struct patient *filas[], TipoOrgao orgao, struct patient *
 void salvar_filas(struct patient *filas[]);
 
 #endif //TRABALHO_PA_FUNCAO_FILAS_H
+a
