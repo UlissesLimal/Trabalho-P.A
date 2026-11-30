@@ -19,4 +19,8 @@ add_executable(Trabalho_PA
         #src/donations.c
         #headers/donations.h
         src/Funcao_filas.c
+        src/fila_donations.c
+        headers/fila_donations.h
+        src/relatorios.c
+        headers/relatorios.h
 )

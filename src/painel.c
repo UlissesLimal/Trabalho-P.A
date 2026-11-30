@@ -119,6 +119,7 @@ void painel_administradores(){//painel administradores
 	printf("[7] Editar dados paciente\n");
 	printf("[8] Editar dados doador\n");// funcionando
 	printf("[9] Painel Doações\n");
+	printf("[10] Painel Lista\n");
 	printf("[0] Logout\n");
 	printf("Opcao: ");
 	printf("\n");
@@ -132,7 +133,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 		limpar_tela();	
 		painel_administradores();
 		scanf("%d",&opcao);
-		while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=5 && opcao !=6 && opcao !=7 && opcao != 8 && opcao != 0){
+		while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=5 && opcao !=6 && opcao !=7 && opcao != 8 && opcao != 9 && opcao != 10 && opcao != 0){
 		printf("Escolha um opcao valida: ");
 		scanf("%d", &opcao);
 		}
@@ -299,6 +300,70 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 						break;
 				}
 				break;
+			case 10:
+				limpar_tela();
+				int opcao_lista;
+				printf("============ Administradores ============\n");
+				printf("************ Painel Listas  ************\n");
+				printf("[0] Ver lista por orgao\n");
+				printf("[1] Ver lista complata\n");
+				printf("[2] Ver posicao paciente por id\n");
+				printf("Opcao: ");
+				scanf("%d", &opcao_lista);
+				while (opcao_lista != 0 && opcao_lista != 1 && opcao_lista != 2){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &opcao_lista);
+				}
+				switch (opcao_lista) {
+					case 0:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("************ Painel Listas  ************\n");
+						printf("[0] sair\n");
+						printf("[1] voltar\n");
+						printf("Opcao: ");
+						scanf("%d", &saida);
+						while (saida != 0 && saida != 1 ){
+							printf("Escolha uma opcao valida:");
+							scanf("%d", &saida);
+						}
+						break;
+					case 1:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("************ Painel Listas  ************\n");
+						printf("[0] sair\n");
+						printf("[1] voltar\n");
+						printf("Opcao: ");
+						scanf("%d", &saida);
+						while (saida != 0 && saida != 1 ){
+							printf("Escolha uma opcao valida:");
+							scanf("%d", &saida);
+						}
+						break;
+					case 2:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("************ Painel Listas  ************\n");
+						printf("[0] sair\n");
+						printf("[1] voltar\n");
+						printf("Opcao: ");
+						scanf("%d", &saida);
+						while (saida != 0 && saida != 1 ){
+							printf("Escolha uma opcao valida:");
+							scanf("%d", &saida);
+						}
+						break;
+				}
+				printf("[0] sair\n");
+				printf("[1] voltar\n");
+				printf("Opcao: ");
+				scanf("%d", &saida);
+				while (saida != 0 && saida != 1 ){
+					printf("Escolha uma opcao valida:");
+					scanf("%d", &saida);
+				}
+				break;
 			case 0:
 				saida = 0;
 				*verify = 1;
@@ -339,6 +404,12 @@ void painel_login() {
 			id_pacient = login_functions_users();
 			limpar_tela();
 			op_pacientes(&logout, id_pacient);
+			while (logout == 1) {
+				limpar_tela();
+				login_functions_users();
+				limpar_tela();
+				op_pacientes(&logout, id_pacient);
+			}
 			break;
 		case 3:
 			break;

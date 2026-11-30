@@ -10,9 +10,17 @@ static void limpar_buffer_stdin() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF){}
 }
-
-
-void add_donor() { // adiciona doador no arquivo
+static int ler_int(const char *msg) {
+    int x;
+    printf("%s", msg);
+    while (scanf("%d", &x) != 1) {
+        limpar_buffer_stdin();
+        printf("Digite um numero valido: ");
+    }
+    return x;
+}
+void add_donor() {
+    // adiciona doador no arquivo
     struct user_data_donor novo;
     struct user_data_donor existente;
     printf("\n--- Novo Cadastro de Doador ---\n");
@@ -27,17 +35,12 @@ void add_donor() { // adiciona doador no arquivo
     if (fgets(novo.name, sizeof(novo.name), stdin)) {
         novo.name[strcspn(novo.name, "\r\n")] = '\0';
     }
-    printf("Idade: ");
-    scanf("%d", &novo.age);
-    printf("Peso: ");
-    scanf("%d", &novo.weight);
-    printf("Altura: ");
-    scanf("%d", &novo.height);
-    printf("Tipo sanguineo: ");
+    novo.age = ler_int("Idade: ");
+    novo.weight = ler_int("Peso: ");
+    novo.height = ler_int("Altura: ");
+    printf("Tipo sanguineo do doador: ");
     scanf("%9s", novo.blood_type);
-    printf("Prioridade: ");
-    scanf("%d", &novo.priority);
-    printf("Orgao necessario: ");
+    novo.priority = ler_int("Prioridade: ");
     scanf("%19s", novo.necessary_organ);
     printf("Disponibilidade do doador: ");
     scanf("%19s", novo.donor_availability);
@@ -146,7 +149,8 @@ bool search_donor(int ID, struct user_data_donor *donor) { //busca o doador dese
     fclose(file);
     return false;
 }
-void editar_cadastro_donor() { //edita os dados do doador buscado
+void editar_cadastro_donor() {
+    //edita os dados do doador buscado
     int busca_id;
     printf("Digite o ID do doador para editar: ");
     scanf("%d", &busca_id);
@@ -165,17 +169,14 @@ void editar_cadastro_donor() { //edita os dados do doador buscado
     printf("[6] Orgao necessario\n");
     printf("[7] Prioridade\n");
     printf("[8] Disponibilidade\n");
-    printf("opcao: ");
-    scanf("%d", &escolha_modificacao);
+    escolha_modificacao = ler_int("opcao: ");
     while (escolha_modificacao != 1 && escolha_modificacao != 2 && escolha_modificacao != 3 &&
     escolha_modificacao != 4 && escolha_modificacao != 5 && escolha_modificacao != 6 && escolha_modificacao !=7 && escolha_modificacao !=8 && escolha_modificacao !=0) {
-        printf("Opcao invalida! Digite novamente: ");
-        scanf("%d", &escolha_modificacao);
+        escolha_modificacao = ler_int("Opcao invalida! Digite novamente: ");
     }
     switch (escolha_modificacao) {
         case 1: {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF){}
+            limpar_buffer_stdin();
             printf("Nome(Alteracao): ");
             if (fgets(d.name, sizeof(d.name), stdin)) {
                 d.name[strcspn(d.name, "\r\n")] = '\0';
@@ -183,16 +184,13 @@ void editar_cadastro_donor() { //edita os dados do doador buscado
             break;
         }
         case 2:
-            printf("Idade(Alteracao): ");
-            scanf("%d", &d.age);
+            d.age = ler_int("Idade(Alteracao): ");
             break;
         case 3:
-            printf("Peso(Alteracao): ");
-            scanf("%d", &d.weight);
+            d.weight = ler_int("Peso(Alteracao): ");
             break;
         case 4:
-            printf("Altura(Alteracao): ");
-            scanf("%d", &d.height);
+            d.height = ler_int("Altura(Alteracao): ");
             break;
         case 5:
             printf("Tipo Sanguineo(Alteracao): ");
@@ -203,8 +201,7 @@ void editar_cadastro_donor() { //edita os dados do doador buscado
             scanf("%19s", d.necessary_organ);
             break;
         case 7:
-            printf("Prioridade(Alteracao): ");
-            scanf("%d", &d.priority);
+            d.priority = ler_int("Prioridade(Alteracao): ");
             break;
 
         case 8:
@@ -285,16 +282,12 @@ void add_patient() { //adiciona paciente no arquivo
     if (fgets(novo.name_patient, sizeof(novo.name_patient), stdin)) {
         novo.name_patient[strcspn(novo.name_patient, "\r\n")] = '\0';
     }
-    printf("Idade: ");
-    scanf("%d", &novo.age_patient);
-    printf("Peso: ");
-    scanf("%d", &novo.weight_patient);
-    printf("Altura: ");
-    scanf("%d", &novo.height_patient);
+    novo.age_patient = ler_int("Idade: ");
+    novo.weight_patient = ler_int("Peso: ");
+    novo.height_patient = ler_int("Altura: ");
     printf("Tipo sanguineo: ");
     scanf("%9s", novo.blood_type_patient);
-    printf("Prioridade: ");
-    scanf("%d", &novo.priority_patient);
+    novo.priority_patient = ler_int("Prioridade: ");
     printf("Orgao necessario: ");
     scanf("%19s", novo.necessary_organ_patient);
     printf("Disponibilidade do paciente: ");
@@ -433,33 +426,27 @@ void editar_cadastro_patient() { // modifica cadastro paciente
     printf("[6] Orgao necessario\n");
     printf("[7] Prioridade\n");
     printf("[8] Disponibilidade\n");
-    printf("opcao: ");
-    scanf("%d", &escolha_modificacao);
-    while (escolha_modificacao !=1 && escolha_modificacao !=2 && escolha_modificacao !=3 && escolha_modificacao !=4 && escolha_modificacao !=5 && escolha_modificacao !=6 && escolha_modificacao !=7 && escolha_modificacao != 8 && escolha_modificacao != 0){
-        printf("Escolha um opcao valida: ");
-        scanf("%d", &escolha_modificacao);
+    escolha_modificacao = ler_int("opcao: ");
+    while (escolha_modificacao !=1 && escolha_modificacao !=2 && escolha_modificacao !=3 && escolha_modificacao !=4 && escolha_modificacao !=5 && escolha_modificacao !=6 && escolha_modificacao !=7 && escolha_modificacao != 8 && escolha_modificacao != 0) {
+        escolha_modificacao = ler_int("Escolha uma opcao valida");
     }
     switch (escolha_modificacao) {
         case 1: {
-            int c;
-            while ((c = getchar()) != '\n' && c!= EOF){}
+            limpar_buffer_stdin();
             printf("Nome(Alteracao): ");
-            if (fgets(p.name_patient, sizeof(p.name_patient), stdin)) {
+            if (fgets(p.name_patient, sizeof(p.name_patient), stdin)){
                 p.name_patient[strcspn(p.name_patient, "\r\n")] = '\0';
             }
             break;
         }
         case 2:
-            printf("Idade(Alteracao): ");
-            scanf("%d", &p.age_patient);
+            p.age_patient = ler_int("Idade(Alteracao): ");
             break;
         case 3:
-            printf("Peso(Alteracao): ");
-            scanf("%d", &p.weight_patient);
+            p.weight_patient = ler_int("Peso(Alteracao): ");
             break;
         case 4:
-            printf("Altura(Alteracao): ");
-            scanf("%d", &p.height_patient);
+            p.height_patient = ler_int("Altura(Alteracao): ");
             break;
         case 5:
             printf("Tipo Sanguineo(Alteracao): ");
@@ -470,8 +457,7 @@ void editar_cadastro_patient() { // modifica cadastro paciente
             scanf("%19s", p.necessary_organ_patient);
             break;
         case 7:
-            printf("Prioridade(Alteracao): ");
-            scanf("%d", &p.priority_patient);
+            p.priority_patient = ler_int("Prioridade(Alteracao): ");
             break;
         case 8:
             printf("Disponibilidade(Alteracao): ");
