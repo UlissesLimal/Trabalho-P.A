@@ -10,7 +10,7 @@
 
 // DECLARAÇÃO DAS FILAS DE TRANSPLANTE DE CADA ORGÃO
 // //Função para inicializar todas as filas do vetor como vazias (NULL)
-   void inicializar_filas(struct patient *filas[]) {
+void inicializar_filas(struct patient *filas[]) {
     for (int i = 0; i < TOTAL_ORGAOS; i++) {
         filas[i] = NULL; // Cada posição do vetor começa sem nenhum paciente
     }
@@ -19,7 +19,7 @@
 // função salvamento
 
 void carregar_filas(struct patient *filas[]) {
-    FILE *arquivo = fopen("salvar_filas_txt", "r");
+    FILE *arquivo = fopen("patient_data.txt", "r");
     if (arquivo == NULL) {
         printf("Nenhum arquivo anterior encontrado.\n");
         return;
@@ -73,8 +73,8 @@ void carregar_filas(struct patient *filas[]) {
 }
 
 void salvar_filas(struct patient *filas[]) {
-    // Abre o arquivo de texto para escrita ("w")
-    FILE *arquivo = fopen("salvar_filas_txt", "w");
+    // Abre o arquivo de texto para escrita ("a") adicona a nova fila no fim do arquivo
+    FILE *arquivo = fopen("salvar_filas_txt", "a");
 
     if (arquivo == NULL) {
         printf("Erro ao abrir o arquivo para salvamento!\n");
@@ -141,44 +141,44 @@ void inserir_ordenado(struct patient *filas[], TipoOrgao orgao, struct patient *
 }
 
 
-// IMPLEMENTAR EM UM NOVO CODIGO.C fila_donations.c
-// Insere uma nova doacao no final da fila correspondente ao 'orgao' (ordem de chegada / FIFO)
-// filas_doacoes: vetor de filas, uma posicao por orgao (0 a TOTAL_ORGAOS - 1)
-// orgao: indice/enum do orgao da doacao
-// nova_doacao: ponteiro para o no da doacao que sera inserido
-// contador_chegada: ponteiro para o contador geral que define a ordem de chegada (1, 2, 3...)
-//void inserir_doacao_chegada(struct donation *filas_doacoes[], TipoOrgao orgao, struct donation *nova_doacao, int *contador_chegada) {
-       // Garante que o no existe e que 'orgao' esta dentro dos limites validos do vetor de filas
-      // if (nova_doacao == NULL || orgao < 0 || orgao >= TOTAL_ORGAOS) {
-      //     return;
-     //  }
+void pesquisar_posicao(int id_usuario) {
+    // Verifica se o vetor de filas e valido antes de tentar acessar suas posicoes
+    if (filas == NULL) {
+        printf("Filas nao inicializadas.\n");
+        return;
+    }
 
-       // Registra o orgao tipado dentro do proprio no da doacao
-      // nova_doacao->orgao_enum = orgao;
+    // Laco externo: percorre cada fila de orgao (de 0 ate TOTAL_ORGAOS - 1)
+    for (int i = 0; i < TOTAL_ORGAOS; i++) {
+        // Aponta para o primeiro paciente da fila do orgao atual
+        struct patient *atual = filas[i];
 
-       // Incrementa o contador geral e grava o numero de chegada nessa doacao
-      // nova_doacao->arrival_order = ++(*contador_chegada);
+        // Reinicia o contador de posicao em 1 para cada nova fila de orgao
+        int posicao = 1;
 
-       // Como o no entrara no fim da fila, ele ainda nao aponta para nenhum proximo elemento
-//    nova_doacao->prox = NULL;
+        // Laco interno: caminha no por no dentro da fila do orgao 'i' ate o fim (NULL)
+        while (atual != NULL) {
+            // Compara o ID do paciente atual com o ID que o usuario digitou
+            if (atual->ID_patient_search == id_usuario) {
+                printf("\n--- Paciente Encontrado ---\n");
+                printf("ID: %d\n", atual->ID_patient_search);
+                printf("Nome: %s\n", atual->name_patient);
+                printf("Orgao: %s (codigo %d)\n", atual->necessary_organ_patient, (int)atual->orgao_enum);
+                printf("Prioridade: %d\n", atual->priority_patient);
+                printf("Posicao na fila do orgao: %d\n", posicao);
 
-       // Ponteiro duplo para a cabeca da fila do orgao escolhido (permite alterar o primeiro no se estiver vazia)
-      // struct donation **inicio_fila = &filas_doacoes[orgao];
+                // Encerra a funcao imediatamente, pois os IDs sao unicos no sistema
+                return;
+            }
 
-       // Se a fila desse orgao estiver vazia, a nova doacao vira a primeira da fila
-      // if (*inicio_fila == NULL) {
-      //     *inicio_fila = nova_doacao;
-      //     return;
-      // }
+            // Avanca para o proximo paciente da fila e incrementa a posicao
+            atual = atual->prox;
+            posicao++;
+        }
+    }
 
-       // Ponteiro auxiliar para percorrer a fila do orgao a partir do inicio
-       //struct donation *atual = *inicio_fila;
+    // Se saiu dos dois lacos sem dar 'return', o ID nao existe em nenhuma das filas
+    printf("Paciente com ID %d nao encontrado em nenhuma fila.\n", id_usuario);
+}
 
-       // Avanca ate encontrar o ultimo no da fila (aquele cujo 'prox' e NULL)
-      // while (atual->prox != NULL) {
-       //    atual = atual->prox;
-      // }
-
-       // Encadeia a nova doacao apos o ultimo no, preservando a ordem de chegada
-      // atual->prox = nova_doacao;
- //  }
+//void imprimir
