@@ -141,7 +141,7 @@ void inserir_ordenado(struct patient *filas[], TipoOrgao orgao, struct patient *
 }
 
 
-void pesquisar_posicao(int id_usuario) {
+void pesquisar_posicao(struct patient *filas[],int id_usuario) {
     // Verifica se o vetor de filas e valido antes de tentar acessar suas posicoes
     if (filas == NULL) {
         printf("Filas nao inicializadas.\n");
@@ -181,4 +181,78 @@ void pesquisar_posicao(int id_usuario) {
     printf("Paciente com ID %d nao encontrado em nenhuma fila.\n", id_usuario);
 }
 
-//void imprimir
+// Vetor de nomes legiveis indexado diretamente pelos valores de TipoOrgao (0 a 4)
+static const char *NOMES_ORGAOS[TOTAL_ORGAOS] = {
+    "CORACAO",
+    "RIM",
+    "FIGADO",
+    "PULMAO",
+    "CORNEA"
+};
+
+// Percorre todas as filas de orgaos e imprime todos os pacientes cadastrados
+void imprimir_todos_pacientes(struct patient *filas[]) {
+    if (filas == NULL) {
+        printf("Filas nao inicializadas.\n");
+        return;
+    }
+
+    int total_geral = 0;
+
+    printf("\n==================== FILAS DE PACIENTES ====================\n");
+
+    // Percorre cada fila de orgao (de CORACAO ate CORNEA)
+    for (int i = 0; i < TOTAL_ORGAOS; i++) {
+        const char *nome_orgao;
+
+        // Valida se o indice 'i' esta dentro do vetor NOMES_ORGAOS
+        if (i >= 0 && i < TOTAL_ORGAOS) {
+            nome_orgao = NOMES_ORGAOS[i];
+        } else {
+            nome_orgao = "DESCONHECIDO";
+        }
+
+        printf("\n--- Orgao: %s (codigo %d) ---\n", nome_orgao, i);
+
+        struct patient *atual = filas[i];
+
+        // Se a fila desse orgao estiver vazia, avisa e passa para o proximo
+        if (atual == NULL) {
+            printf("  Nenhum paciente na fila.\n");
+            continue;
+        }
+
+        int posicao = 1;
+
+        // Caminha no por no na fila ordenada daquele orgao
+        while (atual != NULL) {
+            const char *orgao_no;
+
+            // Traduz o enum do paciente com seguranca; se estiver fora da faixa, usa o texto salvo
+            if (atual->orgao_enum >= 0 && atual->orgao_enum < TOTAL_ORGAOS) {
+                orgao_no = NOMES_ORGAOS[atual->orgao_enum];
+            } else {
+                orgao_no = atual->necessary_organ_patient;
+            }
+
+            printf("  %d. ID: %d | Nome: %s | Idade: %d | Peso: %dkg | Altura: %dcm | "
+                   "Sangue: %s | Prioridade: %d | Orgao: %s\n",
+                   posicao,
+                   atual->ID_patient_search,
+                   atual->name_patient,
+                   atual->age_patient,
+                   atual->weight_patient,
+                   atual->height_patient,
+                   atual->blood_type_patient,
+                   atual->priority_patient,
+                   orgao_no);
+
+            atual = atual->prox;
+            posicao++;
+            total_geral++;
+        }
+    }
+
+    printf("\nTotal geral de pacientes nas filas: %d\n", total_geral);
+    printf("==============================================================\n");
+}

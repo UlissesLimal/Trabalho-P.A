@@ -38,7 +38,9 @@ struct patient {// armazena os dados do paciente a qual foi realizada a busca
     struct patient *prox;
     TipoOrgao orgao_enum;
 };
-
+//--------outros------------
+void limpar_buffer_stdin();
+int ler_int(const char *msg);
 //--------DOADORES-----------
 void add_donor();// adiciona doador na lista
 void delete_donor();// deleta o doador que voce quer

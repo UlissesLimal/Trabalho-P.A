@@ -6,16 +6,16 @@
 #include <stdbool.h>
 #include <string.h>
 #include "../headers/users_functions.h"
-static void limpar_buffer_stdin() {
+void limpar_buffer_stdin() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF){}
 }
-static int ler_int(const char *msg) {
+int ler_int(const char *msg) {
     int x;
     printf("%s", msg);
     while (scanf("%d", &x) != 1) {
         limpar_buffer_stdin();
-        printf("Digite um numero valido: ");
+        printf("Digite um numero inteiro: ");
     }
     return x;
 }
@@ -169,10 +169,15 @@ void editar_cadastro_donor() {
     printf("[6] Orgao necessario\n");
     printf("[7] Prioridade\n");
     printf("[8] Disponibilidade\n");
+    printf("[0] Cancelar/Voltar\n");
     escolha_modificacao = ler_int("opcao: ");
     while (escolha_modificacao != 1 && escolha_modificacao != 2 && escolha_modificacao != 3 &&
-    escolha_modificacao != 4 && escolha_modificacao != 5 && escolha_modificacao != 6 && escolha_modificacao !=7 && escolha_modificacao !=8 && escolha_modificacao !=0) {
+    escolha_modificacao != 4 && escolha_modificacao != 5 && escolha_modificacao != 6 && escolha_modificacao !=7 && escolha_modificacao !=8 && escolha_modificacao != 0) {
         escolha_modificacao = ler_int("Opcao invalida! Digite novamente: ");
+    }
+    if (escolha_modificacao == 0) {
+        printf("Edicao cancelada.\n");
+        return;
     }
     switch (escolha_modificacao) {
         case 1: {
@@ -426,10 +431,16 @@ void editar_cadastro_patient() { // modifica cadastro paciente
     printf("[6] Orgao necessario\n");
     printf("[7] Prioridade\n");
     printf("[8] Disponibilidade\n");
+    printf("[0] Cancelar/Voltar\n");
     escolha_modificacao = ler_int("opcao: ");
     while (escolha_modificacao !=1 && escolha_modificacao !=2 && escolha_modificacao !=3 && escolha_modificacao !=4 && escolha_modificacao !=5 && escolha_modificacao !=6 && escolha_modificacao !=7 && escolha_modificacao != 8 && escolha_modificacao != 0) {
         escolha_modificacao = ler_int("Escolha uma opcao valida");
     }
+    if (escolha_modificacao == 0) {
+        printf("Edicao cancelada.\n");
+        return;
+    }
+
     switch (escolha_modificacao) {
         case 1: {
             limpar_buffer_stdin();
