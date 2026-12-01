@@ -50,7 +50,7 @@ void calcular_media(void) {
        }
        fclose(arq_pacientes);
    }
-   FILE *relatorio = fopen("data/relatorios.txt", "a");//homemsexual
+   FILE *relatorio = fopen("data/relatorios.txt", "a");
     if (relatorio == NULL) {
         printf("Erro ao abrir o arquivo.\n");
         return;

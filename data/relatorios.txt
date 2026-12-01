@@ -1,1 +1,32 @@
 
+
+=== RELATORIO DE MEDIAS ===
+
+--- Doadores (Total: 3) ---
+Media de idade: 55.33
+Media de peso: 132.67
+Media de altura: 184.00
+
+--- Pacientes (Total: 5) ---
+Media de idade: 32.80
+Media de peso: 84.20
+Media de altura: 183.60
+
+=== TOTAL DE DOADORES POR ORGAO ===
+
+Coracao: 2
+coracao: 1
+
+Total de doadores: 3
+
+=== RELATORIO DE MEDIAS ===
+
+--- Doadores (Total: 3) ---
+Media de idade: 55.33
+Media de peso: 94.67
+Media de altura: 184.00
+
+--- Pacientes (Total: 6) ---
+Media de idade: 30.67
+Media de peso: 84.50
+Media de altura: 183.33

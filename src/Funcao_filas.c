@@ -5,8 +5,8 @@
 #include <stdlib.h>
 #include "../headers/Funcao_filas.h"
 #include "../headers/users_functions.h"
-#include "donations.h"
-#include <string.h>// Enumerando cada orgão para facilitar na hora de percorrer o vetor filas
+#include <string.h>
+#include <ctype.h>
 
 
 // DECLARAÇÃO DAS FILAS DE TRANSPLANTE DE CADA ORGÃO
@@ -19,136 +19,148 @@ void inicializar_filas(struct patient *filas[]) {
 //Paciente *filas_de_transplante[TOTAL_ORGAOS]; -> Colocar na main
 // função salvamento
 
+// Vetor de nomes legiveis indexado diretamente pelos valores de TipoOrgao (0 a 4)
+static const char *NOMES_ORGAOS[TOTAL_ORGAOS] = {
+    "CORACAO",
+    "RIM",
+    "FIGADO",
+    "PULMAO",
+    "CORNEA"
+};
+
 void carregar_filas(struct patient *filas[]) {
-    FILE *arquivo = fopen("patient_data.txt", "r");
+    if (filas == NULL) return;
+
+    FILE *arquivo = fopen("data/patient_data.txt", "r");
     if (arquivo == NULL) {
-        printf("Nenhum arquivo anterior encontrado.\n");
+        perror("Erro ao abrir o arquivo de pacientes");
         return;
     }
-    int id;
-    char nome[50];
-    int idade;
-    int peso;
-    int altura;
-    char tipo_sanguineo[10];
-    int prioridade;
-    char orgao_texto[20];
-    int orgao_enum;
-    //%49[^,] :lê até 49 caracteres antes da primeira vírgula
-    //
-    while (fscanf(
-               arquivo,
-               " %d,%49[^,],%d,%d,%d,%9[^,],%d,%19[^,],%d",
-               &id,
-               nome,
-               &idade,
-               &peso,
-               &altura,
-               tipo_sanguineo,
-               &prioridade,
-               orgao_texto,
-               &orgao_enum) == 9) {
-        if (orgao_enum >= 0 && orgao_enum < TOTAL_ORGAOS) {
-            struct patient *novo = malloc(sizeof(struct patient));
 
-            if (novo == NULL) {
-                printf("Erro de alocacao de memoria ao carregar paciente.\n");
+    struct patient dados = {0};
+    int total = 0;
+    int leitura;
+
+    while ((leitura = fscanf(
+        arquivo,
+        " ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
+        &dados.ID_patient_search,
+        dados.name_patient,
+        &dados.age_patient,
+        &dados.weight_patient,
+        &dados.height_patient,
+        dados.blood_type_patient,
+        &dados.priority_patient,
+        dados.necessary_organ_patient,
+        dados.patient_availability
+    )) == 9) {
+        int orgao_enum = -1;
+        char orgao_normalizado[20];
+        strcpy(orgao_normalizado, dados.necessary_organ_patient);
+
+        for (int i = 0; orgao_normalizado[i] != '\0'; i++) {
+            orgao_normalizado[i] = (char)toupper((unsigned char)orgao_normalizado[i]);
+        }
+
+        for (int i = 0; i < TOTAL_ORGAOS; i++) {
+            if (strcmp(orgao_normalizado, NOMES_ORGAOS[i]) == 0) {
+                orgao_enum = i;
                 break;
             }
-            novo->ID_patient_search = id;
-            strcpy(novo->name_patient, nome);
-            novo->age_patient = idade;
-            novo->weight_patient = peso;
-            novo->height_patient = altura;
-            strcpy(novo->blood_type_patient, tipo_sanguineo);
-            novo->priority_patient = prioridade;
-            strcpy(novo->necessary_organ_patient, orgao_texto);
-            novo->orgao_enum = (TipoOrgao)orgao_enum;
-            novo->prox = NULL;
-
-            inserir_ordenado(filas, novo->orgao_enum, novo);
         }
-        fclose(arquivo);
-        printf("Filas carregadas com sucesso!\n");
+
+        if (orgao_enum == -1) {
+            printf("Orgao invalido no paciente %d.\n", dados.ID_patient_search);
+            continue;
+        }
+
+        struct patient *novo = malloc(sizeof *novo);
+        if (novo == NULL) {
+            printf("Erro de alocacao de memoria ao carregar paciente.\n");
+            break;
+        }
+
+        *novo = dados;
+        novo->orgao_enum = (TipoOrgao)orgao_enum;
+        novo->prox = NULL;
+        inserir_ordenado(filas, novo->orgao_enum, novo);
+        total++;
     }
+
+    if (ferror(arquivo)) {
+        perror("Erro ao ler pacientes");
+    } else if (leitura != EOF && leitura != 9) {
+        fprintf(stderr, "Registro de paciente invalido: leitura interrompida.\n");
+    }
+    fclose(arquivo);
+    printf("Total de pacientes carregados: %d\n", total);
 }
 
 void salvar_filas(struct patient *filas[]) {
-    // Abre o arquivo de texto para escrita ("a") adicona a nova fila no fim do arquivo
-    FILE *arquivo = fopen("salvar_filas_txt", "a");
+    if (filas == NULL) return;
 
+    // Exporta uma copia das filas sem duplicar registros.
+    FILE *arquivo = fopen("data/salvar_filas.txt", "w");
     if (arquivo == NULL) {
-        printf("Erro ao abrir o arquivo para salvamento!\n");
+        perror("Erro ao abrir o arquivo para salvamento");
         return;
     }
 
-    // Varre o vetor de filas de órgãos
-    for (int i = 0; i < TOTAL_ORGAOS; i++) {
+    int erro = 0;
+    for (int i = 0; i < TOTAL_ORGAOS && !erro; i++) {
         struct patient *atual = filas[i];
-
-        // Varre os pacientes daquela fila específica
-        for (int i = 0; i < TOTAL_ORGAOS; i++) {
-            struct patient *atual = filas[i];
-            while (atual != NULL) {
-                fprintf(
-                    arquivo,
-                    "%d,%s,%d,%d,%d,%s,%d,%s,%d\n",
-                    atual->ID_patient_search,
-                    atual->name_patient,
-                    atual->age_patient,
-                    atual->weight_patient,
-                    atual->height_patient,
-                    atual->blood_type_patient,
-                    atual->priority_patient,
-                    atual->necessary_organ_patient,
-                    (int)atual->orgao_enum
-                );
-                atual = atual->prox;
+        while (atual != NULL) {
+            if (fprintf(arquivo, "%d,%s,%d,%d,%d,%s,%d,%s,%d\n",
+                        atual->ID_patient_search,
+                        atual->name_patient,
+                        atual->age_patient,
+                        atual->weight_patient,
+                        atual->height_patient,
+                        atual->blood_type_patient,
+                        atual->priority_patient,
+                        atual->necessary_organ_patient,
+                        (int)atual->orgao_enum) < 0) {
+                erro = 1;
+                break;
             }
+            atual = atual->prox;
         }
     }
-
-    fclose(arquivo);
-    printf("Filas salvas com sucesso no arquivo!\n");
+    if (fclose(arquivo) == EOF) erro = 1;
+    if (erro) fprintf(stderr, "Erro ao salvar filas.\n");
+    else printf("Filas salvas com sucesso!\n");
 }
+
 //chamando a função salvamento na main
 //salvar_filas(filas_de_transplante);
 
 void inserir_ordenado(struct patient *filas[], TipoOrgao orgao, struct patient *novo_paciente) {
-    if (novo_paciente == NULL || orgao < 0 || orgao >= TOTAL_ORGAOS) {
+    if (filas == NULL || novo_paciente == NULL || orgao < 0 || orgao >= TOTAL_ORGAOS) {
         return;
     }
     //1. Compara a urgencia do novo paciente com a do primeiro da fila e o inseri como primeiro se//
     //a sua urgencia for maior ou se o primeiro for null//
     novo_paciente->prox = NULL;
     struct patient **inicio_fila = &filas[orgao]; // ATUALIZA A CABEÇA DA FILA
-    return;
     if (*inicio_fila == NULL || novo_paciente->priority_patient > (*inicio_fila)->priority_patient) {
         novo_paciente->prox = *inicio_fila;
         *inicio_fila = novo_paciente;
         return;
     }
-
     struct patient *atual = *inicio_fila;
     // WHILE para caminhar pela lista enquanto houver proximo e a urgencia do proximo for >= à do novo
     while (atual->prox != NULL && atual->prox->priority_patient >= novo_paciente->priority_patient) {
         atual = atual->prox; // O ponteiro avança pro prximo nó
     }
-
-
-
     novo_paciente-> prox = atual->prox; // O novo ponteiro apopnta para quem o antigo atual apontava
     atual->prox= novo_paciente; // O ponteiro atual aponta para o novo paciente
 }
-
-
 void pesquisar_posicao(struct patient *filas[],int id_usuario) {
     // Verifica se o vetor de filas e valido antes de tentar acessar suas posicoes
     if (filas == NULL) {
         printf("Filas nao inicializadas.\n");
         return;
     }
-
     // Laco externo: percorre cada fila de orgao (de 0 ate TOTAL_ORGAOS - 1)
     for (int i = 0; i < TOTAL_ORGAOS; i++) {
         // Aponta para o primeiro paciente da fila do orgao atual
@@ -181,15 +193,6 @@ void pesquisar_posicao(struct patient *filas[],int id_usuario) {
     // Se saiu dos dois lacos sem dar 'return', o ID nao existe em nenhuma das filas
     printf("Paciente com ID %d nao encontrado em nenhuma fila.\n", id_usuario);
 }
-
-// Vetor de nomes legiveis indexado diretamente pelos valores de TipoOrgao (0 a 4)
-static const char *NOMES_ORGAOS[TOTAL_ORGAOS] = {
-    "CORACAO",
-    "RIM",
-    "FIGADO",
-    "PULMAO",
-    "CORNEA"
-};
 
 // Percorre todas as filas de orgaos e imprime todos os pacientes cadastrados
 void imprimir_todos_pacientes(struct patient *filas[]) {
