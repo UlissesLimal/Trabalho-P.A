@@ -293,9 +293,9 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				printf("[1] Efetuar doação\n");
 				printf("Opcao: ");
 				scanf("%d", &opcao_doacao);
-				while (opcao_doacao != 0 && opcao_doacao != 1){
+				while (opcao_doacao != 0 && opcao_doacao != 1) {
 					printf("Escolha uma opcao valida:");
-					scanf("%d", &saida);
+					scanf("%d", &opcao_doacao);
 				}
 				switch (opcao_doacao) {
 					case 1: {
@@ -316,61 +316,6 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 						break;
 					}
 				}
-			case 10:
-				limpar_tela();
-				int opcao_lista;
-				printf("============ Administradores ============\n");
-				printf("************ Painel Listas  ************\n");
-				printf("[0] Ver lista por orgao\n");
-				printf("[1] Ver lista complata\n");
-				printf("[2] Ver posicao paciente por id\n");
-				printf("Opcao: ");
-				scanf("%d", &opcao_lista);
-				while (opcao_lista != 0 && opcao_lista != 1 && opcao_lista != 2){
-					printf("Escolha uma opcao valida:");
-					scanf("%d", &opcao_lista);
-				}
-				switch (opcao_lista) {
-					case 0:
-						limpar_tela();
-						printf("============ Administradores ============\n");
-						printf("************ Painel Listas  ************\n");
-						printf("[0] sair\n");
-						printf("[1] voltar\n");
-						printf("Opcao: ");
-						scanf("%d", &saida);
-						while (saida != 0 && saida != 1 ){
-							printf("Escolha uma opcao valida:");
-							scanf("%d", &saida);
-						}
-						break;
-					case 1:
-						limpar_tela();
-						printf("============ Administradores ============\n");
-						printf("************ Painel Listas  ************\n");
-						printf("[0] sair\n");
-						printf("[1] voltar\n");
-						printf("Opcao: ");
-						scanf("%d", &saida);
-						while (saida != 0 && saida != 1 ){
-							printf("Escolha uma opcao valida:");
-							scanf("%d", &saida);
-						}
-						break;
-					case 2:
-						limpar_tela();
-						printf("============ Administradores ============\n");
-						printf("************ Painel Listas  ************\n");
-						printf("[0] sair\n");
-						printf("[1] voltar\n");
-						printf("Opcao: ");
-						scanf("%d", &saida);
-						while (saida != 0 && saida != 1 ){
-							printf("Escolha uma opcao valida:");
-							scanf("%d", &saida);
-						}
-						break;
-				}
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
@@ -380,7 +325,78 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 					scanf("%d", &saida);
 				}
 				break;
+				break;
+			case 10: {
+				limpar_tela();
 
+				struct patient *filas[TOTAL_ORGAOS];
+
+				inicializar_filas(filas);
+				carregar_filas(filas);
+
+				printf("============ Administradores ============\n");
+				printf("************ Painel Listas ************\n");
+
+				printf("[0] Ver lista por orgao\n");
+				printf("[1] Ver lista completa\n");
+				printf("[2] Ver posicao do paciente por ID\n");
+
+				int opcao_lista = ler_int("Opcao: ");
+
+				while (opcao_lista < 0 || opcao_lista > 2) {
+					opcao_lista = ler_int("Escolha uma opcao valida: ");
+				}
+
+				switch (opcao_lista) {
+					case 0: {
+						printf("[0] CORACAO\n");
+						printf("[1] RIM\n");
+						printf("[2] FIGADO\n");
+						printf("[3] PULMAO\n");
+						printf("[4] CORNEA\n");
+
+						int orgao = ler_int("Escolha o orgao: ");
+
+						while (orgao < 0 || orgao >= TOTAL_ORGAOS) {
+							orgao = ler_int("Orgao invalido: ");
+						}
+
+						imprimir_fila_por_orgao(filas, (TipoOrgao)orgao);
+						break;
+					}
+
+					case 1:
+						imprimir_todos_pacientes(filas);
+						break;
+
+					case 2: {
+						int id = ler_int("Digite o ID do paciente: ");
+
+						pesquisar_posicao(filas, id);
+						break;
+					}
+				}
+
+				// Libera a memoria alocada durante o carregamento
+				for (int i = 0; i < TOTAL_ORGAOS; i++) {
+					while (filas[i] != NULL) {
+						struct patient *atual = filas[i];
+						filas[i] = atual->prox;
+						free(atual);
+					}
+				}
+
+				printf("\n[0] Sair\n");
+				printf("[1] Voltar\n");
+
+				saida = ler_int("Opcao: ");
+
+				while (saida != 0 && saida != 1) {
+					saida = ler_int("Escolha uma opcao valida: ");
+				}
+
+				break;
+			}
 			case 11: {
 				limpar_tela();
 				int opcao_relatorio;
@@ -404,11 +420,13 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 						printf("");
 						break;
 					case 1:
+						limpar_tela();
 						printf("============ Administradores ============\n");
 						printf("*********** Painel Relatorios ***********\n");
 						calcular_media();
 						break;
 					case 2:
+						limpar_tela();
 						printf("============ Administradores ============\n");
 						printf("*********** Painel Relatorios ***********\n");
 						doadores_por_orgao();

@@ -21,58 +21,33 @@ static int valid_Blood_Type(const char *type) {
     if (type == NULL) {
         return 0;
     }
-
     int pos = 1;
-
     if (type[0] == 'A' && type[1] == 'B') {
         pos = 2;
     }
-    else if (type[0] != 'A' &&
-             type[0] != 'B' &&
-             type[0] != 'O') {
+    else if (type[0] != 'A' &&  type[0] != 'B' && type[0] != 'O') {
         return 0;
-             }
-
-    return (type[pos] == '+' || type[pos] == '-') &&
-           type[pos + 1] == '\0';
+    }
+    return (type[pos] == '+' || type[pos] == '-') && type[pos + 1] == '\0';
 }
-
-
-// Verifica a compatibilidade sanguinea
-int verify_Compatibility(struct patient *patient,
-                         struct user_data_donor *donor) {
-
+int verify_Compatibility(struct patient *patient,struct user_data_donor *donor) {
     if (patient == NULL || donor == NULL) {
         return -1;
     }
-
     const char *blood_donor = donor->blood_type;
     const char *blood_patient = patient->blood_type_patient;
-
     // Verifica se ambos os tipos sanguineos sao validos
     if (!valid_Blood_Type(blood_donor) ||
         !valid_Blood_Type(blood_patient)) {
         return -1;
         }
-
     // Identifica o grupo AB
-    int donor_AB = blood_donor[0] == 'A' &&
-                   blood_donor[1] == 'B';
-
-    int patient_AB = blood_patient[0] == 'A' &&
-                     blood_patient[1] == 'B';
-
+    int donor_AB = blood_donor[0] == 'A' && blood_donor[1] == 'B';
+    int patient_AB = blood_patient[0] == 'A' && blood_patient[1] == 'B';
     // Verifica compatibilidade ABO
-    int abo_compatible =
-        blood_donor[0] == 'O' ||
-        patient_AB ||
-        (!donor_AB && blood_donor[0] == blood_patient[0]);
-
+    int abo_compatible = blood_donor[0] == 'O' || patient_AB || (!donor_AB && blood_donor[0] == blood_patient[0]);
     // Verifica compatibilidade Rh
-    int rh_compatible =
-        strchr(blood_donor, '-') != NULL ||
-        strchr(blood_patient, '+') != NULL;
-
+    int rh_compatible = strchr(blood_donor, '-') != NULL || strchr(blood_patient, '+') != NULL;
     return abo_compatible && rh_compatible;
 }
 //
@@ -88,16 +63,16 @@ int verify_Availability(struct patient *patient, struct user_data_donor *donor) 
     if (patient == NULL || donor == NULL) {
         return -1;
     }
-    if (strcmp(donor -> donor_availability, "DISPONIVEL") == 0 &&
-        strcmp(patient -> patient_availability, "DISPONIVEL") == 0) {
+    if (strcmp(donor -> donor_availability, "Disponivel") == 0 &&
+        strcmp(patient -> patient_availability, "Disponivel") == 0) {
         return 1;
     }
-    if (strcmp(donor -> donor_availability, "INDISPONIVEL") != 0 &&
-        strcmp(patient -> patient_availability, "DISPONIVEL") != 0) {
+    if (strcmp(donor -> donor_availability, "Indisponivel") != 0 &&
+        strcmp(patient -> patient_availability, "Disponivel") != 0) {
         return -1;
         }
-    if (strcmp(donor -> donor_availability, "DISPONIVEL") == 0 &&
-        strcmp(patient -> patient_availability, "INDISPONIVEL") != 0) {
+    if (strcmp(donor -> donor_availability, "Disponivel") == 0 &&
+        strcmp(patient -> patient_availability, "Indisponivel") != 0) {
         return 1;
         }
     return 0;
@@ -157,7 +132,7 @@ int save_Donation(struct donation *donation) {
     if (donation == NULL) {
         return 0;
     }
-    FILE *arquivo = fopen("donations.txt", "a");
+    FILE *arquivo = fopen("data/donations.txt", "a");
     if (arquivo == NULL) {
         return 0;
     }

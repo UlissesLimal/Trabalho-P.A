@@ -10,4 +10,6 @@ void carregar_filas(struct patient *filas[]);
 void inserir_ordenado(struct patient *filas[], TipoOrgao orgao, struct patient *novo_paciente);
 void salvar_filas(struct patient *filas[]);
 void pesquisar_posicao(struct patient *filas[],int id_usuario);// posicao, prioridade, orgao
+void imprimir_todos_pacientes(struct patient *filas[]);
+void imprimir_fila_por_orgao( struct patient *filas[], TipoOrgao orgao);
 #endif //TRABALHO_PA_FUNCAO_FILAS_H
