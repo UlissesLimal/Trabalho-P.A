@@ -5,7 +5,8 @@
 #include "../headers/users_functions.h"
 #include "../headers/relatorios.h"
 #include "Funcao_filas.h"
-#include "../headers/donations.h"
+#include "donations.h"
+#include "fila_donations.h"
 void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca stdlib.h padrao do c.
 	#ifdef _WIN32
 		system("cls");
@@ -112,18 +113,18 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 void painel_administradores(){//painel administradores
 	printf("============ Administradores ============");
 	printf("\n");
-	printf("[1] Cadastrar paciente\n");
-	printf("[2] Buscar paciente\n");// funcionando
-	printf("[3] Adicionar doador\n");// funcionando
-	printf("[4] Adicionar paciente\n"); // funcionando
-	printf("[5] Remover paciente\n");// funcionando +-
-	printf("[6] Remover doador\n");// funcionando +-
-	printf("[7] Editar dados paciente\n");
-	printf("[8] Editar dados doador\n");// funcionando
-	printf("[9] Painel Doações\n");
+	printf("[1]  Cadastrar paciente\n");
+	printf("[2]  Buscar paciente\n");// funcionando
+	printf("[3]  Adicionar doador\n");// funcionando
+	printf("[4]  Adicionar paciente\n"); // funcionando
+	printf("[5]  Remover paciente\n");// funcionando +-
+	printf("[6]  Remover doador\n");// funcionando +-
+	printf("[7]  Editar dados paciente\n");
+	printf("[8]  Editar dados doador\n");// funcionando
+	printf("[9]  Painel Doações\n");
 	printf("[10] Painel Lista\n");
-	printf("[11] Relatorios\n");
-	printf("[0] Logout\n");
+	printf("[11] Painel Relatorios\n");
+	printf("[0]  Logout\n");
 	printf("Opcao: ");
 	printf("\n");
 }
@@ -289,30 +290,28 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				int opcao_doacao;
 				printf("============ Administradores ============\n");
 				printf("************ Painel Doações  ************\n");
-
-				printf("[0] sair\n");
-				printf("[1] voltar\n");
-				printf("[2] Efetuar doação\n");
+				printf("[1] Efetuar doação\n");
 				printf("Opcao: ");
 				scanf("%d", &opcao_doacao);
-				while (saida != 0 && opcao_doacao != 1 && opcao_doacao != 2){
+				while (opcao_doacao != 0 && opcao_doacao != 1){
 					printf("Escolha uma opcao valida:");
 					scanf("%d", &saida);
 				}
 				switch (opcao_doacao) {
-					case 2: {
+					case 1: {
 						struct user_data_donor donor;
+						struct patient patient;
 						int id_donor = select_donor();
 						if (!search_donor(id_donor, &donor)) {
 							printf("Doador não encontrado!\n");
 							break;
 						}
 						int id_patient = select_patient();
-						if (!search_patient(id_patient, p)) {
+						if (!search_patient(id_patient, &patient)) {
 							printf("Paciente não encontrado!\n");
 							break;
 						}
-						Result_Donation resultado = make_Donation(p, &d);
+						Result_Donation resultado = make_Donation(&patient, &donor);
 						show_Result_Donation(resultado);
 						break;
 					}
@@ -387,9 +386,9 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				int opcao_relatorio;
 				printf("============ Administradores ============\n");
 				printf("*********** Painel Relatorios ***********\n");
-				printf("[1] Gerar todos os relatorios (medias + por orgao)\n");
-				printf("[2] Calcular medias (idade, peso e altura)\n");
-				printf("[3] Total de doadores por orgao\n");
+				//printf("[1] Gerar todos os relatorios (medias + por orgao)\n");
+				printf("[1] Calcular medias Pacientes (idade, peso e altura)\n");
+				printf("[2] Total de doadores por orgao\n");
 				printf("Opcao: ");
 				scanf("%d", &opcao_relatorio);
 				while (opcao_relatorio != 1 && opcao_relatorio != 2 && opcao_relatorio != 3) {
@@ -397,17 +396,21 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 					scanf("%d", &opcao_relatorio);
 				}
 				switch (opcao_relatorio) {
-					case 1:
+					case 15:
 						limpar_tela();
 						printf("============ Administradores ============\n");
 						printf("*********** Painel Relatorios ***********\n");
 						gerar_relatorios();
 						printf("");
 						break;
-					case 2:
+					case 1:
+						printf("============ Administradores ============\n");
+						printf("*********** Painel Relatorios ***********\n");
 						calcular_media();
 						break;
-					case 3:
+					case 2:
+						printf("============ Administradores ============\n");
+						printf("*********** Painel Relatorios ***********\n");
 						doadores_por_orgao();
 						break;
 				}

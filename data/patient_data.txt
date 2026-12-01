@@ -25,3 +25,21 @@ AB+
 1
 Coracao
 Disponivel
+ID: 189
+Mikael
+75
+96
+192
+AB+
+2
+Coracao
+Disponivel
+ID: 145
+Ulisses
+20
+55
+171
+O-
+4
+rim
+Indisponivel
