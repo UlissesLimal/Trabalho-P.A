@@ -14,7 +14,7 @@ pedro
 185
 AB+
 1
-rim
+Rim
 Disponivel
 ID: 125
 paulito
@@ -41,7 +41,7 @@ Ulisses
 171
 O-
 4
-rim
+Rim
 Indisponivel
 ID: 200
 Pedrinho
@@ -50,5 +50,5 @@ Pedrinho
 182
 B-
 1
-coracao
+Coracao
 Disponivel

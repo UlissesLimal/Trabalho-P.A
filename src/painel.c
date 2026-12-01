@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "../headers/users_login_functions.h"
 #include "../headers/painel.h"
 #include "../headers/users_functions.h"
@@ -288,20 +289,22 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				// entrada no painel de doaceos
 				limpar_tela();
 				int opcao_doacao;
-				printf("============ Administradores ============\n");
+				printf("\n============ Administradores ============\n");
 				printf("************ Painel Doações  ************\n");
 				printf("[1] Efetuar doação\n");
+				printf("[2] Histórico de doações\n");
+				printf("[3] Consultar compatibilidade\n");
 				printf("Opcao: ");
 				scanf("%d", &opcao_doacao);
-				while (opcao_doacao != 0 && opcao_doacao != 1) {
+				while (opcao_doacao != 0 && opcao_doacao != 1 && opcao_doacao != 2 && opcao_doacao != 3) {
 					printf("Escolha uma opcao valida:");
 					scanf("%d", &opcao_doacao);
 				}
 				switch (opcao_doacao) {
-					case 1: {
+					case 1:
+						printf("\n============ Efetuar doacoes ============\n");
 						struct user_data_donor donor;
 						struct patient patient;
-						int id_donor = select_donor();
 						if (!search_donor(id_donor, &donor)) {
 							printf("Doador não encontrado!\n");
 							break;
@@ -314,7 +317,46 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 						Result_Donation resultado = make_Donation(&patient, &donor);
 						show_Result_Donation(resultado);
 						break;
+
+					case 2:{
+						struct donation *donation_history = NULL;
+						int i = load_Donation_history(&donation_history);
+						if (i == -1) {
+							printf("Erro ao carregar histórico de doações!\n");
+							break;
+						}
+						if (i == 0) {
+							printf("Nenhuma ação registrada!\n");
+							break;
+						}
+						printf("\n========== Historico de doacoes ==========\n");
+						for (int n = 0; n < i; n++) {
+							printf("\n---------------------------------\n");
+							printf("ID da doacao: %d\n", donation_history[n].donation_ID);
+							printf("ID do doador: %d\n", donation_history[n].donor_ID);
+							printf("ID do paciente: %d\n", donation_history[n].patient_ID);
+							printf("Orgao doado: %s\n", donation_history[n].donated_organ);
+							struct tm *data_atual = localtime(&donation_history[n].donation_date);
+							if (data_atual != NULL) {
+								printf("Data: %02d/%02d/%04d - %02d:%02d\n",
+									data_atual->tm_mday,
+									data_atual->tm_mon + 1,
+									data_atual->tm_year + 1900,
+									data_atual->tm_hour,
+									data_atual->tm_min);
+							}
+						}
+						free(donation_history);
+						break;
 					}
+					case 3: {
+						printf("\n========== Historico de doacoes ==========\n");
+						struct user_data_donor donor = {0};//limpar e preencherstruct patient patientConsulta{printf("Doador não encontrado"!\n;brerak;itnbtnt id_patient = select_patient(d;
+						 if compatibility(!search_patient(id_patient, &patientde {
+						 printf("Paciente não encontrado!\n");
+						 break;
+					}
+						consult_Compatibility(&patient, &donor);
 				}
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
@@ -328,25 +370,18 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				break;
 			case 10: {
 				limpar_tela();
-
 				struct patient *filas[TOTAL_ORGAOS];
-
 				inicializar_filas(filas);
 				carregar_filas(filas);
-
 				printf("============ Administradores ============\n");
 				printf("************ Painel Listas ************\n");
-
 				printf("[0] Ver lista por orgao\n");
 				printf("[1] Ver lista completa\n");
 				printf("[2] Ver posicao do paciente por ID\n");
-
 				int opcao_lista = ler_int("Opcao: ");
-
 				while (opcao_lista < 0 || opcao_lista > 2) {
 					opcao_lista = ler_int("Escolha uma opcao valida: ");
 				}
-
 				switch (opcao_lista) {
 					case 0: {
 						printf("[0] CORACAO\n");
@@ -354,21 +389,16 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 						printf("[2] FIGADO\n");
 						printf("[3] PULMAO\n");
 						printf("[4] CORNEA\n");
-
 						int orgao = ler_int("Escolha o orgao: ");
-
 						while (orgao < 0 || orgao >= TOTAL_ORGAOS) {
 							orgao = ler_int("Orgao invalido: ");
 						}
-
 						imprimir_fila_por_orgao(filas, (TipoOrgao)orgao);
 						break;
 					}
-
 					case 1:
 						imprimir_todos_pacientes(filas);
 						break;
-
 					case 2: {
 						int id = ler_int("Digite o ID do paciente: ");
 
@@ -376,7 +406,6 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 						break;
 					}
 				}
-
 				// Libera a memoria alocada durante o carregamento
 				for (int i = 0; i < TOTAL_ORGAOS; i++) {
 					while (filas[i] != NULL) {
@@ -385,16 +414,12 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 						free(atual);
 					}
 				}
-
 				printf("\n[0] Sair\n");
 				printf("[1] Voltar\n");
-
 				saida = ler_int("Opcao: ");
-
 				while (saida != 0 && saida != 1) {
 					saida = ler_int("Escolha uma opcao valida: ");
 				}
-
 				break;
 			}
 			case 11: {
@@ -402,34 +427,62 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				int opcao_relatorio;
 				printf("============ Administradores ============\n");
 				printf("*********** Painel Relatorios ***********\n");
-				//printf("[1] Gerar todos os relatorios (medias + por orgao)\n");
-				printf("[1] Calcular medias Pacientes (idade, peso e altura)\n");
-				printf("[2] Total de doadores por orgao\n");
+				printf("[1] Gerar todos os relatorios\n");
+				printf("[2] Calcular medias Pacientes (idade, peso e altura)\n");
+				printf("[3] Total de doadores por orgao\n");
+				printf("[4] Tabela de receptores por orgao\n");
+				printf("[5] Orgao mais aguardado pelos receptores.\n");
+				printf("[6] Total de doacoes realizadas.\n");
+				printf("[7] Total de receptores aguardando.\n");
 				printf("Opcao: ");
 				scanf("%d", &opcao_relatorio);
-				while (opcao_relatorio != 1 && opcao_relatorio != 2 && opcao_relatorio != 3) {
+				while (opcao_relatorio != 1 && opcao_relatorio != 2 && opcao_relatorio != 3 &&
+					opcao_relatorio != 4 && opcao_relatorio != 5 && opcao_relatorio != 6 && opcao_relatorio !=7) {
 					printf("Escolha uma opcao valida: ");
 					scanf("%d", &opcao_relatorio);
 				}
 				switch (opcao_relatorio) {
-					case 15:
-						limpar_tela();
-						printf("============ Administradores ============\n");
-						printf("*********** Painel Relatorios ***********\n");
-						gerar_relatorios();
-						printf("");
-						break;
 					case 1:
 						limpar_tela();
 						printf("============ Administradores ============\n");
 						printf("*********** Painel Relatorios ***********\n");
-						calcular_media();
+						gerar_relatorios();
 						break;
 					case 2:
 						limpar_tela();
 						printf("============ Administradores ============\n");
 						printf("*********** Painel Relatorios ***********\n");
+						calcular_media();
+						break;
+					case 3:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("*********** Painel Relatorios ***********\n");
 						doadores_por_orgao();
+						break;
+					case 4:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("*********** Painel Relatorios ***********\n");
+						tabela_receptores();
+						break;
+					case 5:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("*********** Painel Relatorios ***********\n");
+					    orgao_mais_aguardado();
+						break;
+					case 6:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("*********** Painel Relatorios ***********\n");
+						total_doacoes_realizadas();
+						break;
+					case 7:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("*********** Painel Relatorios ***********\n");
+						total_receptores_aguardando();
 						break;
 				}
 				printf("[0] sair\n");
@@ -450,7 +503,6 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 			}
 		}
 	}
-	
 
 void painel_login() {
 	int id_pacient;
