@@ -362,4 +362,4 @@ void gerar_relatorios() {
     orgao_mais_aguardado();
     total_doacoes_realizadas();
     total_receptores_aguardando();
-    }
+}

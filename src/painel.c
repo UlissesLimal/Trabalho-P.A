@@ -301,10 +301,11 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 					scanf("%d", &opcao_doacao);
 				}
 				switch (opcao_doacao) {
-					case 1:
+					case 1: {
 						printf("\n============ Efetuar doacoes ============\n");
-						struct user_data_donor donor;
-						struct patient patient;
+						struct user_data_donor donor = {0};
+						struct patient patient = {0};
+						int id_donor = select_donor();
 						if (!search_donor(id_donor, &donor)) {
 							printf("Doador não encontrado!\n");
 							break;
@@ -317,7 +318,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 						Result_Donation resultado = make_Donation(&patient, &donor);
 						show_Result_Donation(resultado);
 						break;
-
+					}
 					case 2:{
 						struct donation *donation_history = NULL;
 						int i = load_Donation_history(&donation_history);
@@ -350,13 +351,22 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 						break;
 					}
 					case 3: {
-						printf("\n========== Historico de doacoes ==========\n");
-						struct user_data_donor donor = {0};//limpar e preencherstruct patient patientConsulta{printf("Doador não encontrado"!\n;brerak;itnbtnt id_patient = select_patient(d;
-						 if compatibility(!search_patient(id_patient, &patientde {
-						 printf("Paciente não encontrado!\n");
-						 break;
-					}
+						printf("\n========== Consulta de compatibilidade ==========\n");
+						struct user_data_donor donor = {0};
+						struct patient patient = {0};
+						int id_donor = select_donor();
+						if (!search_donor(id_donor, &donor)) {
+							printf("Doador não encontrado!\n");
+							break;
+						}
+						int id_patient = select_patient();
+						if (!search_patient(id_patient, &patient)) {
+							printf("Paciente não encontrado!\n");
+							break;
+						}
 						consult_Compatibility(&patient, &donor);
+						break;
+					}
 				}
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
