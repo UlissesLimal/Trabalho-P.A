@@ -27,66 +27,53 @@ static const char *NOMES_ORGAOS[TOTAL_ORGAOS] = {
     "PULMAO",
     "CORNEA"
 };
-
 void carregar_filas(struct patient *filas[]) {
     if (filas == NULL) return;
-
     FILE *arquivo = fopen("data/patient_data.txt", "r");
     if (arquivo == NULL) {
         perror("Erro ao abrir o arquivo de pacientes");
         return;
     }
-
     struct patient dados = {0};
     int total = 0;
     int leitura;
-
-    while ((leitura = fscanf(
-        arquivo,
-        " ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
-        &dados.ID_patient_search,
-        dados.name_patient,
-        &dados.age_patient,
-        &dados.weight_patient,
-        &dados.height_patient,
-        dados.blood_type_patient,
-        &dados.priority_patient,
-        dados.necessary_organ_patient,
-        dados.patient_availability
-    )) == 9) {
+    while ((leitura = fscanf(arquivo," ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
+    &dados.ID_patient_search,
+    dados.name_patient,
+    &dados.age_patient,
+    &dados.weight_patient,
+    &dados.height_patient,
+    dados.blood_type_patient,
+    &dados.priority_patient,
+    dados.necessary_organ_patient,
+    dados.patient_availability)) == 9){
         int orgao_enum = -1;
         char orgao_normalizado[20];
         strcpy(orgao_normalizado, dados.necessary_organ_patient);
-
         for (int i = 0; orgao_normalizado[i] != '\0'; i++) {
             orgao_normalizado[i] = (char)toupper((unsigned char)orgao_normalizado[i]);
         }
-
         for (int i = 0; i < TOTAL_ORGAOS; i++) {
             if (strcmp(orgao_normalizado, NOMES_ORGAOS[i]) == 0) {
                 orgao_enum = i;
                 break;
             }
         }
-
         if (orgao_enum == -1) {
             printf("Orgao invalido no paciente %d.\n", dados.ID_patient_search);
             continue;
         }
-
         struct patient *novo = malloc(sizeof *novo);
         if (novo == NULL) {
             printf("Erro de alocacao de memoria ao carregar paciente.\n");
             break;
         }
-
         *novo = dados;
         novo->orgao_enum = (TipoOrgao)orgao_enum;
         novo->prox = NULL;
         inserir_ordenado(filas, novo->orgao_enum, novo);
         total++;
     }
-
     if (ferror(arquivo)) {
         perror("Erro ao ler pacientes");
     } else if (leitura != EOF && leitura != 9) {
@@ -97,29 +84,30 @@ void carregar_filas(struct patient *filas[]) {
 }
 
 void salvar_filas(struct patient *filas[]) {
-    if (filas == NULL) return;
-
-    // Exporta uma copia das filas sem duplicar registros.
+    if (filas == NULL) {
+        printf("Filas nao inicializadas.\n");
+        return;
+    }
     FILE *arquivo = fopen("data/salvar_filas.txt", "w");
     if (arquivo == NULL) {
         perror("Erro ao abrir o arquivo para salvamento");
         return;
     }
-
     int erro = 0;
     for (int i = 0; i < TOTAL_ORGAOS && !erro; i++) {
         struct patient *atual = filas[i];
         while (atual != NULL) {
-            if (fprintf(arquivo, "%d,%s,%d,%d,%d,%s,%d,%s,%d\n",
-                        atual->ID_patient_search,
-                        atual->name_patient,
-                        atual->age_patient,
-                        atual->weight_patient,
-                        atual->height_patient,
-                        atual->blood_type_patient,
-                        atual->priority_patient,
-                        atual->necessary_organ_patient,
-                        (int)atual->orgao_enum) < 0) {
+            if (fprintf(arquivo, "%d,%s,%d,%d,%d,%s,%d,%s,%s, %d\n",
+            atual->ID_patient_search,
+            atual->name_patient,
+            atual->age_patient,
+            atual->weight_patient,
+            atual->height_patient,
+            atual->blood_type_patient,
+            atual->priority_patient,
+            atual->necessary_organ_patient,
+            atual->patient_availability,
+            (int)atual->orgao_enum) < 0) {
                 erro = 1;
                 break;
             }
@@ -130,6 +118,12 @@ void salvar_filas(struct patient *filas[]) {
     if (erro) fprintf(stderr, "Erro ao salvar filas.\n");
     else printf("Filas salvas com sucesso!\n");
 }
+
+
+
+
+
+
 
 //chamando a função salvamento na main
 //salvar_filas(filas_de_transplante);
@@ -200,15 +194,12 @@ void imprimir_todos_pacientes(struct patient *filas[]) {
         printf("Filas nao inicializadas.\n");
         return;
     }
-
     int total_geral = 0;
-
+    FILE *arquivo = fopen("data/salvar_filas.txt", "w");
     printf("\n==================== FILAS DE PACIENTES ====================\n");
-
     // Percorre cada fila de orgao (de CORACAO ate CORNEA)
     for (int i = 0; i < TOTAL_ORGAOS; i++) {
         const char *nome_orgao;
-
         // Valida se o indice 'i' esta dentro do vetor NOMES_ORGAOS
         if (i >= 0 && i < TOTAL_ORGAOS) {
             nome_orgao = NOMES_ORGAOS[i];
@@ -217,7 +208,6 @@ void imprimir_todos_pacientes(struct patient *filas[]) {
         }
 
         printf("\n--- Orgao: %s (codigo %d) ---\n", nome_orgao, i);
-
         struct patient *atual = filas[i];
 
         // Se a fila desse orgao estiver vazia, avisa e passa para o proximo
@@ -240,7 +230,7 @@ void imprimir_todos_pacientes(struct patient *filas[]) {
             }
 
             printf("  %d. ID: %d | Nome: %s | Idade: %d | Peso: %dkg | Altura: %dcm | "
-                   "Sangue: %s | Prioridade: %d | Orgao: %s\n",
+                   "Sangue: %s | Prioridade: %d | Orgao: %s", "Disponibilidade: %s\n",
                    posicao,
                    atual->ID_patient_search,
                    atual->name_patient,
@@ -249,7 +239,22 @@ void imprimir_todos_pacientes(struct patient *filas[]) {
                    atual->height_patient,
                    atual->blood_type_patient,
                    atual->priority_patient,
-                   orgao_no);
+                   orgao_no,
+                   atual->patient_availability);
+            if (arquivo != NULL) {
+                fprintf(arquivo, "  %d. ID: %d | Nome: %s | Idade: %d | Peso: %dkg | Altura: %dcm | "
+                   "Sangue: %s | Prioridade: %d | Orgao: %s", "Disponibilidade: %s\n",
+                   posicao,
+                   atual->ID_patient_search,
+                   atual->name_patient,
+                   atual->age_patient,
+                   atual->weight_patient,
+                   atual->height_patient,
+                   atual->blood_type_patient,
+                   atual->priority_patient,
+                   orgao_no,
+                   atual->patient_availability);
+            }
 
             atual = atual->prox;
             posicao++;

@@ -7,6 +7,8 @@
 #include <string.h>
 #include "../headers/users_functions.h"
 #include "../headers/relatorios.h"
+#include "../headers/donations.h"
+#include "../headers/Funcao_filas.h"
 void calcular_media(void) {
     FILE *arq_doadores = fopen("data/donor_data.txt", "r");
     int total_doadores = 0;
@@ -146,6 +148,7 @@ void doadores_por_orgao() {
     if (total_doadores > 0) {
         for (int i = 0; i<qtd_orgaos; i++) {
             fprintf(relatorio, "%s: %d\n", orgaos[i], contagens[i]);
+            printf("%s: %d\n", orgaos[i], contagens[i]);
         }
         fprintf(relatorio, "\nTotal de doadores: %d\n", total_doadores);
     }else {
@@ -154,7 +157,209 @@ void doadores_por_orgao() {
     fclose(relatorio);
     printf("Relatorio por orgao gerado.\n");
 }
+void tabela_receptores() {
+    FILE *arq_pacientes = fopen("data/patient_data.txt", "r");
+    FILE *relatorio = fopen("data/relatorios.txt", "a");
+    if (relatorio == NULL) {
+        printf("Erro ao abrir o arquivo.\n");
+        if (arq_pacientes != NULL) {
+            fclose(arq_pacientes);
+            return;
+        }
+    }
+    fprintf(relatorio, "\n=== TABELA DE RECEPTORES POR ORGAO E TIPO SANGUINEO ===\n\n");
+    if (arq_pacientes == NULL) {
+        printf("Nenhum receptor cadastrado.\n");
+        fprintf(relatorio, "Nenhum receptor cadastrado.\n");
+        fclose(relatorio);
+        return;
+    }
+    char orgaos[100][20];
+    char tipos[100][10];
+    int contagens[100] = {0};
+    int qtd_combinacoes = 0;
+    int total_receptores = 0;
+    struct patient p;
+    while (fscanf(arq_pacientes, " ID: %d", &p.ID_patient_search) == 1) {
+        fscanf(arq_pacientes, " %49[^\n]", p.name_patient);
+        fscanf(arq_pacientes, "%d", &p.age_patient);
+        fscanf(arq_pacientes, "%d", &p.weight_patient);
+        fscanf(arq_pacientes, "%d", &p.height_patient);
+        fscanf(arq_pacientes, "%9s", p.blood_type_patient);
+        fscanf(arq_pacientes, "%d", &p.priority_patient);
+        fscanf(arq_pacientes, "%19s", p.necessary_organ_patient);
+        fscanf(arq_pacientes, "%19s", p.patient_availability);
+        int idx = -1;
+        for (int i = 0; i<qtd_combinacoes; i++) {
+            if (strcmp(orgaos[i], p.necessary_organ_patient) == 0 &&
+                strcmp(tipos[i], p.blood_type_patient) == 0) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx != -1) {
+            contagens[idx]++;
+        }else if (qtd_combinacoes < 100) {
+            strcpy(orgaos[qtd_combinacoes], p.necessary_organ_patient);
+            strcpy(tipos[qtd_combinacoes], p.blood_type_patient);
+            contagens[qtd_combinacoes] = 1;
+            qtd_combinacoes++;
+        }
+        total_receptores++;
+}
+    fclose(arq_pacientes);
+    if (total_receptores > 0) {
+        printf("%20s | %10s | %s\n", "Orgao", "Tipo Sanguineo", "Quantidade");
+        printf("----------------------------------------------\n");
+        fprintf(relatorio, "20s | %15s | %s\n", "Orgao", "Tipo Sanguineo", "Quantidade");
+        fprintf(relatorio, "-----------------------------------------------\n");
+        for (int i = 0; i<qtd_combinacoes; i++) {
+            printf("%20s | %10s | %d\n", orgaos[i], tipos[i], contagens[i]);
+            fprintf(relatorio, "%20s | %10s | %d\n", orgaos[i], tipos[i], contagens[i]);
+        }
+    }else {
+            printf("Nenhum receptor cadastrado.\n");
+            fprintf(relatorio, "Nenhum receptor cadastrado.\n");
+        }
+        fclose(relatorio);
+        printf("\nTabela de receptores salva com sucesso!\n");
+    }
+void orgao_mais_aguardado() {
+    FILE *arq_pacientes = fopen("data/patient_data.txt", "r");
+    FILE *relatorio = fopen("data/relatorios.txt", "a");
+    if (relatorio == NULL) {
+        printf("Erro ao abrir o arquivo.\n");
+        if (arq_pacientes != NULL) {
+            fclose(arq_pacientes);
+            return;
+        }
+    }
+    printf("\n=== ORGAO MAIS AGUARDADO PELOS RECEPTORES ===\n\n");
+    fprintf(relatorio, "\n=== ORGAO MAIS AGUARDADO PELOS RECEPTORES ===\n\n");
+    if (arq_pacientes == NULL) {
+        printf("Nenhum receptor cadastrado.\n");
+        fprintf(relatorio, "Nenhum receptor cadastrado.\n");
+        fclose(relatorio);
+        return;
+    }
+    char orgaos[100][20];
+    int contagens[100] = {0};
+    int qtd_orgaos = 0;
+    struct patient p;
+    while (fscanf(arq_pacientes, " ID: %d", &p.ID_patient_search) == 1) {
+        fscanf(arq_pacientes, " %49[^\n]", p.name_patient);
+        fscanf(arq_pacientes, "%d", &p.age_patient);
+        fscanf(arq_pacientes, "%d", &p.weight_patient);
+        fscanf(arq_pacientes, "%d", &p.height_patient);
+        fscanf(arq_pacientes, "%9s", p.blood_type_patient);
+        fscanf(arq_pacientes, "%d", &p.priority_patient);
+        fscanf(arq_pacientes, "%19s", p.necessary_organ_patient);
+        fscanf(arq_pacientes, "%19s", p.patient_availability);
+        int idx = -1;
+        for (int i = 0; i<qtd_orgaos; i++) {
+            if (strcmp(orgaos[i], p.necessary_organ_patient) == 0) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx != -1) {
+            contagens[idx]++;
+        }else if (qtd_orgaos < 100) {
+            strcpy(orgaos[qtd_orgaos], p.necessary_organ_patient);
+            contagens[qtd_orgaos] = 1;
+            qtd_orgaos++;
+        }
+    }
+    fclose(arq_pacientes);
+    if (qtd_orgaos > 0) {
+        int maior_idx = 0;
+        for (int i = 1; i<qtd_orgaos; i++) {
+            if (contagens[i] > contagens[maior_idx]){
+                maior_idx = i;
+            }
+        }
+        printf("Orgao mais aguardado: %s (%d receptores)\n", orgaos[maior_idx],
+            contagens[maior_idx]);
+        fprintf(relatorio, "Orgao mais aguardado: %s (%d receptores)\n", orgaos[maior_idx],
+            contagens[maior_idx]);
+    }else {
+        printf("Nenhum receptor cadastrado.\n");
+        fprintf(relatorio, "Nenhum receptor cadastrado.\n");
+    }
+    fclose(relatorio);
+    printf("Relatorio de orgao mais aguardado salvo.\n");
+}
+void total_doacoes_realizadas() {
+    FILE *arq_doacoes = fopen("data/donations.txt", "r");
+    FILE *relatorio = fopen("data/relatorios.txt", "a");
+    if (relatorio == NULL) {
+        printf("Erro ao abrir o arquivo.\n");
+        if (arq_doacoes != NULL) {
+            fclose(arq_doacoes);
+            return;
+        }
+    }
+    printf("\n=== NUMERO TOTAL DE DOACOES REALIZADAS ===\n\n");
+    fprintf(relatorio, "\n=== NUMERO TOTAL DE DOACOES REALIZADAS ===\n\n");
+    if (arq_doacoes == NULL) {
+        printf("Nenhuma doacao registrada.\n");
+        fprintf(relatorio, "Nenhuma doacao registrada.\n");
+        fclose(relatorio);
+        return;
+    }
+    char linha[256];
+    int total_doacoes = 0;
+    while (fgets(linha, sizeof(linha), arq_doacoes) != NULL) {
+        linha[strcspn(linha, "\r\n")] = '\0';
+        int tem_conteudo = 0;
+        for (size_t i = 0; linha[i] != '\0'; i++) {
+            if (linha[i] != ' ' && linha[i] != '\t') {
+                tem_conteudo = 1;
+                break;
+            }
+        }
+        if (tem_conteudo) {
+            total_doacoes++;
+        }
+    }
+    fclose(arq_doacoes);
+    printf("Total de doacoes realizadas: %d\n", total_doacoes);
+    fprintf(relatorio, "Total de doacoes realizadas: %d\n", total_doacoes);
+    fclose(relatorio);
+    printf("Total de doacoes salvo com sucesso!\n");
+}
+void total_receptores_aguardando() {
+    FILE *relatorio = fopen("data/relatorios.txt", "a");
+    if (relatorio == NULL) {
+        printf("Erro ao abrir o arquivo.\n");
+        return;
+    }
+    printf("\n=== NUMERO DE RECEPTORES AGUARDANDO ===\n\n");
+    fprintf(relatorio, "\n=== NUMERO DE RECEPTORES AGUARDANDO ===\n\n");
+    FILE *arq_fila = fopen("data/salvar_filas.txt", "r");
+    if (arq_fila == NULL) {
+        printf("Receptores aguardando: 0\n");
+        fclose(relatorio);
+        return;
+    }
+    int aguardando = 0;
+    int id, idade, peso, altura, prioridade;
+    char nome[50], sangue[10], orgao[20], disponivel[30];
+    while (fscanf(arq_fila, "%d %49[^\n] %d %d %d %9[^\n] %d %19[^\n] %19[^\n]",
+        &id, nome, &idade, &peso, &altura, sangue, &prioridade, orgao, disponivel) == 9) {
+        aguardando++;
+    }
+    fclose(arq_fila);
+    printf("Receptores aguardando: %d\n", aguardando);
+    fprintf(relatorio, "Receptores aguardando: %d\n", aguardando);
+    fclose(relatorio);
+    printf("Total de receptores aguardando salvo com sucesso!\n");
+}
 void gerar_relatorios() {
     calcular_media();
     doadores_por_orgao();
-}
+    tabela_receptores();
+    orgao_mais_aguardado();
+    total_doacoes_realizadas();
+    total_receptores_aguardando();
+    }

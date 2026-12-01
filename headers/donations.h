@@ -43,6 +43,6 @@ void consult_Availability(struct patient *patient, struct user_data_donor *donor
 //int verify_Priority(struct patient *patient);
 Result_Donation make_Donation(struct patient *patient, struct user_data_donor *donor);
 void show_Result_Donation(Result_Donation result);
-void show_Donation_history(struct patient);
+int load_Donation_history(struct donation **history);
 int verify_Compatibility(struct patient *patient,struct user_data_donor *donor);
 #endif //TRABALHO_PA_DONATIONS_H

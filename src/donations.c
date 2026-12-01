@@ -4,7 +4,8 @@
 #include <locale.h>
 #include <stdio.h>
 #include <string.h>
-#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include <limits.h> //verificacao de overflow
 #include "fila_donations.h"
 #include "../headers/donations.h"//que Deus abençoe esse codigo
@@ -105,7 +106,7 @@ int verify_Organ(struct patient *patient, struct user_data_donor *donor) { // ve
 //verificar
 //
 //
-int generate_Donation_ID() {
+int generate_Donation_ID() {//gerar um id opara a doaç
     FILE *arquivo = fopen("donations.txt", "r");
     if (arquivo == NULL) {
         return 1;
@@ -122,8 +123,7 @@ int generate_Donation_ID() {
     }
     int erro_leitura = ferror(arquivo);
     int erro_fechamento = fclose(arquivo);
-    if (erro_leitura || erro_fechamento == EOF ||
-        maior_id == INT_MAX) {
+    if (erro_leitura || erro_fechamento == EOF || maior_id == INT_MAX) {
         return -1;
         }
     return maior_id + 1;
@@ -132,7 +132,7 @@ int save_Donation(struct donation *donation) {
     if (donation == NULL) {
         return 0;
     }
-    FILE *arquivo = fopen("data/donations.txt", "a");
+    FILE *arquivo = fopen("donations.txt", "a");
     if (arquivo == NULL) {
         return 0;
     }
@@ -179,7 +179,7 @@ int register_Donation(struct patient *patient, struct user_data_donor * donor) {
 //
 //
 //verificar
-Result_Donation make_Donation(struct patient *patient, struct user_data_donor *donor) {
+Result_Donation make_Donation(struct patient *patient, struct user_data_donor *donor) {//dar retorno correspondente aos problemas apresentados
     if (patient == NULL || donor ==NULL) {
         return DONATION_ERROR_ARGUMENTS;
     }
@@ -209,7 +209,7 @@ Result_Donation make_Donation(struct patient *patient, struct user_data_donor *d
     }
     return DONATION_SUCCESS;
 }
-void show_Result_Donation(Result_Donation result) {
+void show_Result_Donation(Result_Donation result) {//diversos casos para o resdoaçâoção feita e os casos para possiveis problemas na doação e eo caapenas um printf para cadsa caso definido na função de cima
     switch (result) {
         case DONATION_SUCCESS:
             printf("Doação realizada com sucesso!\n");
@@ -242,4 +242,43 @@ void show_Result_Donation(Result_Donation result) {
             printf("Erro desocnhecido!\n");
             break;
     }
+}
+int load_Donation_history(struct donation **donation_history) {//salvar a doaçaoãosôes~esões e a
+    FILE *arquivo = fopen("donations.txt", "r");
+    if (arquivo == NULL) {
+        printf("Histórico vazio ou não encontrado!\n");
+        return -1;
+    }
+    *donation_history = NULL;
+    int i = 0;//contador
+    int id_donation;
+    int id_donor;
+    int id_patient;
+    char organ[20];
+    long long data;
+    while (fscanf(arquivo, "%d;%d;%d;%19[^;];%lld", &id_donation, &id_donor, &id_patient, organ, &data)==5) {{}
+        struct donation *temp = realloc(*donation_history, (i+1) * sizeof(struct donation));//possibilita o registro de multiplos registoros
+        if (temp == NULL) {
+            printf("Erro ao alocar memória!\n");
+            free(*donation_history);
+            *donation_history = NULL;
+            fclose(arquivo);
+            return -1;
+        }
+        *donation_history = temp;
+        (*donation_history)[i] = (struct donation){0};//limpar e preencher a struct
+        (*donation_history)[i].donation_ID = id_donation;
+        (*donation_history)[i].donor_ID = id_donor;
+        (*donation_history)[i].patient_ID = id_patient;
+        snprintf((*donation_history)[i].donated_organ, sizeof((*donation_history)[i].donated_organ), "%s", organ);
+        (*donation_history)[i].donation_date = (time_t)data;
+        i++;
+    }
+    fclose(arquivo);
+    if (i == 0) {
+        printf("Nenhuma doação registrada!\n");
+        free(donation_history);
+        return 0;
+    }
+    return i;
 }
