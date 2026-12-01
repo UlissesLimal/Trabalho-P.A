@@ -65,6 +65,9 @@ void calcular_media(void) {
         media_idade_d = (float)soma_idade_d / total_doadores;
         media_peso_d = (float)soma_peso_d / total_doadores;
         media_altura_d = (float)soma_altura_d / total_doadores;
+        printf("Media de idade dos doadores: %.2f\n", media_idade_d);
+        printf("Media de peso dos doadores: %.2f\n", media_peso_d);
+        printf("Media de altura dos doadores: %.2f\n", media_altura_d);
         fprintf(relatorio, "Media de idade: %.2f\n", media_idade_d);
         fprintf(relatorio, "Media de peso: %.2f\n", media_peso_d);
         fprintf(relatorio, "Media de altura: %.2f\n", media_altura_d);
@@ -79,6 +82,9 @@ void calcular_media(void) {
         media_idade_p = (float)soma_idade_p / total_pacientes;
         media_peso_p = (float)soma_peso_p / total_pacientes;
         media_altura_p = (float)soma_altura_p / total_pacientes;
+        printf("Media de idade dos pacientes: %.2f\n", media_idade_p);
+        printf("Media de peso dos pacientes: %.2f\n", media_peso_p);
+        printf("Media de altura dos pacientes: %.2f\n", media_altura_p);
         fprintf(relatorio, "Media de idade: %.2f\n", media_idade_p);
         fprintf(relatorio, "Media de peso: %.2f\n", media_peso_p);
         fprintf(relatorio, "Media de altura: %.2f\n", media_altura_p);
@@ -134,6 +140,8 @@ void doadores_por_orgao() {
         }
         total_doadores++;
     }
+    printf("A quatidade de orgaos e: %d\n", qtd_orgaos);
+    printf("A quantidade total de doadores e: %d\n", total_doadores);
     fclose(arq_doadores);
     if (total_doadores > 0) {
         for (int i = 0; i<qtd_orgaos; i++) {
@@ -144,7 +152,7 @@ void doadores_por_orgao() {
         fprintf(relatorio, "Nenhum doador cadastrado.\n");
     }
     fclose(relatorio);
-    printf("Relatorio por orgao salvo.\n");
+    printf("Relatorio por orgao gerado.\n");
 }
 void gerar_relatorios() {
     calcular_media();

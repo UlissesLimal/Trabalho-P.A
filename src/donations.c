@@ -5,22 +5,84 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdio.h>
+#include <limits.h> //verificacao de overflow
+#include "fila_donations.h"
 #include "../headers/donations.h"//que Deus abençoe esse codigo
 #include "../headers/users_functions.h"
 int portugues() {
     setlocale(LC_ALL, "Portugues");
     return 0;
 }
+//temporario
+//
+//
+// Verifica se o tipo sanguineo informado e valido
+static int valid_Blood_Type(const char *type) {
+    if (type == NULL) {
+        return 0;
+    }
+
+    int pos = 1;
+
+    if (type[0] == 'A' && type[1] == 'B') {
+        pos = 2;
+    }
+    else if (type[0] != 'A' &&
+             type[0] != 'B' &&
+             type[0] != 'O') {
+        return 0;
+             }
+
+    return (type[pos] == '+' || type[pos] == '-') &&
+           type[pos + 1] == '\0';
+}
+
+
+// Verifica a compatibilidade sanguinea
+int verify_Compatibility(struct patient *patient,
+                         struct user_data_donor *donor) {
+
+    if (patient == NULL || donor == NULL) {
+        return -1;
+    }
+
+    const char *blood_donor = donor->blood_type;
+    const char *blood_patient = patient->blood_type_patient;
+
+    // Verifica se ambos os tipos sanguineos sao validos
+    if (!valid_Blood_Type(blood_donor) ||
+        !valid_Blood_Type(blood_patient)) {
+        return -1;
+        }
+
+    // Identifica o grupo AB
+    int donor_AB = blood_donor[0] == 'A' &&
+                   blood_donor[1] == 'B';
+
+    int patient_AB = blood_patient[0] == 'A' &&
+                     blood_patient[1] == 'B';
+
+    // Verifica compatibilidade ABO
+    int abo_compatible =
+        blood_donor[0] == 'O' ||
+        patient_AB ||
+        (!donor_AB && blood_donor[0] == blood_patient[0]);
+
+    // Verifica compatibilidade Rh
+    int rh_compatible =
+        strchr(blood_donor, '-') != NULL ||
+        strchr(blood_patient, '+') != NULL;
+
+    return abo_compatible && rh_compatible;
+}
+//
+//
+//verificar
 int verify_Donation(struct patient *patient,struct user_data_donor *donor) {//verificar a compatibilidade
     if (donor == NULL || patient == NULL) {
         return -1;
     }
-    int compatible = verify_Compatibility(
-        donor -> blood_type,
-        patient -> blood_type_patient);
-    return verify_Compatibility(
-        donor -> blood_type,
-        patient -> blood_type_patient);
+    return verify_Compatibility(patient, donor);
 }
 int verify_Availability(struct patient *patient, struct user_data_donor *donor) {//verificar a disponibilidade
     if (patient == NULL || donor == NULL) {
@@ -53,15 +115,100 @@ int consult_Compatibility(struct patient *patient, struct user_data_donor *donor
     }else {
         printf("Os tipos sanguíneos são compatíveis, uma doação pode acontecer!\n");
     }
-    if (compatibility == 1) {
         return compatibility;
-    }
 }
+int verify_Organ(struct patient *patient, struct user_data_donor *donor) { // ver oq isso aq faz
+    if (patient == NULL || donor == NULL) {
+        return -1;
+    }
+    if (strcmp(patient->necessary_organ_patient,
+               donor->necessary_organ) == 0) {
+        return 1;
+               }
+    return 0;
+}
+//verificar
+//
+//
+int generate_Donation_ID() {
+    FILE *arquivo = fopen("donations.txt", "r");
+    if (arquivo == NULL) {
+        return 1;
+    }
+    int id;
+    int maior_id = 0;
+    char linha[256];
+    while (fgets(linha, sizeof(linha), arquivo) != NULL) {
+        if (sscanf(linha, "%d;", &id) == 1) {
+            if (id > maior_id) {
+                maior_id = id;
+            }
+        }
+    }
+    int erro_leitura = ferror(arquivo);
+    int erro_fechamento = fclose(arquivo);
+    if (erro_leitura || erro_fechamento == EOF ||
+        maior_id == INT_MAX) {
+        return -1;
+        }
+    return maior_id + 1;
+}
+int save_Donation(struct donation *donation) {
+    if (donation == NULL) {
+        return 0;
+    }
+    FILE *arquivo = fopen("donations.txt", "a");
+    if (arquivo == NULL) {
+        return 0;
+    }
+    int resultado = fprintf(
+        arquivo,
+        "%d;%d;%d;%s;%lld\n",
+        donation->donation_ID,
+        donation->donor_ID,
+        donation->patient_ID,
+        donation->donated_organ,
+        (long long)donation->donation_date
+    );
+    int fechou = fclose(arquivo);
+    if (resultado < 0 || fechou == EOF) {
+        return 0;
+    }
+    return 1;
+}
+
+int register_Donation(struct patient *patient, struct user_data_donor * donor) {
+    if (patient == NULL || donor == NULL) {
+        return -1;
+    }
+    struct donation new_donation = {0}; // {0} -> inicializa todos os campos da struct com valores 0
+    new_donation.donation_ID = generate_Donation_ID();
+    if (new_donation.donation_ID <= 0) {
+        return 0;
+    }
+    new_donation.patient_ID = patient -> ID_patient_search;
+    new_donation.donor_ID = donor -> ID;
+    if (strlen(donor -> necessary_organ) >= sizeof(new_donation.donated_organ)) {
+        return 0;
+    }
+    strcpy(new_donation.donated_organ, donor -> necessary_organ);
+    new_donation.donation_date = time(NULL);
+    if (new_donation.donation_date == (time_t)-1) {
+        return 0;
+    }
+    if (save_Donation(&new_donation) != 1) {
+        return 0;
+    }
+    return 1;
+}
+//
+//
+//verificar
 Result_Donation make_Donation(struct patient *patient, struct user_data_donor *donor) {
     if (patient == NULL || donor ==NULL) {
         return DONATION_ERROR_ARGUMENTS;
     }
-    int availability = verify_Availability(donor, patient);
+    int availability = verify_Availability(patient, donor);
     if (availability == 0) {
         return DONATION_UNAVAILABLE;
     }

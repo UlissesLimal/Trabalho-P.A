@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "../headers/Funcao_filas.h"
 #include "../headers/users_functions.h"
+#include "donations.h"
 #include <string.h>// Enumerando cada orgão para facilitar na hora de percorrer o vetor filas
 
 
@@ -255,4 +256,44 @@ void imprimir_todos_pacientes(struct patient *filas[]) {
 
     printf("\nTotal geral de pacientes nas filas: %d\n", total_geral);
     printf("==============================================================\n");
+}
+void imprimir_fila_por_orgao(struct patient *filas[], TipoOrgao orgao) {
+    if (filas == NULL) {
+        printf("Filas nao inicializadas.\n");
+        return;
+    }
+
+    if (orgao < 0 || orgao >= TOTAL_ORGAOS) {
+        printf("Orgao invalido.\n");
+        return;
+    }
+
+    const char *nome_orgao = NOMES_ORGAOS[orgao];
+    struct patient *atual = filas[orgao];
+
+    printf("\n--- Fila de Pacientes: %s (codigo %d) ---\n", nome_orgao, (int)orgao);
+
+    if (atual == NULL) {
+        printf("  Nenhum paciente na fila de %s.\n", nome_orgao);
+        return;
+    }
+
+    int posicao = 1;
+
+    // Percorre a fila ja ordenada por prioridade (e estabilidade FIFO)
+    while (atual != NULL) {
+        printf("  %d. ID: %d | Nome: %s | Idade: %d | Peso: %dkg | Altura: %dcm | "
+               "Sangue: %s | Prioridade: %d\n",
+               posicao,
+               atual->ID_patient_search,
+               atual->name_patient,
+               atual->age_patient,
+               atual->weight_patient,
+               atual->height_patient,
+               atual->blood_type_patient,
+               atual->priority_patient);
+
+        atual = atual->prox;
+        posicao++;
+    }
 }

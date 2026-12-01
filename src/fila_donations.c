@@ -5,9 +5,9 @@
 // contador_chegada: ponteiro para o contador geral que define a ordem de chegada (1, 2, 3...)
 #include <stdio.h>
 #include <stdlib.h>
-#include "donations.h"
 #include "fila_donations.h"
-#include "users_functions.h"
+
+
 void inserir_doacao_chegada(struct donation *filas_doacoes[], TipoOrgao orgao, struct donation *nova_doacao, int *contador_chegada) {
        // Garante que o no existe e que 'orgao' esta dentro dos limites validos do vetor de filas
        if (nova_doacao == NULL || orgao < 0 || orgao >= TOTAL_ORGAOS) {

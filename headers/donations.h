@@ -8,13 +8,16 @@
 #include <stddef.h>
 #include <time.h>
 #include "users_functions.h"
+#include "fila_donations.h"
 //  /*preciso incluir os dados dos pacientes e dos doadores
 //  so que eu quero que vcs verifiquem pra ter certeza se ta tudo certo ai
 // */
-struct donation {
-    //lista de dados para a doação
+struct donation {//lista de dados para a doação
     int donation_ID;
-    char necessary_organ_patient[20];
+    int donor_ID;
+    int patient_ID;
+    time_t donation_date;
+    char donated_organ[20];
     TipoOrgao orgao_enum;
     int arrival_order;
     struct donation *prox;
@@ -42,5 +45,5 @@ void consult_Availability(struct patient *patient, struct user_data_donor *donor
 Result_Donation make_Donation(struct patient *patient, struct user_data_donor *donor);
 void show_Result_Donation(Result_Donation result);
 void show_Donation_history(struct patient);
-
+int verify_Compatibility(struct patient *patient,struct user_data_donor *donor);
 #endif //TRABALHO_PA_DONATIONS_H
