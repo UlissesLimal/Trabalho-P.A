@@ -51,7 +51,7 @@ Pedrinho
 B-
 1
 Coracao
-Disponivel
+Indisponivel
 ID: 1
 Pedrin
 19

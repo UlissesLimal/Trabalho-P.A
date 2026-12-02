@@ -122,6 +122,7 @@ int generate_Donation_ID() {//gerar um id opara a doaç
             }
         }
     }
+
     int erro_leitura = ferror(arquivo);
     int erro_fechamento = fclose(arquivo);
     if (erro_leitura || erro_fechamento == EOF || maior_id == INT_MAX) {
@@ -133,7 +134,7 @@ int save_Donation(struct donation *donation) {
     if (donation == NULL) {
         return 0;
     }
-    FILE *arquivo = fopen("donations.txt", "a");
+    FILE *arquivo = fopen("data/donations.txt", "a");
     if (arquivo == NULL) {
         return 0;
     }
@@ -260,7 +261,7 @@ void show_Result_Donation(Result_Donation result) {//diversos casos para o resdo
 }
 int load_Donation_history(struct donation **donation_history) {//salvar a doaçaoãosôes~esões e a
     FILE *arquivo;
-    arquivo = fopen("donations.txt", "r");
+    arquivo = fopen("data/donations.txt", "r");
     if (arquivo == NULL) {
         printf("Histórico vazio ou não encontrado!\n");
         return -1;
@@ -323,7 +324,7 @@ int find_Compatible_Patient(struct user_data_donor *donor, struct patient *patie
 }
 int donation_already_registered(struct user_data_donor *donor) {
     FILE *arquivo;
-    arquivo = fopen("donations.txt", "r");
+    arquivo = fopen("data/donations.txt", "r");
     if (arquivo == NULL) {
         return -1;
     }
