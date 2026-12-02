@@ -119,6 +119,7 @@ int generate_Donation_ID() {//gerar um id opara a doaç
             }
         }
     }
+
     int erro_leitura = ferror(arquivo);
     int erro_fechamento = fclose(arquivo);
     if (erro_leitura || erro_fechamento == EOF || maior_id == INT_MAX) {
