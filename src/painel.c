@@ -8,6 +8,7 @@
 #include "Funcao_filas.h"
 #include "donations.h"
 #include "fila_donations.h"
+#include "filtros.h"
 void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca stdlib.h padrao do c.
 	#ifdef _WIN32
 		system("cls");
@@ -111,7 +112,7 @@ void painel_administradores(){//painel administradores
 	printf("============ Administradores ============");
 	printf("\n");
 	printf("[1]  Cadastrar paciente\n");
-	printf("[2]  Buscar paciente\n");// funcionando
+	printf("[2]  Painel busca\n");// funcionando
 	printf("[3]  Adicionar doador\n");// funcionando
 	printf("[4]  Adicionar paciente\n"); // funcionando
 	printf("[5]  Remover paciente\n");// funcionando +-
@@ -151,8 +152,44 @@ void op_administradores(int *verify) {
 				break;
 			case 2: // Buscar paciente cadastrado
 				limpar_tela();
+				int busca;
 				printf("============ Administradores ============\n");
-				select_patient();
+				printf(" ------------ Painel Busca --------------- \n");
+				printf("Filtros de Busca:\n");
+				printf("[1] Id\n");
+				printf("[2] Tipo sanguineo\n");
+				printf("[3] Nome\n");
+				printf("[4] Disponibilidade(Disponivel ou Indisponivel)\n");
+				busca = ler_int("Opcao: ");
+				while (busca != 1 && busca != 2 && busca != 3 && busca != 4){
+					busca = ler_int("Escolha uma opcao valida: ");
+				}
+				switch (busca) {
+					case 1:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("  ----------- Painel Busca ------------ \n");
+						select_patient();
+						break;
+					case 2:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("  ----------- Painel Busca ------------ \n");
+						filtrar_por_tipo_sanguineo();
+						break;
+					case 3:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("  ----------- Painel Busca ------------ \n");
+						buscar_paciente_por_nome();
+						break;
+					case 4:
+						limpar_tela();
+						printf("============ Administradores ============\n");
+						printf("  ----------- Painel Busca ------------ \n");
+						filtrar_por_status();
+						break;
+				}
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				saida = ler_int("Opcao: ");

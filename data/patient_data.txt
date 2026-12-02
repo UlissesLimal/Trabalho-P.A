@@ -57,7 +57,7 @@ Pedrin
 19
 70
 171
-+0
+O+
 4
 coracao
 disponivel
