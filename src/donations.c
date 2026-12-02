@@ -76,7 +76,7 @@ int verify_Availability(struct patient *patient, struct user_data_donor *donor) 
     if (strcmp(donor -> donor_availability, "Disponivel") == 0 &&
         strcmp(patient -> patient_availability, "Indisponivel") != 0) {
         return 1;
-        }
+    }
     return 0;
 }
 int consult_Compatibility(struct patient *patient, struct user_data_donor *donor) {
@@ -205,9 +205,6 @@ Result_Donation make_Donation(struct patient *patient, struct user_data_donor *d
     if (organ != 1) {
         return DONATION_ERROR_ORGAN;
     }
-    if (register_Donation(patient, donor) != 1) {
-        return DONATION_ERROR_REGISTRATION;
-    }
     int duplicate = donation_already_registered(donor);//impedir que aconteçam mais de uma doação igual
     if (duplicate == 1) {
         return DONATION_ALREADY_REGISTERED;
@@ -215,7 +212,9 @@ Result_Donation make_Donation(struct patient *patient, struct user_data_donor *d
     if (duplicate == -1) {
         return DONATION_ERROR_REGISTRATION;
     }
-
+    if (register_Donation(patient, donor) != 1) {
+        return DONATION_ERROR_REGISTRATION;
+    }
     strcpy(donor -> donor_availability, "Indisponivel");
     strcpy(patient -> patient_availability, "Indisponivel");
     salvar_alteracao_dados_donor(donor);
@@ -251,13 +250,17 @@ void show_Result_Donation(Result_Donation result) {//diversos casos para o resdo
         case DONATION_ERROR_REGISTRATION:
             printf("Registro inválido!\n");
             break;
+        case DONATION_ALREADY_REGISTERED:
+            printf("Doação já registrada!\n");
+            break;
         default:
             printf("Erro desocnhecido!\n");
             break;
     }
 }
 int load_Donation_history(struct donation **donation_history) {//salvar a doaçaoãosôes~esões e a
-    FILE *arquivo = fopen("donations.txt", "r");
+    FILE *arquivo;
+    arquivo = fopen("donations.txt", "r");
     if (arquivo == NULL) {
         printf("Histórico vazio ou não encontrado!\n");
         return -1;
@@ -290,7 +293,6 @@ int load_Donation_history(struct donation **donation_history) {//salvar a doaça
     fclose(arquivo);
     if (i == 0) {
         printf("Nenhuma doação registrada!\n");
-        free(donation_history);
         return 0;
     }
     return i;
@@ -317,7 +319,7 @@ int find_Compatible_Patient(struct user_data_donor *donor, struct patient *patie
             free(current);
         }
     }
-    return 1;
+    return found;
 }
 int donation_already_registered(struct user_data_donor *donor) {
     FILE *arquivo;
