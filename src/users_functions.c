@@ -298,6 +298,7 @@ void add_patient() { //adiciona paciente no arquivo
     printf("Disponibilidade do paciente: ");
     scanf("%19s", novo.patient_availability);
     FILE *file = fopen("data/patient_data.txt", "a");
+    FILE *login = fopen("data/users_login.txt", "a");
     if (file == NULL) {
         printf("Erro ao abrir o arquivo\n");
         return;
@@ -307,6 +308,8 @@ void add_patient() { //adiciona paciente no arquivo
         novo.height_patient, novo.blood_type_patient, novo.priority_patient,
         novo.necessary_organ_patient, novo.patient_availability);
     fclose(file);
+    fprintf(login, "ID: %d\n SENHA: %d", novo.ID_patient_search, novo.age_patient);
+    fclose(login);
     printf("Paciente cadastrado com sucesso\n");
 }
 void delete_patient() { //deleta o paciente do arquivo

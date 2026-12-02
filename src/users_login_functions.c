@@ -78,6 +78,7 @@ int login_functions_users() {
     int count = 0;
     printf("============ Login ============\n");
     printf("          (Paciente)\n");
+    printf("Obs: ID -> Seu ID Senha -> Sua Idade\n");
     id_user_patient = ler_int("ID: ");
     password_user_patient = ler_int("SENHA(apenas numero): ");
     if (autenticator_user_patient("data/users_login.txt", id_user_patient, password_user_patient)) {

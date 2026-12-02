@@ -22,11 +22,13 @@ void painel_pacientes(){//painel pacientes
 	printf("[1] Minha posicao\n");
 	printf("[2] Meus dados\n");
 	printf("[3] Informacoes na fila\n");
-	printf("[4] Alterar senha\n");
+	printf("[4] \n");
 	printf("[0] Logout\n");
 	printf("\n");
 }
 void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do painel pacientes
+	//void pesquisar_posicao(struct patient *filas[],int id_usuario)
+	struct patient *filas[TOTAL_ORGAOS] = {NULL};
 	limpar_tela();
 	int opcao,saida;
 	saida = -1;
@@ -40,15 +42,17 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 		}
 		switch (opcao) {
 			// resolvido problema de recursao, agora o programa nao entra em loop infinito
-
 			case 1:
 				limpar_tela();
 				printf("============ Pacientes ============\n");
+				carregar_filas(filas);
+				pesquisar_posicao(filas, id_paciente_logado);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				saida = ler_int("Opcao: ");
-				while (saida != 0 && saida != 1){
-					opcao = ler_int("Escolha uma opcao valida:");
+
+				while (saida != 0 && saida != 1) {
+					saida = ler_int("Escolha uma opcao valida: ");
 				}
 				break;
 			case 2:// mostrar os dados dos pacientes
