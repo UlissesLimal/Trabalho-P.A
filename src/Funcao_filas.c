@@ -7,8 +7,6 @@
 #include "../headers/users_functions.h"
 #include <string.h>
 #include <ctype.h>
-
-
 // DECLARAÇÃO DAS FILAS DE TRANSPLANTE DE CADA ORGÃO
 // //Função para inicializar todas as filas do vetor como vazias (NULL)
 void inicializar_filas(struct patient *filas[]) {
@@ -18,7 +16,6 @@ void inicializar_filas(struct patient *filas[]) {
 }
 //Paciente *filas_de_transplante[TOTAL_ORGAOS]; -> Colocar na main
 // função salvamento
-
 // Vetor de nomes legiveis indexado diretamente pelos valores de TipoOrgao (0 a 4)
 static const char *NOMES_ORGAOS[TOTAL_ORGAOS] = {
     "CORACAO",
@@ -80,7 +77,7 @@ void carregar_filas(struct patient *filas[]) {
         fprintf(stderr, "Registro de paciente invalido: leitura interrompida.\n");
     }
     fclose(arquivo);
-    //printf("Total de pacientes carregados: %d\n", total);
+    printf("Total de pacientes carregados: %d\n", total);
 }
 
 void salvar_filas(struct patient *filas[]) {
@@ -118,16 +115,8 @@ void salvar_filas(struct patient *filas[]) {
     if (erro) fprintf(stderr, "Erro ao salvar filas.\n");
     //else printf("Filas salvas com sucesso!\n");
 }
-
-
-
-
-
-
-
 //chamando a função salvamento na main
 //salvar_filas(filas_de_transplante);
-
 void inserir_ordenado(struct patient *filas[], TipoOrgao orgao, struct patient *novo_paciente) {
     if (filas == NULL || novo_paciente == NULL || orgao < 0 || orgao >= TOTAL_ORGAOS) {
         return;
@@ -207,7 +196,6 @@ void imprimir_todos_pacientes(struct patient *filas[]) {
         } else {
             nome_orgao = "DESCONHECIDO";
         }
-
         printf("\n--- Orgao: %s (codigo %d) ---\n", nome_orgao, i);
         struct patient *atual = filas[i];
 
@@ -216,22 +204,18 @@ void imprimir_todos_pacientes(struct patient *filas[]) {
             printf("  Nenhum paciente na fila.\n");
             continue;
         }
-
         int posicao = 1;
-
         // Caminha no por no na fila ordenada daquele orgao
         while (atual != NULL) {
             const char *orgao_no;
-
             // Traduz o enum do paciente com seguranca; se estiver fora da faixa, usa o texto salvo
             if (atual->orgao_enum >= 0 && atual->orgao_enum < TOTAL_ORGAOS) {
                 orgao_no = NOMES_ORGAOS[atual->orgao_enum];
             } else {
                 orgao_no = atual->necessary_organ_patient;
             }
-
             printf("  %d. ID: %d | Nome: %s | Idade: %d | Peso: %dkg | Altura: %dcm | "
-                   "Sangue: %s | Prioridade: %d | Orgao: %s", "Disponibilidade: %s\n",
+                   "Sangue: %s | Prioridade: %d | Orgao: %s | Disponibilidade: %s\n",
                    posicao,
                    atual->ID_patient_search,
                    atual->name_patient,
@@ -244,7 +228,7 @@ void imprimir_todos_pacientes(struct patient *filas[]) {
                    atual->patient_availability);
             if (arquivo != NULL) {
                 fprintf(arquivo, "  %d. ID: %d | Nome: %s | Idade: %d | Peso: %dkg | Altura: %dcm | "
-                   "Sangue: %s | Prioridade: %d | Orgao: %s", "Disponibilidade: %s\n",
+                   "Sangue: %s | Prioridade: %d | Orgao: %s | Disponibilidade: %s\n",
                    posicao,
                    atual->ID_patient_search,
                    atual->name_patient,
@@ -256,13 +240,11 @@ void imprimir_todos_pacientes(struct patient *filas[]) {
                    orgao_no,
                    atual->patient_availability);
             }
-
             atual = atual->prox;
             posicao++;
             total_geral++;
         }
     }
-
     printf("\nTotal geral de pacientes nas filas: %d\n", total_geral);
     printf("==============================================================\n");
 }
@@ -271,24 +253,18 @@ void imprimir_fila_por_orgao(struct patient *filas[], TipoOrgao orgao) {
         printf("Filas nao inicializadas.\n");
         return;
     }
-
     if (orgao < 0 || orgao >= TOTAL_ORGAOS) {
         printf("Orgao invalido.\n");
         return;
     }
-
     const char *nome_orgao = NOMES_ORGAOS[orgao];
     struct patient *atual = filas[orgao];
-
     printf("\n--- Fila de Pacientes: %s (codigo %d) ---\n", nome_orgao, (int)orgao);
-
     if (atual == NULL) {
         printf("  Nenhum paciente na fila de %s.\n", nome_orgao);
         return;
     }
-
     int posicao = 1;
-
     // Percorre a fila ja ordenada por prioridade (e estabilidade FIFO)
     while (atual != NULL) {
         printf("  %d. ID: %d | Nome: %s | Idade: %d | Peso: %dkg | Altura: %dcm | "
@@ -301,7 +277,6 @@ void imprimir_fila_por_orgao(struct patient *filas[], TipoOrgao orgao) {
                atual->height_patient,
                atual->blood_type_patient,
                atual->priority_patient);
-
         atual = atual->prox;
         posicao++;
     }
