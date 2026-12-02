@@ -5,6 +5,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+
+#include "users_functions.h"
 bool autenticator_user_admin(const char *path, int id, int password) {
     FILE *file = fopen(path, "r");
 
@@ -49,9 +51,8 @@ void login_functions_administrator() { // autenticacao de login do administrador
     int count = 0;
     printf("============ Login ============\n");
     printf("        (ADMINISTRADOR)\n");
-    printf("ID: ");
-    scanf("%d", &id_user_administrator);
-    printf("SENHA(apenas numero): ");
+    id_user_administrator = ler_int("ID: ");
+    password_user_administrator = ler_int("SENHA(apenas numero): ");
     scanf("%d", &password_user_administrator);
     if (autenticator_user_admin("data/users_login_administrator.txt", id_user_administrator, password_user_administrator)) {
         printf("Login realizado com sucesso\n");
@@ -60,10 +61,8 @@ void login_functions_administrator() { // autenticacao de login do administrador
         count = 1 + count;
         while (count != 0) {
             printf("Digite um ID e Senha Valido:\n");
-            printf("ID: ");
-            scanf("%d", &id_user_administrator);
-            printf("SENHA(apenas numero): ");
-            scanf("%d", &password_user_administrator);
+            id_user_administrator = ler_int("ID: ");
+            password_user_administrator = ler_int("SENHA(apenas numero): ");
             if (autenticator_user_admin("data/users_login_administrator.txt", id_user_administrator, password_user_administrator)) {
                 //retorna se o login e verdadeiro portanto entra na pagina ou e falso
                 printf("Login realizado com sucesso\n");
@@ -80,10 +79,8 @@ int login_functions_users() {
     int count = 0;
     printf("============ Login ============\n");
     printf("          (Paciente)\n");
-    printf("ID: ");
-    scanf("%d", &id_user_patient);
-    printf("SENHA(apenas numero): ");
-    scanf("%d", &password_user_patient);
+    id_user_patient = ler_int("ID: ");
+    password_user_patient = ler_int("SENHA(apenas numero): ");
     if (autenticator_user_patient("data/users_login.txt", id_user_patient, password_user_patient)) {
         printf("Login realizado com sucesso\n");
         return id_user_patient;
@@ -92,10 +89,8 @@ int login_functions_users() {
         count = 1 + count;
         while (count != 0) {
             printf("Digite um ID e Senha valido: ");
-            printf("ID: ");
-            scanf("%d", &id_user_patient);
-            printf("SENHA(apenas numeros): ");
-            scanf("%d", &password_user_patient);
+            id_user_patient = ler_int("ID: ");
+            password_user_patient = ler_int("SENHA(apenas numero): ");
             if (autenticator_user_patient("data/users_login.txt", id_user_patient, password_user_patient)) {
                 printf("Login realizado com sucessor\n");
                 return id_user_patient;

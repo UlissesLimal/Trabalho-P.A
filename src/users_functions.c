@@ -15,7 +15,7 @@ int ler_int(const char *msg) {
     printf("%s", msg);
     while (scanf("%d", &x) != 1) {
         limpar_buffer_stdin();
-        printf("Digite um numero inteiro: ");
+        printf("%s", msg);
     }
     return x;
 }
@@ -531,6 +531,34 @@ void salvar_alteracao_patient(struct patient *atualizado) {
     }else{
         remove("data/patient_data.tmp");
         printf("Paciente nao encontrado.\n");
+    }
+}
+void buscar_paciente_por_nome() {
+    FILE *arquivo = fopen("data/pacient_data.txt", "r");
+    if (arquivo == NULL) {
+        printf("Erro ao abrir o arquivo de pacientes.\n");
+        return;
+    }
+    char nome_busca[50];
+    printf("Digite o nome do paciente: ");
+    scanf(" %49[^\n]", nome_busca);
+    struct patient p;
+    int encontrou = 0;
+    printf("\n=== BUSCA POR NOME ===\n");
+    while (fscanf(arquivo, "ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
+        &p.ID_patient_search, p.name_patient, &p.age_patient, &p.weight_patient,
+        &p.height_patient, p.blood_type_patient, &p.priority_patient, p.necessary_organ_patient,
+        p.patient_availability) == 9) {
+        if (strstr(p.name_patient, nome_busca) != NULL) {
+            printf("ID: %d | Nome: %s | Idade: %d |  Sangue: %s | Prioridade: %d | Orgao: %s | Status: %s\n",
+            p.ID_patient_search, p.name_patient, p.age_patient, p.blood_type_patient, p.priority_patient, p.necessary_organ_patient,
+            p.patient_availability);
+            encontrou++;
+        }
+    }
+    fclose(arquivo);
+    if (encontrou == 0) {
+        printf("Nenhum receptor encontrado.\n");
     }
 }
 void meus_dados_paciente(int meu_id) { // recebe o id inserido no login do usuario e realiza coleta de dados para reconhecer qual usuario logador e mostrar os dados

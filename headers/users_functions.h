@@ -41,6 +41,7 @@ struct patient {// armazena os dados do paciente a qual foi realizada a busca
 //--------outros------------
 void limpar_buffer_stdin();
 int ler_int(const char *msg);
+void buscar_paciente_por_nome();
 //--------DOADORES-----------
 void add_donor();// adiciona doador na lista
 void delete_donor();// deleta o doador que voce quer
