@@ -37,6 +37,7 @@ int verify_Organ(struct patient *patient, struct user_data_donor *donor);
 int register_Donation(struct patient *patient, struct user_data_donor *donor);
 int verify_Compatibility(struct patient *patient, struct user_data_donor *donor);
 int consult_Compatibility(struct patient *patient, struct user_data_donor *donor);//consultar compatibilidade no painel
+int valid_Blood_Type(const char *type);
 int verify_Availability(struct patient *patient, struct user_data_donor *donor);
 int verify_Donation(struct patient *patient, struct user_data_donor *donor);//retornar a verificação de compatibilidade
 void consult_Availability(struct patient *patient, struct user_data_donor *donor);

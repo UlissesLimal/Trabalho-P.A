@@ -5,10 +5,20 @@
 #include <string.h>
 #include "../headers/users_functions.h"
 #include "../headers/filtros.h"
+
+#include "donations.h"
+
 void filtrar_por_tipo_sanguineo() {
     char sangue_busca[10];
-    printf("Digite o tipo sanguineo: ");
-    scanf(" %9s", sangue_busca);
+    printf("Digite o tipo sanguineo: \n");
+   if (scanf(" %9s", sangue_busca) !=1) {
+       printf("Erro ao ler tipo sanguineo!\n");
+       return;
+   }
+    if (!valid_Blood_Type(sangue_busca) !=1) {
+        printf("Tipo sabguineo nao valido!");
+        return;
+    }
     //------RECEPTORES------
     FILE *arq_pac = fopen("data/patient_data.txt", "r");
     struct patient p;
@@ -53,8 +63,16 @@ void filtrar_por_tipo_sanguineo() {
 }
 void filtrar_por_status() {
     char status_busca[20];
-    printf("Digite o status: ");
-    scanf(" %19s", status_busca);
+    printf("Digite o status (Disponivel/Indisponivel): \n");
+    if (scanf(" %19s", status_busca) != 1) {
+        printf("Erro ao ler o status!\n");
+        return;
+    }
+    if (strcmp(status_busca, "Disponivel") != 0 &&
+        strcmp(status_busca, "Indisponivel") != 0 ) {
+        printf("Status invalido! Digite Disponivel ou Indisponivel\n");
+        return;
+    }
     //RECEPTORES
     FILE *arq_pac = fopen("data/patient_data.txt", "r");
     struct patient p;

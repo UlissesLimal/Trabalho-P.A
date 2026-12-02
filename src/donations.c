@@ -15,11 +15,7 @@ int portugues() {
     setlocale(LC_ALL, "Portugues");
     return 0;
 }
-//temporario
-//
-//
-// Verifica se o tipo sanguineo informado e valido
-static int valid_Blood_Type(const char *type) {
+int valid_Blood_Type(const char *type) {
     if (type == NULL) {
         return 0;
     }
@@ -98,6 +94,7 @@ int verify_Organ(struct patient *patient, struct user_data_donor *donor) { // ve
     if (patient == NULL || donor == NULL) {
         return -1;
     }
+
     if (strcmp(patient->necessary_organ_patient,
                donor->necessary_organ) == 0) {
         return 1;
@@ -108,7 +105,7 @@ int verify_Organ(struct patient *patient, struct user_data_donor *donor) { // ve
 //
 //
 int generate_Donation_ID() {//gerar um id opara a doaç
-    FILE *arquivo = fopen("donations.txt", "r");
+    FILE *arquivo = fopen("./data/donations.txt", "r");
     if (arquivo == NULL) {
         return 1;
     }
@@ -134,7 +131,7 @@ int save_Donation(struct donation *donation) {
     if (donation == NULL) {
         return 0;
     }
-    FILE *arquivo = fopen("data/donations.txt", "a");
+    FILE *arquivo = fopen("./data/donations.txt", "a");
     if (arquivo == NULL) {
         return 0;
     }
@@ -259,9 +256,9 @@ void show_Result_Donation(Result_Donation result) {//diversos casos para o resdo
             break;
     }
 }
-int load_Donation_history(struct donation **donation_history) {//salvar a doaçaoãosôes~esões e a
+int load_Donation_history(struct donation **donation_history) {
     FILE *arquivo;
-    arquivo = fopen("data/donations.txt", "r");
+    arquivo = fopen("./data/donations.txt", "r");
     if (arquivo == NULL) {
         printf("Histórico vazio ou não encontrado!\n");
         return -1;
@@ -324,7 +321,7 @@ int find_Compatible_Patient(struct user_data_donor *donor, struct patient *patie
 }
 int donation_already_registered(struct user_data_donor *donor) {
     FILE *arquivo;
-    arquivo = fopen("data/donations.txt", "r");
+    arquivo = fopen("./data/donations.txt", "r");
     if (arquivo == NULL) {
         return -1;
     }
