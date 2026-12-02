@@ -11,7 +11,7 @@
 void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca stdlib.h padrao do c.
 	#ifdef _WIN32
 		system("cls");
-	#else 
+	#else
 		system("clear");
 	#endif
 }
@@ -21,16 +21,16 @@ void painel_pacientes(){//painel pacientes
 	printf("\n");
 	printf("[1] Minha posicao\n");
 	printf("[2] Meus dados\n");
-	printf("[3] Informacoes na fila\n");	
+	printf("[3] Informacoes na fila\n");
 	printf("[4] Alterar senha\n");
 	printf("[0] Logout\n");
 	printf("Opcao: ");
-	printf("\n");	
+	printf("\n");
 }
 void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do painel pacientes
 	limpar_tela();
 	int opcao,saida;
-	saida = -1; 
+	saida = -1;
 	while (saida != 0){//resolvido problema de recursao
 		limpar_tela();
 		painel_pacientes();
@@ -51,7 +51,7 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 				while (saida != 0 && saida != 1){
 					opcao = ler_int("Escolha uma opcao valida:");
 				}
-				break; 
+				break;
 			case 2:// mostrar os dados dos pacientes
 				limpar_tela();
 				printf("============ Pacientes ============\n");
@@ -65,7 +65,7 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 				while (saida != 0 && saida != 1){
 					saida = ler_int("Escolha uma opcao valida: ");
 				}
-				break; 
+				break;
 			case 3:
 				limpar_tela();
 				printf("============ Pacientes ============\n");
@@ -76,7 +76,7 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 				while (saida != 0 && saida != 1){
 					saida = ler_int("Escolha uma opcao valida:");
 				}
-				break; 
+				break;
 			case 4:
 				limpar_tela();
 				printf("============ Pacientes ============\n");
@@ -86,7 +86,7 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 				while (saida != 0 && saida != 1){
 					saida = ler_int("Escolha uma opcao valida:");
 				}
-				break; 
+				break;
 			case 5:
 				limpar_tela();
 				printf("============ Pacientes ============\n");
@@ -96,13 +96,13 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 				while (saida != 0 && saida != 1){
 					saida = ler_int("Escolha uma opcao valida:");
 				}
-				break; 
+				break;
 			case 0:
 				saida = 0;
 				*verify = 1;
 				break;
 		}
-	}	
+	}
 }
 void painel_administradores(){//painel administradores
 	printf("============ Administradores ============");
@@ -122,18 +122,19 @@ void painel_administradores(){//painel administradores
 	printf("Opcao: ");
 	printf("\n");
 }
-void op_administradores(int *verify){// selecao das opcaoes painel administradores
+void op_administradores(int *verify) {
+	// selecao das opcaoes painel administradores
 	struct patient *p;
 	struct user_data_donor d;
 	limpar_tela();
 	int opcao,saida;
 	saida = -1;
 	while (saida != 0){// nao entra em loop infinito, agora o programa so sai quando o usuario digitar 0
-		limpar_tela();	
+		limpar_tela();
 		painel_administradores();
 		opcao = ler_int("Opcao: ");
 		while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=5 && opcao !=6 && opcao !=7 && opcao != 8 && opcao != 9 && opcao != 10 && opcao != 11 && opcao != 0){
-		opcao = ler_int("Escolha um opcao valida: ");
+			opcao = ler_int("Escolha um opcao valida: ");
 		}
 		switch (opcao) {
 			case 1:
@@ -145,7 +146,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				while (saida != 0 && saida != 1){
 					saida = ler_int("Escolha uma opcao valida:");
 				}
-				break; 
+				break;
 			case 2: // Buscar paciente cadastrado
 				limpar_tela();
 				printf("============ Administradores ============\n");
@@ -156,7 +157,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				while (saida != 0 && saida != 1){
 					saida = ler_int("Escolha uma opcao valida: ");
 				}
-				break; 
+				break;
 			case 3:
 				limpar_tela();
 				printf("============ Administradores ============\n");
@@ -167,7 +168,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				while (saida != 0 && saida != 1){
 					saida = ler_int("Escolha uma opcao valida: ");
 				}
-				break; 
+				break;
 			case 4: // Editar dados do paciente
 				limpar_tela();
 				printf("============ Administradores ============\n");
@@ -190,7 +191,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				while (saida != 0 && saida != 1){
 					saida = ler_int("Escolha uma opcao valida: ");
 				}
-				break; 
+				break;
 			case 6:
 				limpar_tela();
 				printf("============ Administradores ============\n");
@@ -416,7 +417,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 				while (opcao_relatorio != 1 && opcao_relatorio != 2 && opcao_relatorio != 3 &&
 					opcao_relatorio != 4 && opcao_relatorio != 5 && opcao_relatorio != 6 && opcao_relatorio !=7) {
 					opcao_relatorio = ler_int("Escolha uma opcao valida: ");
-				}
+					}
 				switch (opcao_relatorio) {
 					case 1:
 						limpar_tela();
@@ -446,7 +447,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 						limpar_tela();
 						printf("============ Administradores ============\n");
 						printf("*********** Painel Relatorios ***********\n");
-					    orgao_mais_aguardado();
+						orgao_mais_aguardado();
 						break;
 					case 6:
 						limpar_tela();
@@ -477,7 +478,7 @@ void op_administradores(int *verify){// selecao das opcaoes painel administrador
 
 		}
 	}
-
+}
 void painel_login(){
 	int id_pacient;
 	int logout = 0;
@@ -486,11 +487,9 @@ void painel_login(){
 	printf("[1] Administrador\n");
 	printf("[2] Paciente\n");
 	printf("[3] Logout\n");
-	printf("Opcao: ");
-	scanf("%d", &opcao);
+	opcao = ler_int("Opcao: ");
 	while (opcao != 1 && opcao != 2 && opcao != 3) {
-		printf("Escolha uma opcao valida: ");
-		scanf("%d", &opcao);
+		opcao = ler_int("Escolha uma opcao valida: ");
 	}
 	switch (opcao) {
 		case 1:
@@ -519,5 +518,4 @@ void painel_login(){
 		case 3:
 			break;
 		}
-	}
 }
