@@ -24,7 +24,6 @@ void painel_pacientes(){//painel pacientes
 	printf("[3] Informacoes na fila\n");
 	printf("[4] Alterar senha\n");
 	printf("[0] Logout\n");
-	printf("Opcao: ");
 	printf("\n");
 }
 void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do painel pacientes
@@ -34,7 +33,7 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 	while (saida != 0){//resolvido problema de recursao
 		limpar_tela();
 		painel_pacientes();
-		opcao = ler_int("Digite a opcao: ");
+		opcao = ler_int("Opcao: ");
 		while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=0){
 			opcao = ler_int("Escolha um opcao valida: ");
 
@@ -119,7 +118,6 @@ void painel_administradores(){//painel administradores
 	printf("[10] Painel Lista\n");
 	printf("[11] Painel Relatorios\n");
 	printf("[0]  Logout\n");
-	printf("Opcao: ");
 	printf("\n");
 }
 void op_administradores(int *verify) {
@@ -412,8 +410,7 @@ void op_administradores(int *verify) {
 				printf("[5] Orgao mais aguardado pelos receptores.\n");
 				printf("[6] Total de doacoes realizadas.\n");
 				printf("[7] Total de receptores aguardando.\n");
-				printf("Opcao: ");
-				scanf("%d", &opcao_relatorio);
+				opcao_relatorio = ler_int("Opcao: ");
 				while (opcao_relatorio != 1 && opcao_relatorio != 2 && opcao_relatorio != 3 &&
 					opcao_relatorio != 4 && opcao_relatorio != 5 && opcao_relatorio != 6 && opcao_relatorio !=7) {
 					opcao_relatorio = ler_int("Escolha uma opcao valida: ");
@@ -486,7 +483,7 @@ void painel_login(){
 	printf("============ Login ============\n");
 	printf("[1] Administrador\n");
 	printf("[2] Paciente\n");
-	printf("[3] Logout\n");
+	printf("[3] sair\n");
 	opcao = ler_int("Opcao: ");
 	while (opcao != 1 && opcao != 2 && opcao != 3) {
 		opcao = ler_int("Escolha uma opcao valida: ");

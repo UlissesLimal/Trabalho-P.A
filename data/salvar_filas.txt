@@ -1,6 +1,6 @@
 189,Mikael,75,96,192,AB+,2,Coracao,Disponivel, 0
 123,Claudinho,23,90,185,AB+,1,Coracao,Disponivel, 0
+124,pedro,23,90,185,AB+,1,Coracao,Disponivel, 0
 125,paulito,23,90,185,AB+,1,Coracao,Disponivel, 0
 200,Pedrinho,20,86,182,B-,1,Coracao,Disponivel, 0
 145,Ulisses,20,55,171,O-,4,Rim,Indisponivel, 1
-124,pedro,23,90,185,AB+,1,Rim,Disponivel, 1

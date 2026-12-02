@@ -80,7 +80,7 @@ void carregar_filas(struct patient *filas[]) {
         fprintf(stderr, "Registro de paciente invalido: leitura interrompida.\n");
     }
     fclose(arquivo);
-    printf("Total de pacientes carregados: %d\n", total);
+    //printf("Total de pacientes carregados: %d\n", total);
 }
 
 void salvar_filas(struct patient *filas[]) {
@@ -116,7 +116,7 @@ void salvar_filas(struct patient *filas[]) {
     }
     if (fclose(arquivo) == EOF) erro = 1;
     if (erro) fprintf(stderr, "Erro ao salvar filas.\n");
-    else printf("Filas salvas com sucesso!\n");
+    //else printf("Filas salvas com sucesso!\n");
 }
 
 
