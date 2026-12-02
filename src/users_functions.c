@@ -359,9 +359,11 @@ void delete_patient() { //deleta o paciente do arquivo
     }
 }
 int select_patient() { // Recebe o ID do paciente para busca
-    int ID_patient;
-    printf("Digite o ID do paciente: ");
-    scanf("%d", &ID_patient);
+    int ID_patient = ler_int("Digite o ID do paciente: \n");
+    if (ID_patient <= 0) {
+        printf("ID invalido! Digite um numero positivo.\n");
+        return -1;
+    }
     struct patient patient;
     if (search_patient(ID_patient, &patient)) {
         printf("Paciente encontrado!!\n");
