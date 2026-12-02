@@ -8,6 +8,7 @@
 #include <time.h>
 #include <limits.h> //verificacao de overflow
 #include "fila_donations.h"
+#include "Funcao_filas.h"
 #include "../headers/donations.h"//que Deus abençoe esse codigo
 #include "../headers/users_functions.h"
 int portugues() {
@@ -207,6 +208,18 @@ Result_Donation make_Donation(struct patient *patient, struct user_data_donor *d
     if (register_Donation(patient, donor) != 1) {
         return DONATION_ERROR_REGISTRATION;
     }
+    int duplicate = donation_already_registered(donor);//impedir que aconteçam mais de uma doação igual
+    if (duplicate == 1) {
+        return DONATION_ALREADY_REGISTERED;
+    }
+    if (duplicate == -1) {
+        return DONATION_ERROR_REGISTRATION;
+    }
+
+    strcpy(donor -> donor_availability, "Indisponivel");
+    strcpy(patient -> patient_availability, "Indisponivel");
+    salvar_alteracao_dados_donor(donor);
+    salvar_alteracao_patient(patient);
     return DONATION_SUCCESS;
 }
 void show_Result_Donation(Result_Donation result) {//diversos casos para o resdoaçâoção feita e os casos para possiveis problemas na doação e eo caapenas um printf para cadsa caso definido na função de cima
@@ -281,4 +294,57 @@ int load_Donation_history(struct donation **donation_history) {//salvar a doaça
         return 0;
     }
     return i;
+}
+int find_Compatible_Patient(struct user_data_donor *donor, struct patient *patient) {
+    if (donor == NULL || patient == NULL || strcmp(donor -> donor_availability, "Disponivel") !=0) {
+        return -1;
+    }
+    struct patient *queues[TOTAL_ORGAOS] ={0};
+    carregar_filas(queues);
+    int found = 0;
+    for (int i = 0; i < TOTAL_ORGAOS; i++) {
+        while (queues[i] != NULL) {
+            struct patient *current =queues[i];
+            queues[i] = current->prox;
+            if (!found &&
+                strcmp(current->patient_availability, "Disponivel") == 0 &&
+                verify_Organ(current, donor) == 1 &&
+                verify_Donation(current, donor) == 1) {
+                *patient = *current;
+                patient->prox = NULL;
+                found = 1;
+                }
+            free(current);
+        }
+    }
+    return 1;
+}
+int donation_already_registered(struct user_data_donor *donor) {
+    FILE *arquivo;
+    arquivo = fopen("donations.txt", "r");
+    if (arquivo == NULL) {
+        return -1;
+    }
+    char line[256];
+    char organ[20];
+    int donor_ID;
+    long long donation_date;
+    int result = 0;
+    while (fgets(line,sizeof(line), arquivo) != NULL) {
+        if (sscanf(line,"%*d;%d;%*d;%19[^;];%lld", &donor_ID,organ, &donation_date) != 3) {
+            result = -1;
+            break;
+        }
+        if (donor_ID == donor->ID && strcmp(organ, donor->necessary_organ) == 0) {
+            result = 1;
+            break;
+        }
+    }
+    if (ferror(arquivo)) {
+        result = -1;
+    }
+    if (fclose(arquivo) == EOF) {
+        result = -1;
+    }
+    return result;
 }

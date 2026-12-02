@@ -30,19 +30,19 @@ typedef enum {
     DONATION_INCOMPATIBLE_BLOOD = -5,
     DONATION_ERROR_ORGAN = -6,
     DONATION_INCOMPATIBLE_ORGAN = -7,
-    DONATION_ERROR_REGISTRATION = -8
+    DONATION_ERROR_REGISTRATION = -8,
+    DONATION_ALREADY_REGISTERED = -9
 } Result_Donation;
 int verify_Organ(struct patient *patient, struct user_data_donor *donor);
 int register_Donation(struct patient *patient, struct user_data_donor *donor);
 int verify_Compatibility(struct patient *patient, struct user_data_donor *donor);
-int consult_Compatibility(struct patient *patient, struct user_data_donor *donor);
+int consult_Compatibility(struct patient *patient, struct user_data_donor *donor);//consultar compatibilidade no painel
 int verify_Availability(struct patient *patient, struct user_data_donor *donor);
-int verify_Donation(struct patient *patient, struct user_data_donor *donor);
+int verify_Donation(struct patient *patient, struct user_data_donor *donor);//retornar a verificação de compatibilidade
 void consult_Availability(struct patient *patient, struct user_data_donor *donor);
-//int show_Priority(struct patient *patient);
-//int verify_Priority(struct patient *patient);
+int find_Compatible_Patient(struct user_data_donor *donor, struct patient *patient );
 Result_Donation make_Donation(struct patient *patient, struct user_data_donor *donor);
 void show_Result_Donation(Result_Donation result);
 int load_Donation_history(struct donation **history);
-int verify_Compatibility(struct patient *patient,struct user_data_donor *donor);
+int donation_already_registered(struct user_data_donor *donor);
 #endif //TRABALHO_PA_DONATIONS_H

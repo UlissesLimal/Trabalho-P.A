@@ -148,6 +148,7 @@ void inserir_ordenado(struct patient *filas[], TipoOrgao orgao, struct patient *
     }
     novo_paciente-> prox = atual->prox; // O novo ponteiro apopnta para quem o antigo atual apontava
     atual->prox= novo_paciente; // O ponteiro atual aponta para o novo paciente
+    salvar_filas(filas);
 }
 void pesquisar_posicao(struct patient *filas[],int id_usuario) {
     // Verifica se o vetor de filas e valido antes de tentar acessar suas posicoes
@@ -303,5 +304,100 @@ void imprimir_fila_por_orgao(struct patient *filas[], TipoOrgao orgao) {
 
         atual = atual->prox;
         posicao++;
+    }
+}
+void listar_usuarios_ordem_alfabetica() {
+    FILE *arquivo = fopen("data/patient_data.txt", "r");
+    if (arquivo == NULL) {
+        printf("Erro ao abrir o arquivo de pacientes.\n");
+        return;
+    }
+    struct patient lista[100];
+    int total = 0;
+    while (total < 100 &&
+           fscanf(arquivo, " ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
+                  &lista[total].ID_patient_search,
+                  lista[total].name_patient,
+                  &lista[total].age_patient,
+                  &lista[total].weight_patient,
+                  &lista[total].height_patient,
+                  lista[total].blood_type_patient,
+                  &lista[total].priority_patient,
+                  lista[total].necessary_organ_patient,
+                  lista[total].patient_availability) == 9) {
+        total++;
+    }
+    fclose(arquivo);
+    if (total == 0) {
+        printf("Nenhum paciente cadastrado.\n");
+        return;
+    }
+    for (int i = 0; i < total - 1; i++) {
+        for (int j = 0; j < total - 1 - i; j++) {
+            if (strcmp(lista[j].name_patient, lista[j + 1].name_patient) > 0) {
+                struct patient aux = lista[j];
+                lista[j] = lista[j + 1];
+                lista[j + 1] = aux;
+            }
+        }
+    }
+    printf("\n=== PACIENTES EM ORDEM ALFABETICA ===\n");
+    for (int i = 0; i < total; i++) {
+        printf("%d. Nome: %s | ID: %d | Idade: %d | Sangue: %s | Prioridade: %d | Orgao: %s | Status: %s\n",
+               i + 1,
+               lista[i].name_patient,
+               lista[i].ID_patient_search,
+               lista[i].age_patient,
+               lista[i].blood_type_patient,
+               lista[i].priority_patient,
+               lista[i].necessary_organ_patient,
+               lista[i].patient_availability);
+    }
+}
+void listar_usuarios_por_codigo() {
+    FILE *arquivo = fopen("data/patient_data.txt", "r");
+    if (arquivo == NULL) {
+        printf("Erro ao abrir o arquivo de pacientes.\n");
+        return;
+    }
+    struct patient lista[100];
+    int total = 0;
+    while (total < 100 &&
+           fscanf(arquivo, " ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
+                  &lista[total].ID_patient_search,
+                  lista[total].name_patient,
+                  &lista[total].age_patient,
+                  &lista[total].weight_patient,
+                  &lista[total].height_patient,
+                  lista[total].blood_type_patient,
+                  &lista[total].priority_patient,
+                  lista[total].necessary_organ_patient,
+                  lista[total].patient_availability) == 9) {
+        total++;
+    }
+    fclose(arquivo);
+    if (total == 0) {
+        printf("Nenhum paciente cadastrado.\n");
+        return;
+    }
+    for (int i = 0; i < total - 1; i++) {
+        for (int j = 0; j < total - 1 - i; j++) {
+            if (lista[j].ID_patient_search > lista[j + 1].ID_patient_search) {
+                struct patient aux = lista[j];
+                lista[j] = lista[j + 1];
+                lista[j + 1] = aux;
+            }
+        }
+    }
+    printf("\n=== PACIENTES POR CODIGO (ID) ===\n");
+    for (int i = 0; i < total; i++) {
+        printf("ID: %d | Nome: %s | Idade: %d | Sangue: %s | Prioridade: %d | Orgao: %s | Status: %s\n",
+               lista[i].ID_patient_search,
+               lista[i].name_patient,
+               lista[i].age_patient,
+               lista[i].blood_type_patient,
+               lista[i].priority_patient,
+               lista[i].necessary_organ_patient,
+               lista[i].patient_availability);
     }
 }

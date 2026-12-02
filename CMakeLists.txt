@@ -23,4 +23,6 @@ add_executable(Trabalho_PA
         headers/fila_donations.h
         src/relatorios.c
         headers/relatorios.h
+        src/filtros.c
+        headers/filtros.h
 )
