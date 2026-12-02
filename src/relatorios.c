@@ -94,7 +94,7 @@ void calcular_media(void) {
         fprintf(relatorio, "Nenhum paciente cadastrado para calcular media.\n");
     }
     fclose(relatorio);
-    printf("Medias adicionadas com sucesso!\n");
+    //printf("Medias adicionadas com sucesso!\n");
 }
 void doadores_por_orgao() {
     FILE *arq_doadores = fopen("data/donor_data.txt", "r");
@@ -155,7 +155,7 @@ void doadores_por_orgao() {
         fprintf(relatorio, "Nenhum doador cadastrado.\n");
     }
     fclose(relatorio);
-    printf("Relatorio por orgao gerado.\n");
+    //printf("Relatorio por orgao gerado.\n");
 }
 void tabela_receptores() {
     FILE *arq_pacientes = fopen("data/patient_data.txt", "r");
@@ -222,7 +222,7 @@ void tabela_receptores() {
             fprintf(relatorio, "Nenhum receptor cadastrado.\n");
         }
         fclose(relatorio);
-        printf("\nTabela de receptores salva com sucesso!\n");
+       // printf("\nTabela de receptores salva com sucesso!\n");
     }
 void orgao_mais_aguardado() {
     FILE *arq_pacientes = fopen("data/patient_data.txt", "r");
@@ -287,7 +287,7 @@ void orgao_mais_aguardado() {
         fprintf(relatorio, "Nenhum receptor cadastrado.\n");
     }
     fclose(relatorio);
-    printf("Relatorio de orgao mais aguardado salvo.\n");
+    //printf("Relatorio de orgao mais aguardado salvo.\n");
 }
 void total_doacoes_realizadas() {
     FILE *arq_doacoes = fopen("data/donations.txt", "r");
@@ -326,7 +326,7 @@ void total_doacoes_realizadas() {
     printf("Total de doacoes realizadas: %d\n", total_doacoes);
     fprintf(relatorio, "Total de doacoes realizadas: %d\n", total_doacoes);
     fclose(relatorio);
-    printf("Total de doacoes salvo com sucesso!\n");
+    //printf("Total de doacoes salvo com sucesso!\n");
 }
 void total_receptores_aguardando() {
     FILE *relatorio = fopen("data/relatorios.txt", "a");
@@ -342,19 +342,32 @@ void total_receptores_aguardando() {
         fclose(relatorio);
         return;
     }
-    int aguardando = 0;
-    int id, idade, peso, altura, prioridade;
-    char nome[50], sangue[10], orgao[20], disponivel[30];
-    while (fscanf(arq_fila, "%d %49[^\n] %d %d %d %9[^\n] %d %19[^\n] %19[^\n]",
-        &id, nome, &idade, &peso, &altura, sangue, &prioridade, orgao, disponivel) == 9) {
-        aguardando++;
+     int aguardando = 0;
+    char linha[256];
+
+    while (fgets(linha, sizeof(linha), arq_fila) != NULL) {
+        linha[strcspn(linha, "\r\n")] = '\0';
+        int tem_conteudo = 0;
+
+        for (int i = 0; linha[i] != '\0'; i++) {
+            if (linha[i] != ' ' && linha[i] != '\t') {
+                tem_conteudo = 1;
+                break;
+            }
+        }
+
+        if (tem_conteudo) {
+            aguardando++;
+        }
     }
+
     fclose(arq_fila);
     printf("Receptores aguardando: %d\n", aguardando);
     fprintf(relatorio, "Receptores aguardando: %d\n", aguardando);
     fclose(relatorio);
-    printf("Total de receptores aguardando salvo com sucesso!\n");
+    //printf("Total de receptores aguardando salvo com sucesso!\n");
 }
+
 void gerar_relatorios() {
     calcular_media();
     doadores_por_orgao();

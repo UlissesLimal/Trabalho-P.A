@@ -53,7 +53,6 @@ void login_functions_administrator() { // autenticacao de login do administrador
     printf("        (ADMINISTRADOR)\n");
     id_user_administrator = ler_int("ID: ");
     password_user_administrator = ler_int("SENHA(apenas numero): ");
-    scanf("%d", &password_user_administrator);
     if (autenticator_user_admin("data/users_login_administrator.txt", id_user_administrator, password_user_administrator)) {
         printf("Login realizado com sucesso\n");
     }else {
