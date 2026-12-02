@@ -15,7 +15,7 @@ void filtrar_por_tipo_sanguineo() {
     int achou_pac = 0;
     printf("\n=== RECEPTORES (%s) ===\n", sangue_busca);
     if (arq_pac != NULL) {
-        while (fscanf(arq_pac, "ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
+        while (fscanf(arq_pac, " ID: %d\n%49[^\n]\n%d\n%d\n%d\n%9s\n%d\n%19s\n%19s",
             &p.ID_patient_search, p.name_patient, &p.age_patient, &p.weight_patient,
             &p.height_patient, p.blood_type_patient, &p.priority_patient, p.necessary_organ_patient,
             p.patient_availability) == 9) {
@@ -38,8 +38,8 @@ void filtrar_por_tipo_sanguineo() {
     int achou_don = 0;
     printf("\n=== DOADORES (%s) ===\n", sangue_busca);
     if (arq_don != NULL) {
-        while (fscanf(arq_don, " ID: %d %49[^\n] %d %d %d %9s %d %19s %19s", &id_d,
-            nome_d, &idade_d, &peso_d, &altura_d, sangue_d, prioridade_d, orgao_d, status_d) == 9) {
+        while (fscanf(arq_don, " ID: %d\n%49[^\n]\n%d\n%d\n%d\n%9s\n%d\n%19s\n%19s", &id_d,
+            nome_d, &idade_d, &peso_d, &altura_d, sangue_d, &prioridade_d, orgao_d, status_d) == 9) {
             if (strcmp(sangue_d, sangue_busca) == 0) {
                 printf("ID: %d | Nome: %s | Sangue: %s | Orgao: %s | Status: %s\n", id_d, nome_d, sangue_d, orgao_d, status_d);
                 achou_don++;
@@ -61,7 +61,7 @@ void filtrar_por_status() {
     int achou_pac = 0;
     printf("\n=== RECEPTORES COM STATUS (%s) ===\n", status_busca);
     if (arq_pac != NULL) {
-        while (fscanf(arq_pac, "ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
+        while (fscanf(arq_pac, " ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
             &p.ID_patient_search, p.name_patient, &p.age_patient, &p.weight_patient,
             &p.height_patient, p.blood_type_patient, &p.priority_patient, p.necessary_organ_patient,
             p.patient_availability) == 9) {
@@ -74,7 +74,7 @@ void filtrar_por_status() {
         }
         fclose(arq_pac);
     }
-    if (achou_pac = 0) {
+    if (achou_pac == 0) {
         printf("Nenhum receptor encontrado.\n");
     }
     FILE *arq_don = fopen("data/donor_data.txt", "r");
@@ -84,7 +84,7 @@ void filtrar_por_status() {
     printf("\n=== DOADORES COM STATUS (%s) ===\n", status_busca);
     if (arq_don != NULL) {
         while (fscanf(arq_don, " ID: %d %49[^\n] %d %d %d %9s %d %19s %19s", &id_d,
-            nome_d, &idade_d, &peso_d, &altura_d, sangue_d, prioridade_d, orgao_d, status_d) == 9) {
+            nome_d, &idade_d, &peso_d, &altura_d, sangue_d, &prioridade_d, orgao_d, status_d) == 9) {
             if (strcmp(status_d, status_busca) == 0) {
                 printf("ID: %d | Nome: %s | Sangue: %s | Orgao: %s | Status: %s\n", id_d, nome_d, sangue_d, orgao_d, status_d);
                 achou_don++;

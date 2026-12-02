@@ -537,7 +537,7 @@ void salvar_alteracao_patient(struct patient *atualizado) {
     }
 }
 void buscar_paciente_por_nome() {
-    FILE *arquivo = fopen("data/pacient_data.txt", "r");
+    FILE *arquivo = fopen("data/patient_data.txt", "r");
     if (arquivo == NULL) {
         printf("Erro ao abrir o arquivo de pacientes.\n");
         return;
@@ -548,7 +548,7 @@ void buscar_paciente_por_nome() {
     struct patient p;
     int encontrou = 0;
     printf("\n=== BUSCA POR NOME ===\n");
-    while (fscanf(arquivo, "ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
+    while (fscanf(arquivo, " ID: %d\n%49[^\n]\n%d\n%d\n%d\n%9s\n%d\n%19s\n%19s",
         &p.ID_patient_search, p.name_patient, &p.age_patient, &p.weight_patient,
         &p.height_patient, p.blood_type_patient, &p.priority_patient, p.necessary_organ_patient,
         p.patient_availability) == 9) {
