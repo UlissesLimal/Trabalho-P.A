@@ -48,8 +48,6 @@ int verificar_compatibilidade(struct paciente *paciente,struct dados_doador *doa
     int rh_compativel = strchr(sangue_doador, '-') != NULL || strchr(sangue_paciente, '+') != NULL;
     return abo_compativel && rh_compativel;
 }
-//
-//
 //verificar
 int verificar_doacao(struct paciente *paciente,struct dados_doador *doador) {//verificar a compatibilidade
     if (doador == NULL || paciente == NULL) {

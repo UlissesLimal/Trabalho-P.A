@@ -120,6 +120,72 @@ void painel_administradores(){//painel administradores
 	printf("[0]  Encerrar sessão\n");
 	printf("\n");
 }
+static int painel_busca(void) {
+	for (;;) {
+		limpar_tela();
+		printf("============ Administradores ============\n");
+		printf("------------ Painel Busca ------------\n");
+		printf("[1] Pacientes\n");
+		printf("[2] Doadores\n");
+		printf("[0] Voltar\n");
+		int grupo = ler_inteiro("Opcao: ");
+		while (grupo < 0 || grupo > 2) {
+			grupo = ler_inteiro("Escolha uma opcao valida: ");
+		}
+		if (grupo == 0) {
+			return 1;
+		}
+
+		bool doadores = grupo == 2;
+		for (;;) {
+			limpar_tela();
+			printf("------------ Busca de %s ------------\n", doadores ? "Doadores" : "Pacientes");
+			printf("[1] ID\n");
+			printf("[2] Tipo sanguineo\n");
+			printf("[3] Nome\n");
+			printf("[4] Disponibilidade\n");
+			printf("[0] Voltar\n");
+			int filtro = ler_inteiro("Opcao: ");
+			while (filtro < 0 || filtro > 4) {
+				filtro = ler_inteiro("Escolha uma opcao valida: ");
+			}
+			if (filtro == 0) {
+				break;
+			}
+
+			limpar_tela();
+			printf("------------ Busca de %s ------------\n", doadores ? "Doadores" : "Pacientes");
+			switch (filtro) {
+				case 1:
+					if (doadores) {
+						selecionar_doador();
+					} else {
+						selecionar_paciente();
+					}
+					break;
+				case 2:
+					filtrar_por_tipo_sanguineo(doadores);
+					break;
+				case 3:
+					buscar_por_nome(doadores);
+					break;
+				case 4:
+					filtrar_por_situacao(doadores);
+					break;
+			}
+			printf("\n[0] Sair\n");
+			printf("[1] Voltar aos filtros\n");
+			int retorno = ler_inteiro("Opcao: ");
+			while (retorno != 0 && retorno != 1) {
+				retorno = ler_inteiro("Escolha uma opcao valida: ");
+			}
+			if (retorno == 0) {
+				return 0;
+			}
+		}
+	}
+}
+
 void op_administradores(int *novo_acesso) {
 	// selecao das opcaoes painel administradores
 	limpar_tela();
@@ -214,56 +280,8 @@ void op_administradores(int *novo_acesso) {
 				}
 				break;
 			}
-			case 2: // Buscar paciente cadastrado
-				limpar_tela();
-				int busca;
-				printf("============ Administradores ============\n");
-				printf(" ------------ Painel Busca --------------- \n");
-				printf("Filtros de Busca:\n");
-				printf("[1] Id\n");
-				printf("[2] Tipo sanguineo\n");
-				printf("[3] Nome\n");
-				printf("[4] Disponibilidade(Disponivel ou Indisponivel)\n");
-				printf("[0] Voltar\n");
-				busca = ler_inteiro("Opcao: ");
-				while (busca < 0 || busca > 4) {
-					busca = ler_inteiro("Escolha uma opcao valida: ");
-				}
-				if (busca == 0) {
-					break;
-				}
-				switch (busca) {
-					case 1:
-						limpar_tela();
-						printf("============ Administradores ============\n");
-						printf("  ----------- Painel Busca ------------ \n");
-						selecionar_paciente();
-						break;
-					case 2:
-						limpar_tela();
-						printf("============ Administradores ============\n");
-						printf("  ----------- Painel Busca ------------ \n");
-						filtrar_por_tipo_sanguineo();
-						break;
-					case 3:
-						limpar_tela();
-						printf("============ Administradores ============\n");
-						printf("  ----------- Painel Busca ------------ \n");
-						buscar_paciente_por_nome();
-						break;
-					case 4:
-						limpar_tela();
-						printf("============ Administradores ============\n");
-						printf("  ----------- Painel Busca ------------ \n");
-						filtrar_por_situacao();
-						break;
-				}
-				printf("[0] sair\n");
-				printf("[1] voltar\n");
-				saida = ler_inteiro("Opcao: ");
-				while (saida != 0 && saida != 1){
-					saida = ler_inteiro("Escolha uma opcao valida: ");
-				}
+			case 2:
+				saida = painel_busca();
 				break;
 			case 3:
 				// entrada no painel de doaceos

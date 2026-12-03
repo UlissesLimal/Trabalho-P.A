@@ -37,9 +37,9 @@ int verificar_orgao(struct paciente *paciente, struct dados_doador *doador);//ve
 int registrar_doacao(struct paciente *paciente, struct dados_doador *doador);//registrar doação
 int verificar_compatibilidade(struct paciente *paciente, struct dados_doador *doador);//verificar comapatibilidade sanguínea
 int consultar_compatibilidade(struct paciente *paciente, struct dados_doador *doador);//consultar compatibilidade no painel
-int validar_tipo_sanguineo(const char *tipo);//verificar se o tipo sanguíneo existe e respeita o sistema ABO e Rh
+int validar_tipo_sanguineo(const char *tipo);//verificar se o tipo sanguíneo existe e respeita o sistema ABO e Rh  -> primeira coisa
 int verificar_disponibilidade(struct paciente *paciente, struct dados_doador *doador);//verifica a disponibilidade
-int verificar_doacao(struct paciente *paciente, struct dados_doador *doador);//retornar a verificação de compatibilidade
+int verificar_doacao(struct paciente *paciente, struct dados_doador *doador);//retornar a verificação de compatibilidade -> retorna o verificar disponibilidade
 void consultar_disponibilidade(struct paciente *paciente, struct dados_doador *doador);//possibilita a consulta da disponibilidade no painel
 int encontrar_paciente_compativel(struct dados_doador *doador, struct paciente *paciente );//encontrar paciente compativel com doador sem precisar da digitação manual do ID do paciente
 ResultadoDoacao realizar_doacao(struct paciente *paciente, struct dados_doador *doador);//definir cada retorno para cada erro na doação ou retornar sucesso e atualizar o status do paciente e usuario após a doação

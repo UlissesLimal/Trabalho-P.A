@@ -42,7 +42,7 @@ struct paciente {// armazena os dados do paciente a qual foi realizada a busca
 void limpar_entrada_padrao();
 int ler_inteiro(const char *mensagem);
 int comparar_sem_distinguir_maiusculas(const char *primeiro, const char *segundo);
-void buscar_paciente_por_nome();
+bool contem_nome(const char *nome, const char *trecho);
 //--------DOADORES-----------
 void adicionar_doador();// adiciona doador na lista
 void excluir_doador();// deleta o doador que voce quer

@@ -156,9 +156,7 @@ void excluir_doador() { //deleta doador do arquivo
     }
 }
 int selecionar_doador() { //recebe o id do doador buscado pelo usuario
-    int id_doador;
-    printf("Digite o ID do doador: ");
-    scanf("%d", &id_doador);
+    int id_doador = ler_inteiro("Digite o ID do doador: ");
     struct dados_doador doador;
     if (buscar_doador(id_doador, &doador)) {
         printf("Doador encontrado!!\n");
@@ -367,7 +365,7 @@ void adicionar_paciente() { //adiciona paciente no arquivo
         novo.altura_paciente, novo.tipo_sanguineo_paciente, novo.prioridade_paciente,
         novo.orgao_necessario_paciente, novo.disponibilidade_paciente);
     fclose(arquivo);
-    fprintf(arquivo_acesso, "ID: %d\n SENHA: %d", novo.id_paciente, novo.idade_paciente);
+    fprintf(arquivo_acesso, "\nID: %d\n SENHA: %d", novo.id_paciente, novo.idade_paciente);
     fclose(arquivo_acesso);
     printf("Paciente cadastrado com sucesso\n");
 }
@@ -614,37 +612,6 @@ void salvar_alteracao_paciente(struct paciente *atualizado) {
     }else{
         remove("dados/dados_pacientes.tmp");
         printf("Paciente nao encontrado.\n");
-    }
-}
-void buscar_paciente_por_nome() {
-    FILE *arquivo = fopen("dados/dados_pacientes.txt", "r");
-    if (arquivo == NULL) {
-        printf("Erro ao abrir o arquivo de pacientes.\n");
-        return;
-    }
-    char nome_busca[50];
-    printf("Digite o nome do paciente: ");
-    if (scanf(" %49[^\n]", nome_busca) != 1) {
-        fclose(arquivo);
-        return;
-    }
-    struct paciente p;
-    int encontrou = 0;
-    printf("\n=== BUSCA POR NOME ===\n");
-    while (fscanf(arquivo, " ID: %d\n%49[^\n]\n%d\n%d\n%d\n%9s\n%d\n%19s\n%19s",
-        &p.id_paciente, p.nome_paciente, &p.idade_paciente, &p.peso_paciente,
-        &p.altura_paciente, p.tipo_sanguineo_paciente, &p.prioridade_paciente, p.orgao_necessario_paciente,
-        p.disponibilidade_paciente) == 9) {
-        if (contem_nome(p.nome_paciente, nome_busca)) {
-            printf("ID: %d | Nome: %s | Idade: %d |  Sangue: %s | Prioridade: %d | Orgao: %s | Situação: %s\n",
-            p.id_paciente, p.nome_paciente, p.idade_paciente, p.tipo_sanguineo_paciente, p.prioridade_paciente, p.orgao_necessario_paciente,
-            p.disponibilidade_paciente);
-            encontrou++;
-        }
-    }
-    fclose(arquivo);
-    if (encontrou == 0) {
-        printf("Nenhum receptor encontrado.\n");
     }
 }
 void meus_dados_paciente(int meu_id) { // recebe o id inserido no acesso do usuario e realiza coleta de dados para reconhecer qual usuario logador e mostrar os dados
