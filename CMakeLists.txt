@@ -8,21 +8,21 @@ include_directories(headers)
 
 # Adiciona todos os arquivos fonte e cabeçalhos do projeto
 add_executable(Trabalho_PA
-        src/main.c
-        src/painel.c
-        src/users_functions.c
-        src/users_login_functions.c
+        fontes/principal.c
+        fontes/painel.c
+        fontes/funcoes_usuarios.c
+        fontes/funcoes_acesso.c
         headers/Funcao_filas.h
-        headers/users_functions.h
-        headers/users_login_functions.h
+        headers/funcoes_usuarios.h
+        headers/funcoes_acesso.h
         headers/painel.h
-        src/donations.c
-        headers/donations.h
-        src/Funcao_filas.c
-        src/fila_donations.c
-        headers/fila_donations.h
-        src/relatorios.c
+        fontes/doacoes.c
+        headers/doacoes.h
+        fontes/Funcao_filas.c
+        fontes/fila_doacoes.c
+        headers/fila_doacoes.h
+        fontes/relatorios.c
         headers/relatorios.h
-        src/filtros.c
+        fontes/filtros.c
         headers/filtros.h
 )
