@@ -101,9 +101,6 @@ int verify_Organ(struct patient *patient, struct user_data_donor *donor) { // ve
                }
     return 0;
 }
-//verificar
-//
-//
 int generate_Donation_ID() {//gerar um id opara a doaç
     FILE *arquivo = fopen("./data/donations.txt", "r");
     if (arquivo == NULL) {
@@ -175,9 +172,6 @@ int register_Donation(struct patient *patient, struct user_data_donor * donor) {
     }
     return 1;
 }
-//
-//
-//verificar
 Result_Donation make_Donation(struct patient *patient, struct user_data_donor *donor) {//dar retorno correspondente aos problemas apresentados
     if (patient == NULL || donor ==NULL) {
         return DONATION_ERROR_ARGUMENTS;
@@ -257,20 +251,22 @@ void show_Result_Donation(Result_Donation result) {//diversos casos para o resdo
     }
 }
 int load_Donation_history(struct donation **donation_history) {
+    *donation_history = NULL;
     FILE *arquivo;
     arquivo = fopen("./data/donations.txt", "r");
     if (arquivo == NULL) {
         printf("Histórico vazio ou não encontrado!\n");
         return -1;
     }
-    *donation_history = NULL;
     int i = 0;//contador
     int id_donation;
     int id_donor;
     int id_patient;
     char organ[20];
     long long data;
-    while (fscanf(arquivo, "%d;%d;%d;%19[^;];%lld", &id_donation, &id_donor, &id_patient, organ, &data)==5) {{}
+    int campos_lidos;
+    while ((campos_lidos = fscanf(arquivo, "%d;%d;%d;%19[^;];%lld",
+                                  &id_donation, &id_donor, &id_patient, organ, &data)) == 5) {
         struct donation *temp = realloc(*donation_history, (i+1) * sizeof(struct donation));//possibilita o registro de multiplos registoros
         if (temp == NULL) {
             printf("Erro ao alocar memória!\n");
@@ -288,7 +284,13 @@ int load_Donation_history(struct donation **donation_history) {
         (*donation_history)[i].donation_date = (time_t)data;
         i++;
     }
-    fclose(arquivo);
+    int erro_leitura = ferror(arquivo);
+    int erro_fechamento = fclose(arquivo);
+    if (campos_lidos != EOF || erro_leitura || erro_fechamento == EOF) {
+        free(*donation_history);
+        *donation_history = NULL;
+        return -1;
+    }
     if (i == 0) {
         printf("Nenhuma doação registrada!\n");
         return 0;

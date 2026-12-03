@@ -6,6 +6,7 @@
 #include <stdbool.h>
 #include <string.h>
 #include "../headers/users_functions.h"
+#include "../headers/donations.h"
 void limpar_buffer_stdin() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF){}
@@ -56,7 +57,27 @@ void add_donor() {
 void delete_donor() { //deleta doador do arquivo
     int busca_id;
     printf("Digite o ID que voce quer excluir: ");
-    scanf("%d", &busca_id);
+    if (scanf("%d", &busca_id) != 1) {
+        limpar_buffer_stdin();
+        printf("ID invalido.\n");
+        return;
+    }
+
+    struct donation *historico = NULL;
+    int total_doacoes = load_Donation_history(&historico);
+    if (total_doacoes < 0) {
+        printf("Nao foi possivel verificar o historico de doacoes. Exclusao cancelada.\n");
+        return;
+    }
+    for (int i = 0; i < total_doacoes; i++) {
+        if (historico[i].donor_ID == busca_id) {
+            free(historico);
+            printf("Doador vinculado a uma doacao registrada. Exclusao cancelada.\n");
+            return;
+        }
+    }
+    free(historico);
+
     FILE *original = fopen("data/donor_data.txt", "r");
     if (original == NULL) {
         printf("Erro ao abrir o arquivo!\n");
@@ -314,8 +335,27 @@ void add_patient() { //adiciona paciente no arquivo
 }
 void delete_patient() { //deleta o paciente do arquivo
     int busca_id;
-    printf("Digite o ID do paciente que voce excluir.\n");
-    scanf("%d", &busca_id);
+    printf("Digite o ID do paciente que voce quer excluir.\n");
+    if (scanf("%d", &busca_id) != 1) {
+        limpar_buffer_stdin();
+        printf("ID invalido.\n");
+        return;
+    }
+
+    struct donation *historico = NULL;
+    int total_doacoes = load_Donation_history(&historico);
+    if (total_doacoes < 0) {
+        printf("Nao foi possivel verificar o historico de doacoes. Exclusao cancelada.\n");
+        return;
+    }
+    for (int i = 0; i < total_doacoes; i++) {
+        if (historico[i].patient_ID == busca_id) {
+            free(historico);
+            printf("Paciente vinculado a uma doacao registrada. Exclusao cancelada.\n");
+            return;
+        }
+    }
+    free(historico);
     FILE *original = fopen("data/patient_data.txt", "r");
     if (original == NULL) {
         printf("Erro ao abrir o arquivo.\n");

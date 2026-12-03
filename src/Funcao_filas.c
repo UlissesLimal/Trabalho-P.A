@@ -77,7 +77,7 @@ void carregar_filas(struct patient *filas[]) {
         fprintf(stderr, "Registro de paciente invalido: leitura interrompida.\n");
     }
     fclose(arquivo);
-    printf("Total de pacientes carregados: %d\n", total);
+    printf("Total de pacientes nas filas sao: %d\n", total);
 }
 
 void salvar_filas(struct patient *filas[]) {

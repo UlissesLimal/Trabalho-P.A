@@ -23,7 +23,6 @@ void painel_pacientes(){//painel pacientes
 	printf("[1] Minha posicao\n");
 	printf("[2] Meus dados\n");
 	printf("[3] Informacoes na fila\n");
-	printf("[4] \n");
 	printf("[0] Logout\n");
 	printf("\n");
 }
@@ -71,8 +70,10 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 				}
 				break;
 			case 3:
+				struct patient *filas_total_pacientes[TOTAL_ORGAOS] = {NULL};
 				limpar_tela();
 				printf("============ Pacientes ============\n");
+				carregar_filas(filas_total_pacientes);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
