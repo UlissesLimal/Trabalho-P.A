@@ -2,6 +2,7 @@
 // Criado por vini em 14/11/2026.
 //
 #include <locale.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -16,10 +17,11 @@ int validar_tipo_sanguineo(const char *tipo) {
         return 0;
     }
     int pos = 1;
-    if (tipo[0] == 'A' && tipo[1] == 'B') {
+    int grupo = toupper((unsigned char)tipo[0]);
+    if (grupo == 'A' && toupper((unsigned char)tipo[1]) == 'B') {
         pos = 2;
     }
-    else if (tipo[0] != 'A' &&  tipo[0] != 'B' && tipo[0] != 'O') {
+    else if (grupo != 'A' && grupo != 'B' && grupo != 'O') {
         return 0;
     }
     return (tipo[pos] == '+' || tipo[pos] == '-') && tipo[pos + 1] == '\0';
@@ -36,10 +38,12 @@ int verificar_compatibilidade(struct paciente *paciente,struct dados_doador *doa
         return -1;
         }
     // Identifica o grupo AB
-    int doador_AB = sangue_doador[0] == 'A' && sangue_doador[1] == 'B';
-    int paciente_AB = sangue_paciente[0] == 'A' && sangue_paciente[1] == 'B';
+    int grupo_doador = toupper((unsigned char)sangue_doador[0]);
+    int grupo_paciente = toupper((unsigned char)sangue_paciente[0]);
+    int doador_AB = grupo_doador == 'A' && toupper((unsigned char)sangue_doador[1]) == 'B';
+    int paciente_AB = grupo_paciente == 'A' && toupper((unsigned char)sangue_paciente[1]) == 'B';
     // Verifica compatibilidade ABO
-    int abo_compativel = sangue_doador[0] == 'O' || paciente_AB || (!doador_AB && sangue_doador[0] == sangue_paciente[0]);
+    int abo_compativel = grupo_doador == 'O' || paciente_AB || (!doador_AB && grupo_doador == grupo_paciente);
     // Verifica compatibilidade Rh
     int rh_compativel = strchr(sangue_doador, '-') != NULL || strchr(sangue_paciente, '+') != NULL;
     return abo_compativel && rh_compativel;
@@ -57,16 +61,16 @@ int verificar_disponibilidade(struct paciente *paciente, struct dados_doador *do
     if (paciente == NULL || doador == NULL) {
         return -1;
     }
-    if (strcmp(doador -> disponibilidade_doador, "Disponivel") == 0 &&
-        strcmp(paciente -> disponibilidade_paciente, "Disponivel") == 0) {
+    if (comparar_sem_distinguir_maiusculas(doador -> disponibilidade_doador, "Disponivel") == 0 &&
+        comparar_sem_distinguir_maiusculas(paciente -> disponibilidade_paciente, "Disponivel") == 0) {
         return 1;
     }
-    if (strcmp(doador -> disponibilidade_doador, "Indisponivel") != 0 &&
-        strcmp(paciente -> disponibilidade_paciente, "Disponivel") != 0) {
+    if (comparar_sem_distinguir_maiusculas(doador -> disponibilidade_doador, "Indisponivel") != 0 &&
+        comparar_sem_distinguir_maiusculas(paciente -> disponibilidade_paciente, "Disponivel") != 0) {
         return -1;
         }
-    if (strcmp(doador -> disponibilidade_doador, "Disponivel") == 0 &&
-        strcmp(paciente -> disponibilidade_paciente, "Indisponivel") != 0) {
+    if (comparar_sem_distinguir_maiusculas(doador -> disponibilidade_doador, "Disponivel") == 0 &&
+        comparar_sem_distinguir_maiusculas(paciente -> disponibilidade_paciente, "Indisponivel") != 0) {
         return 1;
     }
     return 0;
@@ -91,7 +95,7 @@ int verificar_orgao(struct paciente *paciente, struct dados_doador *doador) { //
         return -1;
     }
 
-    if (strcmp(paciente->orgao_necessario_paciente,
+    if (comparar_sem_distinguir_maiusculas(paciente->orgao_necessario_paciente,
                doador->orgao_necessario) == 0) {
         return 1;
                }
@@ -294,7 +298,7 @@ int carregar_historico_doacoes(struct doacao **historico_doacoes) {
     return i;
 }
 int encontrar_paciente_compativel(struct dados_doador *doador, struct paciente *paciente) {
-    if (doador == NULL || paciente == NULL || strcmp(doador -> disponibilidade_doador, "Disponivel") !=0) {
+    if (doador == NULL || paciente == NULL || comparar_sem_distinguir_maiusculas(doador -> disponibilidade_doador, "Disponivel") !=0) {
         return -1;
     }
     struct paciente *filas[TOTAL_ORGAOS] ={0};
@@ -305,7 +309,7 @@ int encontrar_paciente_compativel(struct dados_doador *doador, struct paciente *
             struct paciente *atual =filas[i];
             filas[i] = atual->prox;
             if (!encontrou &&
-                strcmp(atual->disponibilidade_paciente, "Disponivel") == 0 &&
+                comparar_sem_distinguir_maiusculas(atual->disponibilidade_paciente, "Disponivel") == 0 &&
                 verificar_orgao(atual, doador) == 1 &&
                 verificar_doacao(atual, doador) == 1) {
                 *paciente = *atual;
@@ -333,7 +337,7 @@ int doacao_ja_registrada(struct dados_doador *doador) {
             resultado = -1;
             break;
         }
-        if (id_doador == doador->ID && strcmp(orgao, doador->orgao_necessario) == 0) {
+        if (id_doador == doador->ID && comparar_sem_distinguir_maiusculas(orgao, doador->orgao_necessario) == 0) {
             resultado = 1;
             break;
         }

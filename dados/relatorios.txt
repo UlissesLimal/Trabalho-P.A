@@ -1,0 +1,11 @@
+
+=== NUMERO TOTAL DE DOACOES REALIZADAS ===
+
+Total de doacoes realizadas: 1
+
+=== TOTAL DE DOADORES POR ORGAO ===
+
+coracao: 1
+Coracao: 2
+
+Total de doadores: 3

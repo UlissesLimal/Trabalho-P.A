@@ -2,7 +2,6 @@
 // Criado por Enzo em 01/12/26.
 //
 #include <stdio.h>
-#include <string.h>
 #include "../headers/funcoes_usuarios.h"
 #include "../headers/filtros.h"
 
@@ -15,8 +14,8 @@ void filtrar_por_tipo_sanguineo() {
        printf("Erro ao ler tipo sanguineo!\n");
        return;
    }
-    if (!validar_tipo_sanguineo(sangue_busca) !=1) {
-        printf("Tipo sabguineo nao valido!");
+    if (!validar_tipo_sanguineo(sangue_busca)) {
+        printf("Tipo sanguineo nao valido!\n");
         return;
     }
     //------RECEPTORES------
@@ -29,7 +28,7 @@ void filtrar_por_tipo_sanguineo() {
             &p.id_paciente, p.nome_paciente, &p.idade_paciente, &p.peso_paciente,
             &p.altura_paciente, p.tipo_sanguineo_paciente, &p.prioridade_paciente, p.orgao_necessario_paciente,
             p.disponibilidade_paciente) == 9) {
-            if (strcmp(p.tipo_sanguineo_paciente, sangue_busca) == 0) {
+            if (comparar_sem_distinguir_maiusculas(p.tipo_sanguineo_paciente, sangue_busca) == 0) {
                 printf("ID: %d | Nome: %s | Sangue: %s | Prioridade: %d | Orgao: %s | Situação: %s\n",
                     p.id_paciente, p.nome_paciente, p.tipo_sanguineo_paciente, p.prioridade_paciente, p.orgao_necessario_paciente,
                     p.disponibilidade_paciente);
@@ -50,7 +49,7 @@ void filtrar_por_tipo_sanguineo() {
     if (arq_don != NULL) {
         while (fscanf(arq_don, " ID: %d\n%49[^\n]\n%d\n%d\n%d\n%9s\n%d\n%19s\n%19s", &id_d,
             nome_d, &idade_d, &peso_d, &altura_d, sangue_d, &prioridade_d, orgao_d, situacao_d) == 9) {
-            if (strcmp(sangue_d, sangue_busca) == 0) {
+            if (comparar_sem_distinguir_maiusculas(sangue_d, sangue_busca) == 0) {
                 printf("ID: %d | Nome: %s | Sangue: %s | Orgao: %s | Situação: %s\n", id_d, nome_d, sangue_d, orgao_d, situacao_d);
                 achou_don++;
             }
@@ -68,8 +67,8 @@ void filtrar_por_situacao() {
         printf("Erro ao ler a situação!\n");
         return;
     }
-    if (strcmp(situacao_busca, "Disponivel") != 0 &&
-        strcmp(situacao_busca, "Indisponivel") != 0 ) {
+    if (comparar_sem_distinguir_maiusculas(situacao_busca, "Disponivel") != 0 &&
+        comparar_sem_distinguir_maiusculas(situacao_busca, "Indisponivel") != 0 ) {
         printf("Situação inválida! Digite Disponivel ou Indisponivel\n");
         return;
     }
@@ -83,7 +82,7 @@ void filtrar_por_situacao() {
             &p.id_paciente, p.nome_paciente, &p.idade_paciente, &p.peso_paciente,
             &p.altura_paciente, p.tipo_sanguineo_paciente, &p.prioridade_paciente, p.orgao_necessario_paciente,
             p.disponibilidade_paciente) == 9) {
-            if (strcmp(p.disponibilidade_paciente, situacao_busca) == 0) {
+            if (comparar_sem_distinguir_maiusculas(p.disponibilidade_paciente, situacao_busca) == 0) {
                 printf("ID: %d | Nome: %s | Sangue: %s | Prioridade: %d | Orgao: %s | Situação: %s\n",
                     p.id_paciente, p.nome_paciente, p.tipo_sanguineo_paciente, p.prioridade_paciente, p.orgao_necessario_paciente,
                     p.disponibilidade_paciente);
@@ -103,7 +102,7 @@ void filtrar_por_situacao() {
     if (arq_don != NULL) {
         while (fscanf(arq_don, " ID: %d %49[^\n] %d %d %d %9s %d %19s %19s", &id_d,
             nome_d, &idade_d, &peso_d, &altura_d, sangue_d, &prioridade_d, orgao_d, situacao_d) == 9) {
-            if (strcmp(situacao_d, situacao_busca) == 0) {
+            if (comparar_sem_distinguir_maiusculas(situacao_d, situacao_busca) == 0) {
                 printf("ID: %d | Nome: %s | Sangue: %s | Orgao: %s | Situação: %s\n", id_d, nome_d, sangue_d, orgao_d, situacao_d);
                 achou_don++;
             }
