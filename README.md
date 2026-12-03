@@ -6,7 +6,7 @@ Trabalho prático da disciplina de **Programação e Algoritmos**, do curso de C
 
 **Professora** — Ana Luiza Bessa de P. Barros
 
-O sistema é uma simulação acadêmica em C11, com interface de terminal e persistência em arquivos de texto. Ele gerencia cadastros de doadores e receptores, organiza as filas por órgão e prioridade, registra doações e gera relatórios a partir dos dados armazenados. As regras de compatibilidade pertencem à simulação do trabalho.
+O sistema é uma simulação acadêmica em C, com interface de terminal e persistência em arquivos de texto. Ele gerencia cadastros de doadores e receptores, organiza as filas por órgão e prioridade, registra doações e gera relatórios a partir dos dados armazenados. As regras de compatibilidade pertencem à simulação do trabalho.
 
 [Enunciado do trabalho em PDF](SistemaDeDoacaoDeOrgaos_UlissesAlves_MateusSabino_ViniciusNepomuceno_EnzoGabriel.pdf)
 
