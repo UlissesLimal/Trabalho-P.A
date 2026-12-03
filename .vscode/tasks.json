@@ -1,18 +1,20 @@
 {
     "tasks": [
         {
-            "type": "cppbuild",
-            "label": "C/C++: gcc compilar arquivo ativo",
+            "type": "shell",
+            "label": "C/C++: gcc compilar Trabalho_PA",
             "command": "/usr/bin/gcc",
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
-                "${file}",
+                "-std=c11",
+                "-Iheaders",
+                "fontes/*.c",
                 "-o",
-                "${fileDirname}/${fileBasenameNoExtension}"
+                "Trabalho_PA"
             ],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": [
                 "$gcc"
@@ -20,8 +22,7 @@
             "group": {
                 "kind": "build",
                 "isDefault": true
-            },
-            "detail": "Tarefa gerada pelo depurador."
+            }
         }
     ],
     "version": "2.0.0"

@@ -8,43 +8,46 @@
 #include <ctype.h>
 #include "../headers/funcoes_usuarios.h"
 #include "../headers/doacoes.h"
+static void copiar_em_minusculas(const char *original, char *copia) {
+    size_t i;
+    for (i = 0; original[i] != '\0'; i++) {
+        unsigned char letra = (unsigned char)original[i];
 
-static int ler_letra_minuscula(const unsigned char **texto) {
-    int letra = *(*texto)++;
-    // As letras portuguesas com acento ficam neste bloco de dois bytes do UTF-8.
-    if (letra == 0xC3 && **texto >= 0x80 && **texto <= 0xBF) {
-        letra = 0x40 + *(*texto)++;
-        if (letra <= 0xDE && letra != 0xD7) {
-            letra += 0x20;
-        }
-        return letra;
-    }
-    return tolower(letra);
-}
-
-static int comparar_texto(const char *primeiro, const char *segundo, bool apenas_prefixo) {
-    const unsigned char *a = (const unsigned char *)primeiro;
-    const unsigned char *b = (const unsigned char *)segundo;
-    while (*a != '\0' && *b != '\0') {
-        int diferenca = ler_letra_minuscula(&a) - ler_letra_minuscula(&b);
-        if (diferenca != 0) {
-            return diferenca;
+        // Para as letras sem acento, a conversão é feita com tolower().
+        if (letra < 0x80) {
+            copia[i] = (char)tolower(letra);
+        } else if (i > 0 && (unsigned char)original[i - 1] == 0xC3 &&
+                   letra >= 0x80 && letra <= 0x9E && letra != 0x97) {
+            // No bloco latino do UTF-8, só o segundo byte das maiúsculas muda.
+            // O valor 0x97 faz parte do sinal de multiplicação.
+            copia[i] = (char)(letra + 0x20);
+        } else {
+            copia[i] = original[i];
         }
     }
-    return (!apenas_prefixo && *a != '\0') - (*b != '\0');
+    copia[i] = '\0';
 }
-
 int comparar_sem_distinguir_maiusculas(const char *primeiro, const char *segundo) {
-    return comparar_texto(primeiro, segundo, false);
+    // Reserva espaço para as duas cópias, incluindo o terminador '\0'.
+    char primeiro_minusculo[strlen(primeiro) + 1];
+    char segundo_minusculo[strlen(segundo) + 1];
+
+    // Converte as cópias para manter a escrita original dos cadastros.
+    copiar_em_minusculas(primeiro, primeiro_minusculo);
+    copiar_em_minusculas(segundo, segundo_minusculo);
+
+    // Com os dois textos em minúsculas, strcmp() compara as palavras completas.
+    return strcmp(primeiro_minusculo, segundo_minusculo);
 }
 
-static bool contem_nome(const char *nome, const char *trecho) {
-    do {
-        if (comparar_texto(nome, trecho, true) == 0) {
-            return true;
-        }
-    } while (*nome++ != '\0');
-    return false;
+bool contem_nome(const char *nome, const char *trecho) {
+    char nome_minusculo[strlen(nome) + 1];
+    char trecho_minusculo[strlen(trecho) + 1];
+
+    // Na busca por nome, converte as cópias e usa strstr() para encontrar trechos.
+    copiar_em_minusculas(nome, nome_minusculo);
+    copiar_em_minusculas(trecho, trecho_minusculo);
+    return strstr(nome_minusculo, trecho_minusculo) != NULL;
 }
 
 void limpar_entrada_padrao() {
