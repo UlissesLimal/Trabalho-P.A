@@ -51,8 +51,6 @@ O sistema é uma simulação acadêmica em C11, com interface de terminal e pers
 
 ## Contribuições da equipe
 
-A divisão de tarefas consta na seção 6 do [relatório do trabalho](Relatorio).
-
 | Integrante | Contribuições |
 | --- | --- |
 | **Ulisses Alves** | Desenvolveu as funções de login e autenticação, o painel de acesso, os menus do sistema e funções de gerenciamento de doadores. |
