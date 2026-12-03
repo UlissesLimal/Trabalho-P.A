@@ -10,6 +10,7 @@
 int main(){
     struct paciente *filas_total[TOTAL_ORGAOS] = {NULL};
     carregar_filas(filas_total);
+    liberar_filas(filas_total);
     painel_de_acesso();
     return 0;
 }
