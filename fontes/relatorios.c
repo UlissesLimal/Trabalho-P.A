@@ -128,7 +128,7 @@ void doadores_por_orgao() {
         fscanf(arq_doadores, "%19s", d.disponibilidade_doador);
         int indice = -1;
         for (int i = 0; i<qtd_orgaos; i++) {
-            if (strcmp(orgaos[i], d.orgao_necessario) == 0) {
+            if (comparar_sem_distinguir_maiusculas(orgaos[i], d.orgao_necessario) == 0) {
                 indice = i;
                 break;
             }
@@ -191,8 +191,8 @@ void tabela_receptores() {
         fscanf(arq_pacientes, "%19s", p.disponibilidade_paciente);
         int indice = -1;
         for (int i = 0; i<qtd_combinacoes; i++) {
-            if (strcmp(orgaos[i], p.orgao_necessario_paciente) == 0 &&
-                strcmp(tipos[i], p.tipo_sanguineo_paciente) == 0) {
+            if (comparar_sem_distinguir_maiusculas(orgaos[i], p.orgao_necessario_paciente) == 0 &&
+                comparar_sem_distinguir_maiusculas(tipos[i], p.tipo_sanguineo_paciente) == 0) {
                 indice = i;
                 break;
             }
@@ -257,7 +257,7 @@ void orgao_mais_aguardado() {
         fscanf(arq_pacientes, "%19s", p.disponibilidade_paciente);
         int indice = -1;
         for (int i = 0; i<qtd_orgaos; i++) {
-            if (strcmp(orgaos[i], p.orgao_necessario_paciente) == 0) {
+            if (comparar_sem_distinguir_maiusculas(orgaos[i], p.orgao_necessario_paciente) == 0) {
                 indice = i;
                 break;
             }
@@ -336,32 +336,21 @@ void total_receptores_aguardando() {
     }
     printf("\n=== NUMERO DE RECEPTORES AGUARDANDO ===\n\n");
     fprintf(relatorio, "\n=== NUMERO DE RECEPTORES AGUARDANDO ===\n\n");
-    FILE *arq_fila = fopen("dados/salvar_filas.txt", "r");
-    if (arq_fila == NULL) {
-        printf("Receptores aguardando: 0\n");
-        fclose(relatorio);
-        return;
-    }
-     int aguardando = 0;
-    char linha[256];
-
-    while (fgets(linha, sizeof(linha), arq_fila) != NULL) {
-        linha[strcspn(linha, "\r\n")] = '\0';
-        int tem_conteudo = 0;
-
-        for (int i = 0; linha[i] != '\0'; i++) {
-            if (linha[i] != ' ' && linha[i] != '\t') {
-                tem_conteudo = 1;
-                break;
+    FILE *arq_pacientes = fopen("dados/dados_pacientes.txt", "r");
+    int aguardando = 0;
+    if (arq_pacientes != NULL) {
+        struct paciente p;
+        while (fscanf(arq_pacientes, " ID: %d %49[^\n] %d %d %d %9s %d %19s %19s",
+                      &p.id_paciente, p.nome_paciente, &p.idade_paciente, &p.peso_paciente,
+                      &p.altura_paciente, p.tipo_sanguineo_paciente, &p.prioridade_paciente,
+                      p.orgao_necessario_paciente, p.disponibilidade_paciente) == 9) {
+            if (comparar_sem_distinguir_maiusculas(p.disponibilidade_paciente, "Disponivel") == 0) {
+                aguardando++;
             }
         }
-
-        if (tem_conteudo) {
-            aguardando++;
-        }
+        fclose(arq_pacientes);
     }
 
-    fclose(arq_fila);
     printf("Receptores aguardando: %d\n", aguardando);
     fprintf(relatorio, "Receptores aguardando: %d\n", aguardando);
     fclose(relatorio);

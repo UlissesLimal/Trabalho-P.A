@@ -5,8 +5,48 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
+#include <ctype.h>
 #include "../headers/funcoes_usuarios.h"
 #include "../headers/doacoes.h"
+
+static int ler_letra_minuscula(const unsigned char **texto) {
+    int letra = *(*texto)++;
+    // As letras portuguesas com acento ficam neste bloco de dois bytes do UTF-8.
+    if (letra == 0xC3 && **texto >= 0x80 && **texto <= 0xBF) {
+        letra = 0x40 + *(*texto)++;
+        if (letra <= 0xDE && letra != 0xD7) {
+            letra += 0x20;
+        }
+        return letra;
+    }
+    return tolower(letra);
+}
+
+static int comparar_texto(const char *primeiro, const char *segundo, bool apenas_prefixo) {
+    const unsigned char *a = (const unsigned char *)primeiro;
+    const unsigned char *b = (const unsigned char *)segundo;
+    while (*a != '\0' && *b != '\0') {
+        int diferenca = ler_letra_minuscula(&a) - ler_letra_minuscula(&b);
+        if (diferenca != 0) {
+            return diferenca;
+        }
+    }
+    return (!apenas_prefixo && *a != '\0') - (*b != '\0');
+}
+
+int comparar_sem_distinguir_maiusculas(const char *primeiro, const char *segundo) {
+    return comparar_texto(primeiro, segundo, false);
+}
+
+static bool contem_nome(const char *nome, const char *trecho) {
+    do {
+        if (comparar_texto(nome, trecho, true) == 0) {
+            return true;
+        }
+    } while (*nome++ != '\0');
+    return false;
+}
+
 void limpar_entrada_padrao() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF){}
@@ -586,7 +626,10 @@ void buscar_paciente_por_nome() {
     }
     char nome_busca[50];
     printf("Digite o nome do paciente: ");
-    scanf(" %49[^\n]", nome_busca);
+    if (scanf(" %49[^\n]", nome_busca) != 1) {
+        fclose(arquivo);
+        return;
+    }
     struct paciente p;
     int encontrou = 0;
     printf("\n=== BUSCA POR NOME ===\n");
@@ -594,7 +637,7 @@ void buscar_paciente_por_nome() {
         &p.id_paciente, p.nome_paciente, &p.idade_paciente, &p.peso_paciente,
         &p.altura_paciente, p.tipo_sanguineo_paciente, &p.prioridade_paciente, p.orgao_necessario_paciente,
         p.disponibilidade_paciente) == 9) {
-        if (strstr(p.nome_paciente, nome_busca) != NULL) {
+        if (contem_nome(p.nome_paciente, nome_busca)) {
             printf("ID: %d | Nome: %s | Idade: %d |  Sangue: %s | Prioridade: %d | Orgao: %s | Situação: %s\n",
             p.id_paciente, p.nome_paciente, p.idade_paciente, p.tipo_sanguineo_paciente, p.prioridade_paciente, p.orgao_necessario_paciente,
             p.disponibilidade_paciente);

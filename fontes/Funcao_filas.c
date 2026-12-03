@@ -5,8 +5,6 @@
 #include <stdlib.h>
 #include "../headers/Funcao_filas.h"
 #include "../headers/funcoes_usuarios.h"
-#include <string.h>
-#include <ctype.h>
 // DECLARAÇÃO DAS FILAS DE TRANSPLANTE DE CADA ORGÃO
 // //Função para inicializar todas as filas do vetor como vazias (NULL)
 void inicializar_filas(struct paciente *filas[]) {
@@ -45,13 +43,8 @@ void carregar_filas(struct paciente *filas[]) {
     dados.orgao_necessario_paciente,
     dados.disponibilidade_paciente)) == 9){
         int tipo_orgao = -1;
-        char orgao_normalizado[20];
-        strcpy(orgao_normalizado, dados.orgao_necessario_paciente);
-        for (int i = 0; orgao_normalizado[i] != '\0'; i++) {
-            orgao_normalizado[i] = (char)toupper((unsigned char)orgao_normalizado[i]);
-        }
         for (int i = 0; i < TOTAL_ORGAOS; i++) {
-            if (strcmp(orgao_normalizado, NOMES_ORGAOS[i]) == 0) {
+            if (comparar_sem_distinguir_maiusculas(dados.orgao_necessario_paciente, NOMES_ORGAOS[i]) == 0) {
                 tipo_orgao = i;
                 break;
             }
@@ -309,7 +302,7 @@ void listar_usuarios_ordem_alfabetica() {
     }
     for (int i = 0; i < total - 1; i++) {
         for (int j = 0; j < total - 1 - i; j++) {
-            if (strcmp(lista[j].nome_paciente, lista[j + 1].nome_paciente) > 0) {
+            if (comparar_sem_distinguir_maiusculas(lista[j].nome_paciente, lista[j + 1].nome_paciente) > 0) {
                 struct paciente aux = lista[j];
                 lista[j] = lista[j + 1];
                 lista[j + 1] = aux;

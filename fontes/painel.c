@@ -519,42 +519,32 @@ void op_administradores(int *novo_acesso) {
 	}
 }
 void painel_de_acesso(){
-	int id_paciente;
-	int novo_acesso = 0;
-	int opcao;
-	printf("============ Acesso ============\n");
-	printf("[1] Administrador\n");
-	printf("[2] Paciente\n");
-	printf("[3] sair\n");
-	opcao = ler_inteiro("Opcao: ");
-	while (opcao != 1 && opcao != 2 && opcao != 3) {
-		opcao = ler_inteiro("Escolha uma opcao valida: ");
-	}
-	switch (opcao) {
-		case 1:
-			limpar_tela();
-			entrar_como_administrador();
-			op_administradores(&novo_acesso);
-			while (novo_acesso == 1) {
+	int novo_acesso;
+	do {
+		novo_acesso = 0;
+		limpar_tela();
+		printf("============ Acesso ============\n");
+		printf("[1] Administrador\n");
+		printf("[2] Paciente\n");
+		printf("[3] sair\n");
+		int opcao = ler_inteiro("Opcao: ");
+		while (opcao != 1 && opcao != 2 && opcao != 3) {
+			opcao = ler_inteiro("Escolha uma opcao valida: ");
+		}
+		switch (opcao) {
+			case 1:
 				limpar_tela();
 				entrar_como_administrador();
-				limpar_tela();
 				op_administradores(&novo_acesso);
-			}
-			break;
-		case 2:
-			limpar_tela();
-			id_paciente = entrar_como_paciente();
-			limpar_tela();
-			op_pacientes(&novo_acesso, id_paciente);
-			while (novo_acesso == 1) {
+				break;
+			case 2: {
 				limpar_tela();
-				id_paciente = entrar_como_paciente();
-				limpar_tela();
+				int id_paciente = entrar_como_paciente();
 				op_pacientes(&novo_acesso, id_paciente);
+				break;
 			}
-			break;
-		case 3:
-			break;
+			case 3:
+				break;
 		}
+	} while (novo_acesso == 1);
 }
