@@ -6,7 +6,7 @@
 #define TRABALHO_PA_RELATORIOS_H
 void calcular_media();
 void doadores_por_orgao();
-void orgao_mais_aguardado();// ele faz o seguinte
+void orgao_mais_aguardado();
 void total_doacoes_realizadas();
 void total_receptores_aguardando();
 void gerar_relatorios();

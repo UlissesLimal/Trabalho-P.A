@@ -32,18 +32,18 @@ typedef enum {
     DOACAO_ORGAO_INCOMPATIVEL = -7,
     DOACAO_ERRO_REGISTRO = -8,
     DOACAO_JA_REGISTRADA = -9
-} ResultadoDoacao;
-int verificar_orgao(struct paciente *paciente, struct dados_doador *doador);
-int registrar_doacao(struct paciente *paciente, struct dados_doador *doador);
-int verificar_compatibilidade(struct paciente *paciente, struct dados_doador *doador);
+} ResultadoDoacao;//retornar diferentes casos para a verificação da doação
+int verificar_orgao(struct paciente *paciente, struct dados_doador *doador);//verificar se o órgão é o mesmo
+int registrar_doacao(struct paciente *paciente, struct dados_doador *doador);//registrar doação
+int verificar_compatibilidade(struct paciente *paciente, struct dados_doador *doador);//verificar comapatibilidade sanguínea
 int consultar_compatibilidade(struct paciente *paciente, struct dados_doador *doador);//consultar compatibilidade no painel
-int validar_tipo_sanguineo(const char *tipo);
-int verificar_disponibilidade(struct paciente *paciente, struct dados_doador *doador);
+int validar_tipo_sanguineo(const char *tipo);//verificar se o tipo sanguíneo existe e respeita o sistema ABO e Rh
+int verificar_disponibilidade(struct paciente *paciente, struct dados_doador *doador);//verifica a disponibilidade
 int verificar_doacao(struct paciente *paciente, struct dados_doador *doador);//retornar a verificação de compatibilidade
-void consultar_disponibilidade(struct paciente *paciente, struct dados_doador *doador);
-int encontrar_paciente_compativel(struct dados_doador *doador, struct paciente *paciente );
-ResultadoDoacao realizar_doacao(struct paciente *paciente, struct dados_doador *doador);
-void exibir_resultado_doacao(ResultadoDoacao resultado);
-int carregar_historico_doacoes(struct doacao **historico);
-int doacao_ja_registrada(struct dados_doador *doador);
+void consultar_disponibilidade(struct paciente *paciente, struct dados_doador *doador);//possibilita a consulta da disponibilidade no painel
+int encontrar_paciente_compativel(struct dados_doador *doador, struct paciente *paciente );//encontrar paciente compativel com doador sem precisar da digitação manual do ID do paciente
+ResultadoDoacao realizar_doacao(struct paciente *paciente, struct dados_doador *doador);//definir cada retorno para cada erro na doação ou retornar sucesso e atualizar o status do paciente e usuario após a doação
+void exibir_resultado_doacao(ResultadoDoacao resultado);//imprimir o motivo do erro de cada caso ou o sucesso para a doação
+int carregar_historico_doacoes(struct doacao **historico);//armazenar os dados da doação e ser chamada no painel para poder imprimir
+int doacao_ja_registrada(struct dados_doador *doador);//verifica se a doação ja aconteceu e barra futuras doações com as mesmas pessoas envolvidas
 #endif //TRABALHO_PA_DOACOES_H
