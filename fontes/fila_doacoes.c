@@ -5,26 +5,26 @@
 // contador_chegada: ponteiro para o contador geral que define a ordem de chegada (1, 2, 3...)
 #include <stdio.h>
 #include <stdlib.h>
-#include "fila_donations.h"
+#include "fila_doacoes.h"
 
 
-void inserir_doacao_chegada(struct donation *filas_doacoes[], TipoOrgao orgao, struct donation *nova_doacao, int *contador_chegada) {
+void inserir_doacao_chegada(struct doacao *filas_doacoes[], TipoOrgao orgao, struct doacao *nova_doacao, int *contador_chegada) {
        // Garante que o no existe e que 'orgao' esta dentro dos limites validos do vetor de filas
        if (nova_doacao == NULL || orgao < 0 || orgao >= TOTAL_ORGAOS) {
            return;
        }
 
        // Registra o orgao tipado dentro do proprio no da doacao
-       nova_doacao->orgao_enum = orgao;
+       nova_doacao->tipo_orgao = orgao;
 
        // Incrementa o contador geral e grava o numero de chegada nessa doacao
-       nova_doacao->arrival_order = ++(*contador_chegada);
+       nova_doacao->ordem_chegada = ++(*contador_chegada);
 
        // Como o no entrara no fim da fila, ele ainda nao aponta para nenhum proximo elemento
       nova_doacao->prox = NULL;
 
        // Ponteiro duplo para a cabeca da fila do orgao escolhido (permite alterar o primeiro no se estiver vazia)
-       struct donation **inicio_fila = &filas_doacoes[orgao];
+       struct doacao **inicio_fila = &filas_doacoes[orgao];
 
        // Se a fila desse orgao estiver vazia, a nova doacao vira a primeira da fila
        if (*inicio_fila == NULL) {
@@ -33,7 +33,7 @@ void inserir_doacao_chegada(struct donation *filas_doacoes[], TipoOrgao orgao, s
         }
 
        // Ponteiro auxiliar para percorrer a fila do orgao a partir do inicio
-       struct donation *atual = *inicio_fila;
+       struct doacao *atual = *inicio_fila;
 
        // Avanca ate encontrar o ultimo no da fila (aquele cujo 'prox' e NULL)
        while (atual->prox != NULL) {

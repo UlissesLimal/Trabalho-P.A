@@ -1,58 +1,58 @@
 //
-// Created by uliss on 11/30/26.
+// Criado por uliss em 30/11/26.
 //
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
 #include <string.h>
-#include "../headers/users_functions.h"
+#include "../headers/funcoes_usuarios.h"
 #include "../headers/relatorios.h"
-#include "../headers/donations.h"
+#include "../headers/doacoes.h"
 #include "../headers/Funcao_filas.h"
 void calcular_media(void) {
-    FILE *arq_doadores = fopen("data/donor_data.txt", "r");
+    FILE *arq_doadores = fopen("dados/dados_doadores.txt", "r");
     int total_doadores = 0;
     int soma_idade_d = 0, soma_peso_d = 0, soma_altura_d = 0;
     if (arq_doadores != NULL) {
-        struct user_data_donor d;
+        struct dados_doador d;
         while (fscanf(arq_doadores, " ID: %d", &d.ID) == 1) {
-            fscanf(arq_doadores, " %49[^\n]", d.name);
-            fscanf(arq_doadores, "%d", &d.age);
-            fscanf(arq_doadores, "%d", &d.weight);
-            fscanf(arq_doadores, "%d", &d.height);
-            fscanf(arq_doadores, "%9s", d.blood_type);
-            fscanf(arq_doadores, "%d", &d.priority);
-            fscanf(arq_doadores, "%19s", d.necessary_organ);
-            fscanf(arq_doadores, "%19s", d.donor_availability);
-            soma_idade_d = soma_idade_d + d.age;
-            soma_peso_d = soma_peso_d + d.weight;
-            soma_altura_d = soma_altura_d + d.height;
+            fscanf(arq_doadores, " %49[^\n]", d.nome);
+            fscanf(arq_doadores, "%d", &d.idade);
+            fscanf(arq_doadores, "%d", &d.peso);
+            fscanf(arq_doadores, "%d", &d.altura);
+            fscanf(arq_doadores, "%9s", d.tipo_sanguineo);
+            fscanf(arq_doadores, "%d", &d.prioridade);
+            fscanf(arq_doadores, "%19s", d.orgao_necessario);
+            fscanf(arq_doadores, "%19s", d.disponibilidade_doador);
+            soma_idade_d = soma_idade_d + d.idade;
+            soma_peso_d = soma_peso_d + d.peso;
+            soma_altura_d = soma_altura_d + d.altura;
             total_doadores++;
         }
         fclose(arq_doadores);
     }
-   FILE *arq_pacientes = fopen("data/patient_data.txt", "r");
+   FILE *arq_pacientes = fopen("dados/dados_pacientes.txt", "r");
    int total_pacientes = 0;
    int soma_idade_p = 0, soma_peso_p = 0, soma_altura_p = 0;
    if (arq_pacientes != NULL) {
-       struct patient p;
-       while (fscanf(arq_pacientes, " ID: %d", &p.ID_patient_search) == 1) {
-           fscanf(arq_pacientes, " %49[^\n]", p.name_patient);
-           fscanf(arq_pacientes, "%d", &p.age_patient);
-           fscanf(arq_pacientes, "%d", &p.weight_patient);
-           fscanf(arq_pacientes, "%d", &p.height_patient);
-           fscanf(arq_pacientes, "%9s", p.blood_type_patient);
-           fscanf(arq_pacientes, "%d", &p.priority_patient);
-           fscanf(arq_pacientes, "%19s", p.necessary_organ_patient);
-           fscanf(arq_pacientes, "%19s", p.patient_availability);
-           soma_idade_p = soma_idade_p + p.age_patient;
-           soma_peso_p = soma_peso_p + p.weight_patient;
-           soma_altura_p = soma_altura_p + p.height_patient;
+       struct paciente p;
+       while (fscanf(arq_pacientes, " ID: %d", &p.id_paciente) == 1) {
+           fscanf(arq_pacientes, " %49[^\n]", p.nome_paciente);
+           fscanf(arq_pacientes, "%d", &p.idade_paciente);
+           fscanf(arq_pacientes, "%d", &p.peso_paciente);
+           fscanf(arq_pacientes, "%d", &p.altura_paciente);
+           fscanf(arq_pacientes, "%9s", p.tipo_sanguineo_paciente);
+           fscanf(arq_pacientes, "%d", &p.prioridade_paciente);
+           fscanf(arq_pacientes, "%19s", p.orgao_necessario_paciente);
+           fscanf(arq_pacientes, "%19s", p.disponibilidade_paciente);
+           soma_idade_p = soma_idade_p + p.idade_paciente;
+           soma_peso_p = soma_peso_p + p.peso_paciente;
+           soma_altura_p = soma_altura_p + p.altura_paciente;
            total_pacientes++;
        }
        fclose(arq_pacientes);
    }
-   FILE *relatorio = fopen("data/relatorios.txt", "a");
+   FILE *relatorio = fopen("dados/relatorios.txt", "a");
     if (relatorio == NULL) {
         printf("Erro ao abrir o arquivo.\n");
         return;
@@ -97,8 +97,8 @@ void calcular_media(void) {
     //printf("Medias adicionadas com sucesso!\n");
 }
 void doadores_por_orgao() {
-    FILE *arq_doadores = fopen("data/donor_data.txt", "r");
-    FILE *relatorio = fopen("data/relatorios.txt", "a");
+    FILE *arq_doadores = fopen("dados/dados_doadores.txt", "r");
+    FILE *relatorio = fopen("dados/relatorios.txt", "a");
     if (relatorio == NULL) {
         printf("Erro ao abrir o arquivo.\n");
         if (arq_doadores != NULL) {
@@ -116,19 +116,19 @@ void doadores_por_orgao() {
     int contagens[100] = {0};
     int qtd_orgaos = 0;
     int total_doadores = 0;
-    struct user_data_donor d;
+    struct dados_doador d;
     while (fscanf(arq_doadores, " ID: %d", &d.ID) == 1) {
-        fscanf(arq_doadores, " %49[^\n]", d.name);
-        fscanf(arq_doadores, "%d", &d.age);
-        fscanf(arq_doadores, "%d", &d.weight);
-        fscanf(arq_doadores, "%d", &d.height);
-        fscanf(arq_doadores, "%9s", d.blood_type);
-        fscanf(arq_doadores, "%d", &d.priority);
-        fscanf(arq_doadores, "%19s", d.necessary_organ);
-        fscanf(arq_doadores, "%19s", d.donor_availability);
+        fscanf(arq_doadores, " %49[^\n]", d.nome);
+        fscanf(arq_doadores, "%d", &d.idade);
+        fscanf(arq_doadores, "%d", &d.peso);
+        fscanf(arq_doadores, "%d", &d.altura);
+        fscanf(arq_doadores, "%9s", d.tipo_sanguineo);
+        fscanf(arq_doadores, "%d", &d.prioridade);
+        fscanf(arq_doadores, "%19s", d.orgao_necessario);
+        fscanf(arq_doadores, "%19s", d.disponibilidade_doador);
         int indice = -1;
         for (int i = 0; i<qtd_orgaos; i++) {
-            if (strcmp(orgaos[i], d.necessary_organ) == 0) {
+            if (strcmp(orgaos[i], d.orgao_necessario) == 0) {
                 indice = i;
                 break;
             }
@@ -136,7 +136,7 @@ void doadores_por_orgao() {
         if (indice != -1) {
             contagens[indice]++;
         }else if (qtd_orgaos < 100) {
-            strcpy(orgaos[qtd_orgaos], d.necessary_organ);
+            strcpy(orgaos[qtd_orgaos], d.orgao_necessario);
             contagens[qtd_orgaos] = 1;
             qtd_orgaos++;
         }
@@ -158,8 +158,8 @@ void doadores_por_orgao() {
     //printf("Relatorio por orgao gerado.\n");
 }
 void tabela_receptores() {
-    FILE *arq_pacientes = fopen("data/patient_data.txt", "r");
-    FILE *relatorio = fopen("data/relatorios.txt", "a");
+    FILE *arq_pacientes = fopen("dados/dados_pacientes.txt", "r");
+    FILE *relatorio = fopen("dados/relatorios.txt", "a");
     if (relatorio == NULL) {
         printf("Erro ao abrir o arquivo.\n");
         if (arq_pacientes != NULL) {
@@ -179,29 +179,29 @@ void tabela_receptores() {
     int contagens[100] = {0};
     int qtd_combinacoes = 0;
     int total_receptores = 0;
-    struct patient p;
-    while (fscanf(arq_pacientes, " ID: %d", &p.ID_patient_search) == 1) {
-        fscanf(arq_pacientes, " %49[^\n]", p.name_patient);
-        fscanf(arq_pacientes, "%d", &p.age_patient);
-        fscanf(arq_pacientes, "%d", &p.weight_patient);
-        fscanf(arq_pacientes, "%d", &p.height_patient);
-        fscanf(arq_pacientes, "%9s", p.blood_type_patient);
-        fscanf(arq_pacientes, "%d", &p.priority_patient);
-        fscanf(arq_pacientes, "%19s", p.necessary_organ_patient);
-        fscanf(arq_pacientes, "%19s", p.patient_availability);
-        int idx = -1;
+    struct paciente p;
+    while (fscanf(arq_pacientes, " ID: %d", &p.id_paciente) == 1) {
+        fscanf(arq_pacientes, " %49[^\n]", p.nome_paciente);
+        fscanf(arq_pacientes, "%d", &p.idade_paciente);
+        fscanf(arq_pacientes, "%d", &p.peso_paciente);
+        fscanf(arq_pacientes, "%d", &p.altura_paciente);
+        fscanf(arq_pacientes, "%9s", p.tipo_sanguineo_paciente);
+        fscanf(arq_pacientes, "%d", &p.prioridade_paciente);
+        fscanf(arq_pacientes, "%19s", p.orgao_necessario_paciente);
+        fscanf(arq_pacientes, "%19s", p.disponibilidade_paciente);
+        int indice = -1;
         for (int i = 0; i<qtd_combinacoes; i++) {
-            if (strcmp(orgaos[i], p.necessary_organ_patient) == 0 &&
-                strcmp(tipos[i], p.blood_type_patient) == 0) {
-                idx = i;
+            if (strcmp(orgaos[i], p.orgao_necessario_paciente) == 0 &&
+                strcmp(tipos[i], p.tipo_sanguineo_paciente) == 0) {
+                indice = i;
                 break;
             }
         }
-        if (idx != -1) {
-            contagens[idx]++;
+        if (indice != -1) {
+            contagens[indice]++;
         }else if (qtd_combinacoes < 100) {
-            strcpy(orgaos[qtd_combinacoes], p.necessary_organ_patient);
-            strcpy(tipos[qtd_combinacoes], p.blood_type_patient);
+            strcpy(orgaos[qtd_combinacoes], p.orgao_necessario_paciente);
+            strcpy(tipos[qtd_combinacoes], p.tipo_sanguineo_paciente);
             contagens[qtd_combinacoes] = 1;
             qtd_combinacoes++;
         }
@@ -225,8 +225,8 @@ void tabela_receptores() {
        // printf("\nTabela de receptores salva com sucesso!\n");
     }
 void orgao_mais_aguardado() {
-    FILE *arq_pacientes = fopen("data/patient_data.txt", "r");
-    FILE *relatorio = fopen("data/relatorios.txt", "a");
+    FILE *arq_pacientes = fopen("dados/dados_pacientes.txt", "r");
+    FILE *relatorio = fopen("dados/relatorios.txt", "a");
     if (relatorio == NULL) {
         printf("Erro ao abrir o arquivo.\n");
         if (arq_pacientes != NULL) {
@@ -245,43 +245,43 @@ void orgao_mais_aguardado() {
     char orgaos[100][20];
     int contagens[100] = {0};
     int qtd_orgaos = 0;
-    struct patient p;
-    while (fscanf(arq_pacientes, " ID: %d", &p.ID_patient_search) == 1) {
-        fscanf(arq_pacientes, " %49[^\n]", p.name_patient);
-        fscanf(arq_pacientes, "%d", &p.age_patient);
-        fscanf(arq_pacientes, "%d", &p.weight_patient);
-        fscanf(arq_pacientes, "%d", &p.height_patient);
-        fscanf(arq_pacientes, "%9s", p.blood_type_patient);
-        fscanf(arq_pacientes, "%d", &p.priority_patient);
-        fscanf(arq_pacientes, "%19s", p.necessary_organ_patient);
-        fscanf(arq_pacientes, "%19s", p.patient_availability);
-        int idx = -1;
+    struct paciente p;
+    while (fscanf(arq_pacientes, " ID: %d", &p.id_paciente) == 1) {
+        fscanf(arq_pacientes, " %49[^\n]", p.nome_paciente);
+        fscanf(arq_pacientes, "%d", &p.idade_paciente);
+        fscanf(arq_pacientes, "%d", &p.peso_paciente);
+        fscanf(arq_pacientes, "%d", &p.altura_paciente);
+        fscanf(arq_pacientes, "%9s", p.tipo_sanguineo_paciente);
+        fscanf(arq_pacientes, "%d", &p.prioridade_paciente);
+        fscanf(arq_pacientes, "%19s", p.orgao_necessario_paciente);
+        fscanf(arq_pacientes, "%19s", p.disponibilidade_paciente);
+        int indice = -1;
         for (int i = 0; i<qtd_orgaos; i++) {
-            if (strcmp(orgaos[i], p.necessary_organ_patient) == 0) {
-                idx = i;
+            if (strcmp(orgaos[i], p.orgao_necessario_paciente) == 0) {
+                indice = i;
                 break;
             }
         }
-        if (idx != -1) {
-            contagens[idx]++;
+        if (indice != -1) {
+            contagens[indice]++;
         }else if (qtd_orgaos < 100) {
-            strcpy(orgaos[qtd_orgaos], p.necessary_organ_patient);
+            strcpy(orgaos[qtd_orgaos], p.orgao_necessario_paciente);
             contagens[qtd_orgaos] = 1;
             qtd_orgaos++;
         }
     }
     fclose(arq_pacientes);
     if (qtd_orgaos > 0) {
-        int maior_idx = 0;
+        int maior_indice = 0;
         for (int i = 1; i<qtd_orgaos; i++) {
-            if (contagens[i] > contagens[maior_idx]){
-                maior_idx = i;
+            if (contagens[i] > contagens[maior_indice]){
+                maior_indice = i;
             }
         }
-        printf("Orgao mais aguardado: %s (%d receptores)\n", orgaos[maior_idx],
-            contagens[maior_idx]);
-        fprintf(relatorio, "Orgao mais aguardado: %s (%d receptores)\n", orgaos[maior_idx],
-            contagens[maior_idx]);
+        printf("Orgao mais aguardado: %s (%d receptores)\n", orgaos[maior_indice],
+            contagens[maior_indice]);
+        fprintf(relatorio, "Orgao mais aguardado: %s (%d receptores)\n", orgaos[maior_indice],
+            contagens[maior_indice]);
     }else {
         printf("Nenhum receptor cadastrado.\n");
         fprintf(relatorio, "Nenhum receptor cadastrado.\n");
@@ -290,8 +290,8 @@ void orgao_mais_aguardado() {
     //printf("Relatorio de orgao mais aguardado salvo.\n");
 }
 void total_doacoes_realizadas() {
-    FILE *arq_doacoes = fopen("data/donations.txt", "r");
-    FILE *relatorio = fopen("data/relatorios.txt", "a");
+    FILE *arq_doacoes = fopen("dados/doacoes.txt", "r");
+    FILE *relatorio = fopen("dados/relatorios.txt", "a");
     if (relatorio == NULL) {
         printf("Erro ao abrir o arquivo.\n");
         if (arq_doacoes != NULL) {
@@ -329,14 +329,14 @@ void total_doacoes_realizadas() {
     //printf("Total de doacoes salvo com sucesso!\n");
 }
 void total_receptores_aguardando() {
-    FILE *relatorio = fopen("data/relatorios.txt", "a");
+    FILE *relatorio = fopen("dados/relatorios.txt", "a");
     if (relatorio == NULL) {
         printf("Erro ao abrir o arquivo.\n");
         return;
     }
     printf("\n=== NUMERO DE RECEPTORES AGUARDANDO ===\n\n");
     fprintf(relatorio, "\n=== NUMERO DE RECEPTORES AGUARDANDO ===\n\n");
-    FILE *arq_fila = fopen("data/salvar_filas.txt", "r");
+    FILE *arq_fila = fopen("dados/salvar_filas.txt", "r");
     if (arq_fila == NULL) {
         printf("Receptores aguardando: 0\n");
         fclose(relatorio);

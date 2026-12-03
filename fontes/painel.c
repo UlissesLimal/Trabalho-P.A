@@ -1,13 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include "../headers/users_login_functions.h"
+#include "../headers/funcoes_acesso.h"
 #include "../headers/painel.h"
-#include "../headers/users_functions.h"
+#include "../headers/funcoes_usuarios.h"
 #include "../headers/relatorios.h"
 #include "Funcao_filas.h"
-#include "donations.h"
-#include "fila_donations.h"
+#include "doacoes.h"
+#include "fila_doacoes.h"
 #include "filtros.h"
 void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca stdlib.h padrao do c.
 	#ifdef _WIN32
@@ -23,25 +23,25 @@ void painel_pacientes(){//painel pacientes
 	printf("[1] Minha posicao\n");
 	printf("[2] Meus dados\n");
 	printf("[3] Informacoes na fila\n");
-	printf("[0] Logout\n");
+	printf("[0] Encerrar sessão\n");
 	printf("\n");
 }
-void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do painel pacientes
-	//void pesquisar_posicao(struct patient *filas[],int id_usuario)
-	struct patient *filas[TOTAL_ORGAOS] = {NULL};
+void op_pacientes(int *novo_acesso, int id_paciente_logado){//selecao das opcoes do painel pacientes
+	//void pesquisar_posicao(struct paciente *filas[],int id_usuario)
+	struct paciente *filas[TOTAL_ORGAOS] = {NULL};
 	limpar_tela();
 	int opcao,saida;
 	saida = -1;
 	while (saida != 0){//resolvido problema de recursao
 		limpar_tela();
 		painel_pacientes();
-		opcao = ler_int("Opcao: ");
+		opcao = ler_inteiro("Opcao: ");
 		while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=0){
-			opcao = ler_int("Escolha um opcao valida: ");
+			opcao = ler_inteiro("Escolha um opcao valida: ");
 
 		}
 		switch (opcao) {
-			// resolvido problema de recursao, agora o programa nao entra em loop infinito
+			// resolvido problema de recursao, agora o programa nao entra em laço infinito
 			case 1:
 				limpar_tela();
 				printf("============ Pacientes ============\n");
@@ -49,10 +49,10 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 				pesquisar_posicao(filas, id_paciente_logado);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 
 				while (saida != 0 && saida != 1) {
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			case 2:// mostrar os dados dos pacientes
@@ -64,22 +64,22 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			case 3:
-				struct patient *filas_total_pacientes[TOTAL_ORGAOS] = {NULL};
+				struct paciente *filas_total_pacientes[TOTAL_ORGAOS] = {NULL};
 				limpar_tela();
 				printf("============ Pacientes ============\n");
 				carregar_filas(filas_total_pacientes);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
 				printf("Opcao: ");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida:");
+					saida = ler_inteiro("Escolha uma opcao valida:");
 				}
 				break;
 			case 4:
@@ -87,9 +87,9 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 				printf("============ Pacientes ============\n");
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida:");
+					saida = ler_inteiro("Escolha uma opcao valida:");
 				}
 				break;
 			case 5:
@@ -97,14 +97,14 @@ void op_pacientes(int *verify, int id_paciente_logado){//selecao das opcoes do p
 				printf("============ Pacientes ============\n");
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida:");
+					saida = ler_inteiro("Escolha uma opcao valida:");
 				}
 				break;
 			case 0:
 				saida = 0;
-				*verify = 1;
+				*novo_acesso = 1;
 				break;
 		}
 	}
@@ -123,22 +123,22 @@ void painel_administradores(){//painel administradores
 	printf("[9]  Painel Doações\n");
 	printf("[10] Painel Lista\n");
 	printf("[11] Painel Relatorios\n");
-	printf("[0]  Logout\n");
+	printf("[0]  Encerrar sessão\n");
 	printf("\n");
 }
-void op_administradores(int *verify) {
+void op_administradores(int *novo_acesso) {
 	// selecao das opcaoes painel administradores
-	struct patient *p;
-	struct user_data_donor d;
+	struct paciente *p;
+	struct dados_doador d;
 	limpar_tela();
 	int opcao,saida;
 	saida = -1;
-	while (saida != 0){// nao entra em loop infinito, agora o programa so sai quando o usuario digitar 0
+	while (saida != 0){// nao entra em laço infinito, agora o programa so sai quando o usuario digitar 0
 		limpar_tela();
 		painel_administradores();
-		opcao = ler_int("Opcao: ");
+		opcao = ler_inteiro("Opcao: ");
 		while (opcao !=1 && opcao !=2 && opcao !=3 && opcao !=4 && opcao !=5 && opcao !=6 && opcao !=7 && opcao != 8 && opcao != 9 && opcao != 10 && opcao != 11 && opcao != 0){
-			opcao = ler_int("Escolha um opcao valida: ");
+			opcao = ler_inteiro("Escolha um opcao valida: ");
 		}
 		switch (opcao) {
 			case 1:
@@ -146,9 +146,9 @@ void op_administradores(int *verify) {
 				printf("============ Administradores ============\n");
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida:");
+					saida = ler_inteiro("Escolha uma opcao valida:");
 				}
 				break;
 			case 2: // Buscar paciente cadastrado
@@ -161,16 +161,16 @@ void op_administradores(int *verify) {
 				printf("[2] Tipo sanguineo\n");
 				printf("[3] Nome\n");
 				printf("[4] Disponibilidade(Disponivel ou Indisponivel)\n");
-				busca = ler_int("Opcao: ");
+				busca = ler_inteiro("Opcao: ");
 				while (busca != 1 && busca != 2 && busca != 3 && busca != 4){
-					busca = ler_int("Escolha uma opcao valida: ");
+					busca = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				switch (busca) {
 					case 1:
 						limpar_tela();
 						printf("============ Administradores ============\n");
 						printf("  ----------- Painel Busca ------------ \n");
-						select_patient();
+						selecionar_paciente();
 						break;
 					case 2:
 						limpar_tela();
@@ -188,113 +188,113 @@ void op_administradores(int *verify) {
 						limpar_tela();
 						printf("============ Administradores ============\n");
 						printf("  ----------- Painel Busca ------------ \n");
-						filtrar_por_status();
+						filtrar_por_situacao();
 						break;
 				}
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			case 3:
 				limpar_tela();
 				printf("============ Administradores ============\n");
-				add_donor();
+				adicionar_doador();
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			case 4: // Editar dados do paciente
 				limpar_tela();
 				printf("============ Administradores ============\n");
-				add_patient();
+				adicionar_paciente();
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			case 5:
 				limpar_tela();
 				printf("============ Administradores ============\n");
-				// struct patient *p;
-				delete_patient(&p);
+				// struct paciente *p;
+				excluir_paciente(&p);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			case 6:
 				limpar_tela();
 				printf("============ Administradores ============\n");
-				struct user_data_donor *pointer;
-				delete_donor(&pointer);
+				struct dados_doador *ponteiro;
+				excluir_doador(&ponteiro);
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			case 7: // Editar dados do paciente
 				limpar_tela();
 				printf("============ Administradores ============\n");
-				int id_selecionado = select_patient();
+				int id_selecionado = selecionar_paciente();
 				int escolha;
 				printf("Deseja alterar algum dado do paciente cadastrado? \n");
 				printf("[1] Sim\n");
 				printf("[2] Nao(voltar)\n");
-				escolha = ler_int("Opcao: ");
+				escolha = ler_inteiro("Opcao: ");
 				while (escolha != 1 && escolha != 2){
-					escolha = ler_int("Escolha uma opcao valida:");
+					escolha = ler_inteiro("Escolha uma opcao valida:");
 				}
 				if (escolha == 1) {
-					struct patient p;
-					if (search_patient(id_selecionado, &p)) {
-						editar_cadastro_patient(&p);
+					struct paciente p;
+					if (buscar_paciente(id_selecionado, &p)) {
+						editar_cadastro_paciente(&p);
 					}else {
 						printf("Pacinete nao encontrado. \n");
 					}
 				}
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			case 8:
 				limpar_tela();
 				printf("============ Administradores ============\n");
-				id_selecionado = select_donor();
+				id_selecionado = selecionar_doador();
 				int escolha_doador;
 				printf("Deseja alterar algum dado do paciente cadastrado? \n");
 				printf("[1] Sim\n");
 				printf("[2] Nao(voltar)\n");
-				escolha_doador = ler_int("Opcao: ");
+				escolha_doador = ler_inteiro("Opcao: ");
 				while (escolha_doador != 1 && escolha_doador != 2){
-					escolha_doador = ler_int("Escolha uma opcao valida: ");
+					escolha_doador = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				if (escolha_doador == 1) {
-					if (search_donor(id_selecionado, &d)) {
-						editar_cadastro_donor();
+					if (buscar_doador(id_selecionado, &d)) {
+						editar_cadastro_doador();
 					}else {
 						printf("Pacinete nao encontrado. \n");
 					}
 				}
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			case 9:
@@ -306,32 +306,32 @@ void op_administradores(int *verify) {
 				printf("[1] Efetuar doação\n");
 				printf("[2] Histórico de doações\n");
 				printf("[3] Consultar compatibilidade\n");
-				opcao_doacao = ler_int("Opcao: ");
+				opcao_doacao = ler_inteiro("Opcao: ");
 				while (opcao_doacao != 0 && opcao_doacao != 1 && opcao_doacao != 2 && opcao_doacao != 3) {
-					opcao_doacao = ler_int("Escolha uma opcao valida:");
+					opcao_doacao = ler_inteiro("Escolha uma opcao valida:");
 				}
 				switch (opcao_doacao) {
 					case 1: {
 						printf("\n============ Efetuar doacoes ============\n");
-						struct user_data_donor donor = {0};
-						struct patient patient = {0};
-						int id_donor = select_donor();
-						if (!search_donor(id_donor, &donor)) {
+						struct dados_doador doador = {0};
+						struct paciente paciente = {0};
+						int id_doador = selecionar_doador();
+						if (!buscar_doador(id_doador, &doador)) {
 							printf("Doador não encontrado!\n");
 							break;
 						}
-						int id_patient = select_patient();
-						if (!search_patient(id_patient, &patient)) {
+						int id_paciente = selecionar_paciente();
+						if (!buscar_paciente(id_paciente, &paciente)) {
 							printf("Paciente não encontrado!\n");
 							break;
 						}
-						Result_Donation resultado = make_Donation(&patient, &donor);
-						show_Result_Donation(resultado);
+						ResultadoDoacao resultado = realizar_doacao(&paciente, &doador);
+						exibir_resultado_doacao(resultado);
 						break;
 					}
 					case 2:{
-						struct donation *donation_history = NULL;
-						int i = load_Donation_history(&donation_history);
+						struct doacao *historico_doacoes = NULL;
+						int i = carregar_historico_doacoes(&historico_doacoes);
 						if (i == -1) {
 							printf("Erro ao carregar histórico de doações!\n");
 							break;
@@ -343,11 +343,11 @@ void op_administradores(int *verify) {
 						printf("\n========== Historico de doacoes ==========\n");
 						for (int n = 0; n < i; n++) {
 							printf("\n---------------------------------\n");
-							printf("ID da doacao: %d\n", donation_history[n].donation_ID);
-							printf("ID do doador: %d\n", donation_history[n].donor_ID);
-							printf("ID do paciente: %d\n", donation_history[n].patient_ID);
-							printf("Orgao doado: %s\n", donation_history[n].donated_organ);
-							struct tm *data_atual = localtime(&donation_history[n].donation_date);
+							printf("ID da doacao: %d\n", historico_doacoes[n].id_doacao);
+							printf("ID do doador: %d\n", historico_doacoes[n].id_doador);
+							printf("ID do paciente: %d\n", historico_doacoes[n].id_paciente);
+							printf("Orgao doado: %s\n", historico_doacoes[n].orgao_doado);
+							struct tm *data_atual = localtime(&historico_doacoes[n].data_doacao);
 							if (data_atual != NULL) {
 								printf("Data: %02d/%02d/%04d - %02d:%02d\n",
 									data_atual->tm_mday,
@@ -357,37 +357,37 @@ void op_administradores(int *verify) {
 									data_atual->tm_min);
 							}
 						}
-						free(donation_history);
+						free(historico_doacoes);
 						break;
 					}
 					case 3: {
 						printf("\n========== Consulta de compatibilidade ==========\n");
-						struct user_data_donor donor = {0};
-						struct patient patient = {0};
-						int id_donor = select_donor();
-						if (!search_donor(id_donor, &donor)) {
+						struct dados_doador doador = {0};
+						struct paciente paciente = {0};
+						int id_doador = selecionar_doador();
+						if (!buscar_doador(id_doador, &doador)) {
 							printf("Doador não encontrado!\n");
 							break;
 						}
-						int id_patient = select_patient();
-						if (!search_patient(id_patient, &patient)) {
+						int id_paciente = selecionar_paciente();
+						if (!buscar_paciente(id_paciente, &paciente)) {
 							printf("Paciente não encontrado!\n");
 							break;
 						}
-						consult_Compatibility(&patient, &donor);
+						consultar_compatibilidade(&paciente, &doador);
 						break;
 					}
 				}
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			case 10: {
 				limpar_tela();
-				struct patient *filas[TOTAL_ORGAOS];
+				struct paciente *filas[TOTAL_ORGAOS];
 				inicializar_filas(filas);
 				carregar_filas(filas);
 				salvar_filas(filas);
@@ -396,9 +396,9 @@ void op_administradores(int *verify) {
 				printf("[0] Ver lista por orgao\n");
 				printf("[1] Ver lista completa\n");
 				printf("[2] Ver posicao do paciente por ID\n");
-				int opcao_lista = ler_int("Opcao: ");
+				int opcao_lista = ler_inteiro("Opcao: ");
 				while (opcao_lista < 0 || opcao_lista > 2) {
-					opcao_lista = ler_int("Escolha uma opcao valida: ");
+					opcao_lista = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				switch (opcao_lista) {
 					case 0: {
@@ -407,9 +407,9 @@ void op_administradores(int *verify) {
 						printf("[2] FIGADO\n");
 						printf("[3] PULMAO\n");
 						printf("[4] CORNEA\n");
-						int orgao = ler_int("Escolha o orgao: ");
+						int orgao = ler_inteiro("Escolha o orgao: ");
 						while (orgao < 0 || orgao >= TOTAL_ORGAOS) {
-							orgao = ler_int("Orgao invalido: ");
+							orgao = ler_inteiro("Orgao invalido: ");
 						}
 						imprimir_fila_por_orgao(filas, (TipoOrgao)orgao);
 						break;
@@ -418,7 +418,7 @@ void op_administradores(int *verify) {
 						imprimir_todos_pacientes(filas);
 						break;
 					case 2: {
-						int id = ler_int("Digite o ID do paciente: ");
+						int id = ler_inteiro("Digite o ID do paciente: ");
 
 						pesquisar_posicao(filas, id);
 						break;
@@ -427,16 +427,16 @@ void op_administradores(int *verify) {
 				// Libera a memoria alocada durante o carregamento
 				for (int i = 0; i < TOTAL_ORGAOS; i++) {
 					while (filas[i] != NULL) {
-						struct patient *atual = filas[i];
+						struct paciente *atual = filas[i];
 						filas[i] = atual->prox;
 						free(atual);
 					}
 				}
 				printf("\n[0] Sair\n");
 				printf("[1] Voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1) {
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			}
@@ -452,10 +452,10 @@ void op_administradores(int *verify) {
 				printf("[5] Orgao mais aguardado pelos receptores.\n");
 				printf("[6] Total de doacoes realizadas.\n");
 				printf("[7] Total de receptores aguardando.\n");
-				opcao_relatorio = ler_int("Opcao: ");
+				opcao_relatorio = ler_inteiro("Opcao: ");
 				while (opcao_relatorio != 1 && opcao_relatorio != 2 && opcao_relatorio != 3 &&
 					opcao_relatorio != 4 && opcao_relatorio != 5 && opcao_relatorio != 6 && opcao_relatorio !=7) {
-					opcao_relatorio = ler_int("Escolha uma opcao valida: ");
+					opcao_relatorio = ler_inteiro("Escolha uma opcao valida: ");
 					}
 				switch (opcao_relatorio) {
 					case 1:
@@ -503,55 +503,55 @@ void op_administradores(int *verify) {
 				}
 				printf("[0] sair\n");
 				printf("[1] voltar\n");
-				saida = ler_int("Opcao: ");
+				saida = ler_inteiro("Opcao: ");
 				while (saida != 0 && saida != 1){
-					saida = ler_int("Escolha uma opcao valida: ");
+					saida = ler_inteiro("Escolha uma opcao valida: ");
 				}
 				break;
 			}
 			case 0:
 				saida = 0;
-				*verify = 1;
+				*novo_acesso = 1;
 
 				break;
 
 		}
 	}
 }
-void painel_login(){
-	int id_pacient;
-	int logout = 0;
+void painel_de_acesso(){
+	int id_paciente;
+	int novo_acesso = 0;
 	int opcao;
-	printf("============ Login ============\n");
+	printf("============ Acesso ============\n");
 	printf("[1] Administrador\n");
 	printf("[2] Paciente\n");
 	printf("[3] sair\n");
-	opcao = ler_int("Opcao: ");
+	opcao = ler_inteiro("Opcao: ");
 	while (opcao != 1 && opcao != 2 && opcao != 3) {
-		opcao = ler_int("Escolha uma opcao valida: ");
+		opcao = ler_inteiro("Escolha uma opcao valida: ");
 	}
 	switch (opcao) {
 		case 1:
 			limpar_tela();
-			login_functions_administrator();
-			op_administradores(&logout);
-			while (logout == 1) {
+			entrar_como_administrador();
+			op_administradores(&novo_acesso);
+			while (novo_acesso == 1) {
 				limpar_tela();
-				login_functions_administrator();
+				entrar_como_administrador();
 				limpar_tela();
-				op_administradores(&logout);
+				op_administradores(&novo_acesso);
 			}
 			break;
 		case 2:
 			limpar_tela();
-			id_pacient = login_functions_users();
+			id_paciente = entrar_como_paciente();
 			limpar_tela();
-			op_pacientes(&logout, id_pacient);
-			while (logout == 1) {
+			op_pacientes(&novo_acesso, id_paciente);
+			while (novo_acesso == 1) {
 				limpar_tela();
-				id_pacient = login_functions_users();
+				id_paciente = entrar_como_paciente();
 				limpar_tela();
-				op_pacientes(&logout, id_pacient);
+				op_pacientes(&novo_acesso, id_paciente);
 			}
 			break;
 		case 3:
