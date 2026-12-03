@@ -16,3 +16,21 @@ O-
 5
 coracao
 Disponivel
+ID: 167
+Jose Rafael
+20
+67
+170
+O+
+2
+Pulmao
+Disponivel
+ID: 191
+Rogerio
+87
+68
+165
+O-
+5
+RIM
+Disponivel
