@@ -31,25 +31,20 @@ int comparar_sem_distinguir_maiusculas(const char *primeiro, const char *segundo
     // Reserva espaço para as duas cópias, incluindo o terminador '\0'.
     char primeiro_minusculo[strlen(primeiro) + 1];
     char segundo_minusculo[strlen(segundo) + 1];
-
     // Converte as cópias para manter a escrita original dos cadastros.
     copiar_em_minusculas(primeiro, primeiro_minusculo);
     copiar_em_minusculas(segundo, segundo_minusculo);
-
     // Com os dois textos em minúsculas, strcmp() compara as palavras completas.
     return strcmp(primeiro_minusculo, segundo_minusculo);
 }
-
 bool contem_nome(const char *nome, const char *trecho) {
     char nome_minusculo[strlen(nome) + 1];
     char trecho_minusculo[strlen(trecho) + 1];
-
     // Na busca por nome, converte as cópias e usa strstr() para encontrar trechos.
     copiar_em_minusculas(nome, nome_minusculo);
     copiar_em_minusculas(trecho, trecho_minusculo);
     return strstr(nome_minusculo, trecho_minusculo) != NULL;
 }
-
 void limpar_entrada_padrao() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF){}

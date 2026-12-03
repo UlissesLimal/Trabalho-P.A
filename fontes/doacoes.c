@@ -101,7 +101,7 @@ int verificar_orgao(struct paciente *paciente, struct dados_doador *doador) { //
                }
     return 0;
 }
-int gerar_id_doacao() {//gerar um id opara a doaç
+int gerar_id_doacao() {//gerar um id para a doação
     FILE *arquivo = fopen("./dados/doacoes.txt", "r");
     if (arquivo == NULL) {
         return 1;

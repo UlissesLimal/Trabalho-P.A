@@ -5,12 +5,12 @@
 #ifndef TRABALHO_PA_FUNCAO_FILAS_H
 #define TRABALHO_PA_FUNCAO_FILAS_H
 #include "funcoes_usuarios.h"
-void inicializar_filas(struct paciente *filas[]);
-void carregar_filas(struct paciente *filas[]);
-void inserir_ordenado(struct paciente *filas[], TipoOrgao orgao, struct paciente *novo_paciente);
-void salvar_filas(struct paciente *filas[]);
+void inicializar_filas(struct paciente *filas[]);//inicializa as filas como null
+void carregar_filas(struct paciente *filas[]);//carrega as filas salvas no arquivo
+void inserir_ordenado(struct paciente *filas[], TipoOrgao orgao, struct paciente *novo_paciente);//ordena por prioridade, entradas(ponteiro apontado para uma fila de ponteiros,nuemro que representa o orgao,poeeiro da struct do novo pacientnt)
+void salvar_filas(struct paciente *filas[]);//salva as filas no arquivo txt
 void pesquisar_posicao(struct paciente *filas[],int id_usuario);// posicao, prioridade, orgao
-void imprimir_todos_pacientes(struct paciente *filas[]);
+void imprimir_todos_pacientes(struct paciente *filas[]);]//printa ftod
 void imprimir_fila_por_orgao( struct paciente *filas[], TipoOrgao orgao);
 void listar_usuarios_ordem_alfabetica();
 void listar_usuarios_codigo();
