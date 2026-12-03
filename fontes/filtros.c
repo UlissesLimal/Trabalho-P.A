@@ -5,13 +5,12 @@
 #include "doacoes.h"
 #include "filtros.h"
 #include "funcoes_usuarios.h"
-
+//que Deus abençoe esse codigo
 typedef enum {
     NOME,
     TIPO_SANGUINEO,
     SITUACAO
 } CriterioBusca;
-
 static void filtrar_cadastros(bool doadores, CriterioBusca criterio, const char *busca) {
     const char *caminho = doadores ? "dados/dados_doadores.txt" : "dados/dados_pacientes.txt";
     const char *grupo = doadores ? "Doadores" : "Pacientes";

@@ -10,6 +10,56 @@ O sistema é uma simulação acadêmica em C11, com interface de terminal e pers
 
 [Enunciado do trabalho em PDF](SistemaDeDoacaoDeOrgaos_UlissesAlves_MateusSabino_ViniciusNepomuceno_EnzoGabriel.pdf)
 
+## Estrutura de pastas
+
+```text
+.
+├── fontes/                     # Implementação em C
+│   ├── main.c
+│   ├── painel.c
+│   ├── funcoes_acesso.c
+│   ├── funcoes_usuarios.c
+│   ├── filtros.c
+│   ├── Funcao_filas.c
+│   ├── doacoes.c
+│   ├── fila_doacoes.c
+│   └── relatorios.c
+├── headers/                    # Cabeçalhos dos módulos
+│   ├── painel.h
+│   ├── funcoes_acesso.h
+│   ├── funcoes_usuarios.h
+│   ├── filtros.h
+│   ├── Funcao_filas.h
+│   ├── doacoes.h
+│   ├── fila_doacoes.h
+│   └── relatorios.h
+├── dados/                      # Arquivos de dados usados pelo programa
+│   ├── acesso_administradores.txt
+│   ├── acesso_usuarios.txt
+│   ├── dados_doadores.txt
+│   ├── dados_pacientes.txt
+│   ├── doacoes.txt
+│   ├── relatorios.txt
+│   └── salvar_filas.txt
+├── .idea/                      # Configurações do CLion
+├── .vscode/                    # Configurações do Visual Studio Code
+├── CMakeLists.txt              # Configuração da compilação
+├── README.md
+├── Relatorio                   # Relatório do trabalho em PDF
+└── SistemaDeDoacaoDeOrgaos_UlissesAlves_MateusSabino_ViniciusNepomuceno_EnzoGabriel.pdf
+```
+
+## Contribuições da equipe
+
+A divisão de tarefas consta na seção 6 do [relatório do trabalho](Relatorio).
+
+| Integrante | Contribuições |
+| --- | --- |
+| **Ulisses Alves** | Desenvolveu as funções de login e autenticação, o painel de acesso, os menus do sistema e funções de gerenciamento de doadores. |
+| **Enzo Gabriel** | Implementou funções relacionadas aos doadores, os filtros de pesquisa e os relatórios estatísticos. |
+| **Vinicius Nepomuceno** | Desenvolveu as funções de doação, incluindo a verificação de compatibilidade, o registro das operações e o histórico de doações. |
+| **Mateus Sabino** | Desenvolveu as funções de fila, incluindo a organização dos receptores, o gerenciamento das filas e a ordenação por prioridade. |
+
 ## Compilar e executar
 
 Em um terminal, abra a raiz do repositório. Use um compilador C com suporte a C11 e, para a primeira opção, CMake 3.20 ou superior.
@@ -130,7 +180,7 @@ Cadastros novos são acrescentados ao arquivo. Edições e exclusões reescrevem
 
 | Módulo | Responsabilidade |
 | --- | --- |
-| [`principal.c`](fontes/principal.c) | Ponto de entrada, carregamento inicial das filas e abertura do menu de acesso. |
+| [`main.c`](fontes/main.c) | Ponto de entrada, carregamento inicial das filas e abertura do menu de acesso. |
 | [`painel.c`](fontes/painel.c) | Menus, navegação e chamada das operações. |
 | [`funcoes_acesso.c`](fontes/funcoes_acesso.c) | Autenticação de administradores e pacientes. |
 | [`funcoes_usuarios.c`](fontes/funcoes_usuarios.c) | Cadastro, edição, exclusão e consultas por ID. |

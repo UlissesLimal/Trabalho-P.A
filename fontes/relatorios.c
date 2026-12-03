@@ -9,6 +9,7 @@
 #include "../headers/relatorios.h"
 #include "../headers/doacoes.h"
 #include "../headers/Funcao_filas.h"
+//que Deus abençoe esse codigo
 void calcular_media(void) {
     FILE *arq_doadores = fopen("dados/dados_doadores.txt", "r");
     int total_doadores = 0;

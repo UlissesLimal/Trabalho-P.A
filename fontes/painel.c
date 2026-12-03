@@ -9,6 +9,7 @@
 #include "doacoes.h"
 #include "fila_doacoes.h"
 #include "filtros.h"
+//que Deus abençoe esse codigo
 void limpar_tela(){//reconhece o sistema operacional e limpa a tela biblioteca stdlib.h padrao do c.
 	#ifdef _WIN32
 		system("cls");
@@ -418,14 +419,7 @@ void op_administradores(int *novo_acesso) {
 						break;
 					}
 				}
-				// Libera a memoria alocada durante o carregamento
-				for (int i = 0; i < TOTAL_ORGAOS; i++) {
-					while (filas[i] != NULL) {
-						struct paciente *atual = filas[i];
-						filas[i] = atual->prox;
-						free(atual);
-					}
-				}
+				liberar_filas(filas);
 				printf("\n[0] Sair\n");
 				printf("[1] Voltar\n");
 				saida = ler_inteiro("Opcao: ");

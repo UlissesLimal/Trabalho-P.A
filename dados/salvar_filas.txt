@@ -1,2 +1,24 @@
-162,Fabio,18,78,185,B-,5,Coracao,Indisponivel, 0
+1006,Andre Peixoto,63,66,179,O+,6,CORACAO,Disponivel, 0
+1016,Gabriel Fontes,49,90,153,AB-,6,CORACAO,Disponivel, 0
+162,Joao ,18,78,185,B-,5,Coracao,Indisponivel, 0
 141,Paulo,43,74,172,O-,5,coracao,Disponivel, 0
+1001,Marina Avelar,28,54,153,A+,1,CORACAO,Indisponivel, 0
+1011,Isabela Queiroz,56,78,166,B+,1,CORACAO,Disponivel, 0
+1002,Caio Farias,35,65,166,O-,8,RIM,Indisponivel, 1
+1012,Daniel Paiva,63,89,179,AB+,8,RIM,Disponivel, 1
+191,Rogerio,87,68,165,O-,5,RIM,Disponivel, 1
+1007,Helena Campos,28,77,153,B-,3,RIM,Indisponivel, 1
+1017,Aline Teixeira,56,58,166,A+,3,RIM,Disponivel, 1
+1008,Tiago Vilar,35,88,166,AB-,10,FIGADO,Disponivel, 2
+1018,Lucas Gouveia,63,69,179,O-,10,FIGADO,Disponivel, 2
+1003,Livia Duarte,42,76,179,B+,5,FIGADO,Indisponivel, 2
+1013,Renata Lemos,28,57,153,A-,5,FIGADO,Disponivel, 2
+1009,Camila Barros,42,56,179,A+,7,PULMAO,Disponivel, 3
+1019,Patricia Moura,28,80,153,B+,7,PULMAO,Disponivel, 3
+167,Jose Rafael,20,67,170,O+,2,Pulmao,Disponivel, 3
+1004,Rafael Mendonca,49,87,153,AB+,2,PULMAO,Indisponivel, 3
+1014,Felipe Martins,35,68,166,O+,2,PULMAO,Disponivel, 3
+1005,Bianca Nogueira,56,55,166,A-,9,CORNEA,Indisponivel, 4
+1015,Sofia Tavares,42,79,179,B-,9,CORNEA,Disponivel, 4
+1010,Bruno Aguiar,49,67,153,O-,4,CORNEA,Disponivel, 4
+1020,Diego Reis,35,91,166,AB+,4,CORNEA,Disponivel, 4

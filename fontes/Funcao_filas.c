@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "../headers/Funcao_filas.h"
 #include "../headers/funcoes_usuarios.h"
+//que Deus abençoe esse codigo
 // DECLARAÇÃO DAS FILAS DE TRANSPLANTE DE CADA ORGÃO
 // //Função para inicializar todas as filas do vetor como vazias (NULL)
 void inicializar_filas(struct paciente *filas[]) {
@@ -73,6 +74,16 @@ void carregar_filas(struct paciente *filas[]) {
     printf("Total de pacientes nas filas sao: %d\n", total);
 }
 
+void liberar_filas(struct paciente *filas[]) {
+    for (int i = 0; i < TOTAL_ORGAOS; i++) {
+        while (filas[i] != NULL) {
+            struct paciente *atual = filas[i];
+            filas[i] = atual->prox;
+            free(atual);
+        }
+    }
+}
+
 void salvar_filas(struct paciente *filas[]) {
     if (filas == NULL) {
         printf("Filas nao inicializadas.\n");
@@ -122,9 +133,9 @@ void inserir_ordenado(struct paciente *filas[], TipoOrgao orgao, struct paciente
         novo_paciente->prox = *inicio_fila;
         *inicio_fila = novo_paciente;
         return;
-    }
+     }
     struct paciente *atual = *inicio_fila;
-    // WHILE para caminhar pela lista enquanto houver proximo e a urgencia do proximo for >= à do novo
+    //WHILE para caminhar pela lista enquanto houver proximo e a urgencia do proximo for >= à do novo
     while (atual->prox != NULL && atual->prox->prioridade_paciente >= novo_paciente->prioridade_paciente) {
         atual = atual->prox; // O ponteiro avança pro prximo nó
     }

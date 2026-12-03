@@ -7,6 +7,7 @@
 #include <stdbool.h>
 
 #include "funcoes_usuarios.h"
+//que Deus abençoe esse codigo
 bool autenticar_administrador(const char *caminho, int id, int senha) {
     FILE *arquivo = fopen(caminho, "r");
 

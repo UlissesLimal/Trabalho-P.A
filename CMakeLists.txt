@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(Trabalho_PA C)
+project(Trabalho-P.A C)
 
 set(CMAKE_C_STANDARD 11)
 
@@ -8,7 +8,7 @@ include_directories(headers)
 
 # Adiciona todos os arquivos fonte e cabeçalhos do projeto
 add_executable(Trabalho_PA
-        fontes/principal.c
+        fontes/main.c
         fontes/painel.c
         fontes/funcoes_usuarios.c
         fontes/funcoes_acesso.c

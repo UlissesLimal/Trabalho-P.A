@@ -8,6 +8,7 @@
 #include <ctype.h>
 #include "../headers/funcoes_usuarios.h"
 #include "../headers/doacoes.h"
+//que Deus abençoe esse codigo
 static void copiar_em_minusculas(const char *original, char *copia) {
     size_t i;
     for (i = 0; original[i] != '\0'; i++) {

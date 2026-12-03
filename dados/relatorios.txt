@@ -1,1 +1,70 @@
 
+
+=== RELATORIO DE MEDIAS ===
+
+--- Doadores (Total: 23) ---
+Media de idade: 48.87
+Media de peso: 77.78
+Media de altura: 172.57
+
+--- Pacientes (Total: 24) ---
+Media de idade: 43.75
+Media de peso: 72.38
+Media de altura: 166.62
+
+=== TOTAL DE DOADORES POR ORGAO ===
+
+Coracao: 6
+Rim: 5
+FIGADO: 4
+PULMAO: 4
+CORNEA: 4
+
+Total de doadores: 23
+
+=== TABELA DE RECEPTORES POR ORGAO E TIPO SANGUINEO ===
+
+20s |           Orgao | Tipo Sanguineo
+-----------------------------------------------
+             Coracao |         B- | 1
+             coracao |         O- | 1
+              Pulmao |         O+ | 2
+                 RIM |         O- | 2
+             CORACAO |         A+ | 1
+              FIGADO |         B+ | 1
+              PULMAO |        AB+ | 1
+              CORNEA |         A- | 1
+             CORACAO |         O+ | 1
+                 RIM |         B- | 1
+              FIGADO |        AB- | 1
+              PULMAO |         A+ | 1
+              CORNEA |         O- | 1
+             CORACAO |         B+ | 1
+                 RIM |        AB+ | 1
+              FIGADO |         A- | 1
+              CORNEA |         B- | 1
+             CORACAO |        AB- | 1
+                 RIM |         A+ | 1
+              FIGADO |         O- | 1
+              PULMAO |         B+ | 1
+              CORNEA |        AB+ | 1
+
+=== ORGAO MAIS AGUARDADO PELOS RECEPTORES ===
+
+Orgao mais aguardado: Coracao (6 receptores)
+
+=== NUMERO TOTAL DE DOACOES REALIZADAS ===
+
+Total de doacoes realizadas: 7
+
+=== RELATORIO DE MEDIAS ===
+
+--- Doadores (Total: 23) ---
+Media de idade: 48.87
+Media de peso: 77.78
+Media de altura: 172.57
+
+--- Pacientes (Total: 24) ---
+Media de idade: 43.75
+Media de peso: 72.38
+Media de altura: 166.62
